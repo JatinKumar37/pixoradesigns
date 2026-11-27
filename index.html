@@ -550,6 +550,8 @@ form.panel{display:grid;gap:14px}
 .upi-body{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:center}
 .qr{width:200px;height:200px;max-width:100%;border:2px dashed #c9cccb;border-radius:12px;display:grid;place-items:center;text-align:center;padding:12px;font-size:13px;background:#fff}
 .qr span{color:#62646a}
+.qr.has-img{height:auto;padding:6px;border-style:solid;border-color:var(--line)}
+.qr.has-img img{width:100%;height:auto}
 .qr img,.qr canvas{display:block;max-width:100%}
 .upi-info{display:grid;gap:12px;min-width:0}
 .upi-info > b{font-size:13px;color:var(--muted)}
@@ -1096,7 +1098,7 @@ footer .logo{font-size:22px;color:var(--fg)}
               <p class="adv-line">To pay after your free preview: <b class="tnum" id="payAdvance">₹999</b><a href="#build">Change order</a></p>
               <label class="pay-confirm" for="payConfirm"><input type="checkbox" id="payConfirm"><span>I have checked the amount (<b id="payConfirmAmt" class="tnum">₹999</b>) and the payee name shown in my UPI app is <b class="payee-name">Pixora</b>.</span></label>
               <a class="btn btn-primary" id="upiPay">Pay with UPI app</a>
-              <p class="sum-note" id="upiStatus">After paying, send the payment screenshot on WhatsApp and we start work.</p>
+              <p class="sum-note" id="upiStatus">Payments go to Pixora's owner, <b class="payee-name">Ashima Kalra</b>. After paying, confirm your payment with the UTR below and we start work.</p>
             </div>
           </div>
         </div>
@@ -1314,9 +1316,11 @@ footer .logo{font-size:22px;color:var(--fg)}
 
   // ===== PAYMENT SETTINGS: fill these in when ready =====
   // Your real UPI ID (e.g. "yourname@okhdfcbank"). While empty, the UPI button stays off.
-  const UPI_ID = "";
+  const UPI_ID = "ashimakalra786@okhdfcbank";
+  // Official QR image for UPI_ID (exported from Google Pay). Leave empty to generate a QR instead.
+  const UPI_QR_IMG = "images/upi-qr.png";
   // The name your UPI app shows when someone pays you (your bank account name).
-  const PAYEE_NAME = "Pixora";
+  const PAYEE_NAME = "Ashima Kalra";
   // Your Razorpay Payment Page link (e.g. "https://pages.razorpay.com/pixora"). While empty, customers request a link on WhatsApp.
   const RAZORPAY_PAGE = "";
   // Official details customers can check in "Verify before you pay". Add your bank account number here when ready.
@@ -1333,7 +1337,7 @@ footer .logo{font-size:22px;color:var(--fg)}
     const ok = document.getElementById("payConfirm");
     document.getElementById("payConfirmAmt").textContent = inr(currentAdvance);
     if(UPI_ID && ok && ok.checked){
-      btn.href = "upi://pay?pa="+encodeURIComponent(UPI_ID)+"&pn=Pixora&am="+currentAdvance+"&cu=INR&tn="+encodeURIComponent("Pixora "+ORDER_ID);
+      btn.href = "upi://pay?pa="+encodeURIComponent(UPI_ID)+"&pn="+encodeURIComponent(PAYEE_NAME)+"&am="+currentAdvance+"&cu=INR&tn="+encodeURIComponent("Pixora "+ORDER_ID);
       btn.textContent = "Pay "+inr(currentAdvance)+" with UPI app";
       btn.classList.remove("is-disabled"); btn.removeAttribute("aria-disabled");
     } else {
@@ -1978,7 +1982,10 @@ footer .logo{font-size:22px;color:var(--fg)}
   if(UPI_ID){
     document.getElementById("upiIdText").textContent = UPI_ID;
     const qr = document.getElementById("upiQr");
-    if(window.QRCode){
+    if(UPI_QR_IMG){
+      qr.innerHTML = '<img src="'+UPI_QR_IMG+'" alt="UPI QR code for '+UPI_ID+'" width="200" height="225">';
+      qr.classList.add("has-img");
+    } else if(window.QRCode){
       qr.innerHTML = ""; qr.style.borderStyle = "solid";
       new QRCode(qr,{text:"upi://pay?pa="+UPI_ID+"&pn=Pixora&cu=INR",width:172,height:172});
     }

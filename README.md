@@ -18,8 +18,9 @@ Website for **Pixora**, a design studio for local businesses in India: websites,
 
 ## Settings to fill in
 Open `index.html` and search for `PAYMENT SETTINGS`:
-- `UPI_ID`: your business UPI ID (turns on the QR code and UPI pay button)
-- `PAYEE_NAME`: the name your UPI app shows when someone pays you
+- `UPI_ID`: UPI ID for payments (currently a personal Google Pay ID; swap in a business UPI ID later)
+- `UPI_QR_IMG`: QR image for that UPI ID (`images/upi-qr.png`)
+- `PAYEE_NAME`: the name a customer's UPI app shows when they pay
 - `RAZORPAY_PAGE`: your Razorpay Payment Page link (turns on card / net banking payments)
 - `OFFICIAL.accounts`: your bank account number, for the "Verify before you pay" checker
 
