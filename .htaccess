@@ -1,26 +1,83 @@
-# Pixora security settings for Hostinger (Apache / LiteSpeed)
+# Pixora Designs (pixoradesigns.com) security settings for Hostinger (Apache / LiteSpeed)
+# Turn on SSL in hPanel BEFORE uploading this file.
+
+ServerSignature Off
+Options -Indexes -ExecCGI
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+ErrorDocument 403 /404.html
+
+RewriteEngine On
 
 # 1. Always use HTTPS
-RewriteEngine On
 RewriteCond %{HTTPS} off
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-# 2. Use one address: pixora.in (redirect www.pixora.in)
+# 2. One address only: pixoradesigns.com (redirect www)
 RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
 RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
 
-# 3. Security headers
+# 3. Allow only normal browser requests
+RewriteCond %{REQUEST_METHOD} !^(GET|HEAD)$ [NC]
+RewriteRule ^ - [F,L]
+
+# 4. Block common attack patterns in web addresses
+RewriteCond %{QUERY_STRING} (<|%3C).*script.*(>|%3E) [NC,OR]
+RewriteCond %{QUERY_STRING} (\.\./|%2e%2e%2f) [NC,OR]
+RewriteCond %{QUERY_STRING} (union.*select|concat\(|base64_|eval\(|GLOBALS|_REQUEST) [NC]
+RewriteRule ^ - [F,L]
+
+# 5. Stop other websites from showing your photos and QR code (hotlinking)
+#    (the link-preview image and icons stay open for WhatsApp, Facebook and Google)
+RewriteCond %{REQUEST_URI} !(og-image|apple-touch-icon|favicon-32|icon-512)\.png$ [NC]
+RewriteCond %{HTTP_REFERER} !^$
+RewriteCond %{HTTP_REFERER} !^https?://(www\.)?pixoradesigns\.com/ [NC]
+RewriteRule \.(jpe?g|png|gif|webp|svg)$ - [F,NC,L]
+
+# 6. Security headers
 <IfModule mod_headers.c>
   Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
   Header always set X-Content-Type-Options "nosniff"
   Header always set X-Frame-Options "DENY"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
-  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Cross-Origin-Resource-Policy "same-origin"
+  Header always set X-Permitted-Cross-Domain-Policies "none"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
+  Header always unset X-Powered-By
+  Header unset X-Powered-By
 </IfModule>
 
-# 4. Hide folder listings and block hidden/backup files
-Options -Indexes
-<FilesMatch "^\.|\.(bak|old|zip|sql|log|env)$">
+# 7. This site is plain HTML: never run scripts (blocks uploaded "web shells")
+<FilesMatch "\.(php[0-9]?|phtml|phar|cgi|pl|py|sh|asp|aspx|jsp)$">
   Require all denied
 </FilesMatch>
+
+# 8. Hide hidden files, backups and notes
+<FilesMatch "^\.|\.(bak|old|orig|swp|zip|tar|gz|sql|log|env|ini|md|json|yml|yaml)$">
+  Require all denied
+</FilesMatch>
+RedirectMatch 404 /\.git
+
+# 9. Speed: compress text files
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/javascript application/json application/xml image/svg+xml
+</IfModule>
+
+# 10. Speed: let browsers keep images for a year and always check the page itself for updates
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+<IfModule mod_headers.c>
+  <FilesMatch "\.(webp|png|jpe?g)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
