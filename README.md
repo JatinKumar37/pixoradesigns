@@ -2,7 +2,7 @@
 
 Website for **Pixora**, a design studio for local businesses in India: websites, logos, banners, branding, social media and apps.
 
-**Main offer:** Your Website in 1 Day @ ₹999. Add more only when you need it.
+**Main offer:** Your Website in just 1 Day, starting from ₹2,999\* (T&C apply). Add more only when you need it.
 
 ## What's in this repository
 | File / folder | What it is |
