@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Brew & Bloom Café</title>
+<meta name="description" content="Brew & Bloom — specialty coffee, fresh bakes and an easy table. Dine-in and takeaway. Good Coffee. Beautiful Moments.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  premium, warm, editorial: a neighbourhood café that cares like a roaster
+   IDEA   the printed café menu card: fine rules, hanging prices, serif names, quiet italics
+   PICTURE cinematic full-bleed pour-over cover; each photo used once, large and cropped with intent
+   COLOUR warm cream ground, espresso bands, caramel accent, sage for the "bloom", charcoal footer
+   TYPE   Playfair Display for headings + DM Sans for text
+   LAYOUT full-bleed cover, alternating cream/espresso bands, menu = sticky photo beside ruled list; phone stacks */
+:root{--esp:#3B241C;--beige:#D8C1A5;--cream:#F8F4ED;--car:#B47A4B;--char:#252321;--sage:#A5A995;--ink:#2a1b15;--mute:#6f5d52;--line:#e4d8c8;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:500;line-height:1.08;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.2vw,52px)}
+h3{font-size:23px}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(64px,8vw,120px) max(5vw,16px)}
+.lede{font-size:17px;color:var(--mute);max-width:56ch}
+.kicker{font-family:"Playfair Display",serif;font-style:italic;color:var(--car);font-size:19px;margin-bottom:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 26px;border-radius:999px;border:1px solid transparent;font:500 15px/1 "DM Sans",sans-serif;text-decoration:none;cursor:pointer;transition:background .25s,color .25s,border-color .25s,transform .25s}
+.btn:active{transform:scale(.98)}
+.btn-car{background:var(--car);color:#fff}
+.btn-car:hover{background:#9c673c}
+.btn-line{border-color:currentColor;background:transparent}
+.btn-line:hover{background:var(--esp);color:var(--cream);border-color:var(--esp)}
+:focus-visible{outline:2px solid var(--car);outline-offset:3px}
+.price{white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;gap:24px;padding:14px max(5vw,16px);color:#fff;transition:background .35s,color .35s,box-shadow .35s}
+.nav.solid{background:rgba(248,244,237,.96);color:var(--esp);box-shadow:0 1px 0 var(--line);backdrop-filter:blur(8px)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Playfair Display",serif;font-size:22px;letter-spacing:-.01em;white-space:nowrap}
+.logo svg{width:34px;height:34px}
+.links{display:flex;gap:28px;margin-left:auto;font-size:15px}
+.links a{text-decoration:none;opacity:.88;padding:6px 0;border-bottom:1px solid transparent}
+.links a:hover{opacity:1;border-color:currentColor}
+.bagbtn{position:relative;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font:500 14px "DM Sans",sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px}
+.bagbtn b{display:none;min-width:22px;height:22px;border-radius:11px;background:var(--car);color:#fff;font-size:12px;align-items:center;justify-content:center;padding:0 6px}
+.bagbtn.has b{display:inline-flex}
+.burger{display:none;width:44px;height:44px;border:0;background:transparent;color:inherit;cursor:pointer}
+@media(max-width:920px){.links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--cream);color:var(--esp);padding:8px max(5vw,16px) 20px;box-shadow:0 10px 30px rgba(0,0,0,.1)}.links.open{display:flex}.links a{padding:14px 0;border-bottom:1px solid var(--line);font-size:17px}.burger{display:block;margin-left:auto}.bagbtn{margin-left:0}}
+@media(max-width:420px){.bagbtn span{display:none}.logo{font-size:19px}}
+
+/* pour cover: pinned stage, glass fills as you scroll */
+.pour{position:relative;height:340svh;background:radial-gradient(120% 80% at 70% 40%,#5a3626 0%,#3B241C 45%,#1d130f 100%);color:#fff}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:24px;max-width:1240px;margin:0 auto;padding:80px max(5vw,16px) 40px}
+.pour-copy{position:relative;z-index:2}
+.pour h1{font-size:clamp(44px,6.2vw,92px);line-height:1;max-width:10ch}
+.pour-copy>p{font-size:18px;max-width:40ch;margin:22px 0 30px;color:rgba(255,255,255,.82)}
+.acts{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.acts a.txt{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5);padding:4px 0;font-size:15px}
+.stages{display:flex;gap:22px;margin-top:40px;padding-top:20px;border-top:1px solid rgba(216,193,165,.25);font-size:14px;color:rgba(255,255,255,.5);flex-wrap:wrap}
+.stages span{display:flex;align-items:center;gap:8px;transition:color .3s}
+.stages span::before{content:"";width:9px;height:9px;border-radius:50%;border:1px solid currentColor;transition:background .3s}
+.stages span.on{color:var(--beige)}
+.stages span.on::before{background:var(--car);border-color:var(--car)}
+.stages b{margin-left:auto;font-family:"Playfair Display",serif;font-weight:500;font-size:20px;color:#fff;font-variant-numeric:tabular-nums}
+.open{margin-top:16px;font-size:14px;color:rgba(255,255,255,.7)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#8fd18f;margin-right:8px;vertical-align:1px}
+.scene{position:relative;height:min(78svh,720px);perspective:1100px}
+.glass3d{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.glass3d svg{width:100%;height:100%;overflow:visible}
+.bean{position:absolute;width:34px;height:24px;will-change:transform;pointer-events:none}
+.cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:13px;color:rgba(255,255,255,.6);display:flex;flex-direction:column;align-items:center;gap:8px;transition:opacity .4s}
+.cue i{width:1px;height:34px;background:linear-gradient(rgba(255,255,255,.7),transparent);animation:drip 1.6s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.steam path{fill:none;stroke:rgba(255,255,255,.5);stroke-width:3;stroke-linecap:round;animation:rise 3.2s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:1s}.steam path:nth-child(3){animation-delay:2s}
+@keyframes rise{0%{opacity:0;transform:translateY(16px)}40%{opacity:.8}100%{opacity:0;transform:translateY(-30px)}}
+@media(max-width:820px){.stage{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);align-items:start;padding-top:84px;gap:0}.pour h1{font-size:clamp(38px,10vw,56px)}.pour-copy>p{font-size:16px;margin:12px 0 18px}.stages{margin-top:18px;padding-top:12px;gap:14px}.open{display:none}.stages{flex-wrap:nowrap;font-size:13px}.stages b{font-size:17px}.scene{height:100%;min-height:300px}}
+@media(max-width:820px) and (max-height:760px){.pour-copy>p{display:none}}
+@media(prefers-reduced-motion:reduce){.pour{height:auto}.stage{position:relative}.cue{display:none}}
+
+/* intro */
+.intro .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.intro h2{margin-bottom:22px}
+.pillars{margin-top:36px;display:grid;gap:0;border-top:1px solid var(--line)}
+.pillars div{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.pillars b{font-family:"Playfair Display",serif;font-weight:500;font-size:19px;color:var(--esp)}
+.pillars span{color:var(--mute)}
+.intro figure{margin:0;position:relative}
+.intro figure img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+.intro figcaption{position:absolute;left:-28px;bottom:36px;background:var(--esp);color:var(--cream);padding:18px 22px;max-width:250px;font-family:"Playfair Display",serif;font-style:italic;font-size:18px;line-height:1.35}
+@media(max-width:820px){.intro .wrap{grid-template-columns:1fr}.intro figcaption{left:16px}.pillars div{grid-template-columns:1fr;gap:2px}}
+
+/* signatures */
+.sig{background:var(--esp);color:var(--cream)}
+.sig .kicker{color:var(--beige)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px;margin-bottom:48px}
+.sig .head .lede{color:rgba(248,244,237,.72)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.card{display:flex;flex-direction:column}
+.card .ph{overflow:hidden;border-radius:4px;aspect-ratio:3/4;background:#2b1a14}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.card:hover img{transform:scale(1.045)}
+.card h3{margin:20px 0 6px;font-size:22px}
+.card p{color:rgba(248,244,237,.7);font-size:15px;flex:1}
+.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid rgba(216,193,165,.25)}
+.card .price{font-family:"Playfair Display",serif;font-size:20px;color:var(--beige)}
+.add{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font:500 14px "DM Sans",sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.sig .add:hover{background:var(--cream);color:var(--esp)}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.cards{grid-template-columns:1fr}.card .ph{aspect-ratio:4/3}}
+
+/* menu */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 40px}
+.tab{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--esp);font:500 15px "DM Sans",sans-serif;cursor:pointer;transition:all .2s}
+.tab:hover{border-color:var(--car)}
+.tab[aria-selected=true]{background:var(--esp);color:var(--cream);border-color:var(--esp)}
+.menu-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:start}
+.menu-ph{position:sticky;top:96px;margin:0}
+.menu-ph img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px;transition:opacity .35s}
+.menu-ph figcaption{margin-top:14px;font-family:"Playfair Display",serif;font-style:italic;color:var(--mute);font-size:17px}
+.list{list-style:none;margin:0;padding:0}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 18px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.item:first-child{border-top:1px solid var(--line)}
+.item h4{margin:0;font-family:"Playfair Display",serif;font-weight:500;font-size:21px;display:flex;align-items:center;gap:10px}
+.item p{grid-column:1;color:var(--mute);font-size:15px}
+.item .price{grid-row:1;grid-column:2;font-size:17px;font-weight:500;color:var(--esp)}
+.item .add{grid-row:1/3;grid-column:3;color:var(--esp);border-color:var(--line);width:44px;padding:0;font-size:20px;line-height:1}
+.item .add:hover{background:var(--esp);color:var(--cream);border-color:var(--esp)}
+.vg{width:14px;height:14px;border:1.5px solid #2f8f46;display:inline-grid;place-items:center;flex:none}
+.vg::after{content:"";width:6px;height:6px;border-radius:50%;background:#2f8f46}
+.vg.nv{border-color:#a5352c}.vg.nv::after{background:#a5352c}
+.tag{font:500 12px "DM Sans",sans-serif;color:var(--car);border:1px solid color-mix(in srgb,var(--car) 45%,transparent);border-radius:999px;padding:2px 9px;letter-spacing:.01em}
+.menu-note{margin-top:22px;font-size:14px;color:var(--mute)}
+@media(max-width:820px){.menu-grid{grid-template-columns:1fr}.menu-ph{position:static}.menu-ph img{aspect-ratio:16/10}}
+
+/* craft */
+.craft{background:var(--beige)}
+.craft .head .lede{color:#5c4638}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);counter-reset:s}
+.step img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50% 50% 4px 4px}
+.step h3{margin:22px 0 8px}
+.step p{color:#5c4638}
+@media(max-width:760px){.steps{grid-template-columns:1fr}.step{display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:center}.step img{border-radius:50%}.step h3{margin-top:0}}
+
+/* ways */
+.ways .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px}
+.way{position:relative;border-radius:4px;overflow:hidden;min-height:620px;display:flex;flex-direction:column;justify-content:flex-end}
+.way>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.way .box{position:relative;margin:24px;padding:30px;border-radius:4px;background:var(--cream)}
+.way.take{background:var(--char);color:var(--cream);justify-content:flex-start}
+.way.take>img{position:relative;height:300px;inset:auto}
+.way.take .box{background:transparent;margin:0;padding:30px 32px 34px}
+.way h3{font-size:clamp(28px,3vw,38px);margin-bottom:12px}
+.way p{color:var(--mute)}
+.way.take p{color:rgba(248,244,237,.75)}
+.ticks{list-style:none;padding:0;margin:20px 0 26px;display:grid;gap:8px;font-size:15px}
+.ticks li{display:flex;gap:10px}
+.ticks li::before{content:"";flex:none;width:7px;height:7px;margin-top:9px;border-radius:50%;background:var(--sage)}
+.dine-strip{display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:center;margin-bottom:22px}
+.dine-strip img{width:110px;height:80px;object-fit:cover;border-radius:3px}
+.dine-strip span{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.ways .wrap{grid-template-columns:1fr}.way{min-height:560px}}
+@media(max-width:520px){.way .box{margin:12px;padding:22px}.way{min-height:600px}}
+
+/* moments */
+.moments{background:#fff}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(150px,17vw,240px);gap:14px}
+.gal figure{margin:0;overflow:hidden;border-radius:4px;position:relative}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.gal figure:hover img{transform:scale(1.04)}
+.gal .a{grid-column:span 2;grid-row:span 2}
+.gal .b{grid-row:span 2}
+.gal .c{grid-column:span 3}
+.gal .note{background:var(--sage);color:var(--char);display:flex;flex-direction:column;justify-content:space-between;padding:24px}
+.gal .note q{font-family:"Playfair Display",serif;font-size:clamp(20px,2vw,26px);line-height:1.2;quotes:none}
+.gal .note small{font-size:14px}
+@media(max-width:760px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:160px}.gal .a{grid-row:span 2}.gal .b{grid-row:span 1}.gal .c{grid-column:span 2}}
+
+/* visit */
+.visit{background:var(--esp);color:var(--cream)}
+.visit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px)}
+.visit .kicker{color:var(--beige)}
+.visit .lede{color:rgba(248,244,237,.72);margin:18px 0 34px}
+.hours{width:100%;border-collapse:collapse;font-size:16px}
+.hours td{padding:12px 0;border-bottom:1px solid rgba(216,193,165,.22)}
+.hours td+td{text-align:right;white-space:nowrap}
+.hours tr.today td{color:var(--beige);font-weight:500}
+.contact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:34px;font-size:15px}
+.contact b{display:block;font-family:"Playfair Display",serif;font-weight:500;font-size:18px;margin-bottom:4px}
+.contact span,.contact a{color:rgba(248,244,237,.78)}
+.res{background:var(--cream);color:var(--ink);border-radius:4px;padding:clamp(24px,3.5vw,44px)}
+.res h3{font-size:30px;margin-bottom:6px}
+.res>p{color:var(--mute);margin-bottom:24px}
+.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.f label{display:grid;gap:6px;font-size:14px;font-weight:500;color:var(--esp)}
+.f .full{grid-column:1/-1}
+input,select,textarea{font:16px "DM Sans",sans-serif;color:var(--ink);background:#fff;border:1px solid #d9cbb8;border-radius:4px;min-height:48px;padding:10px 14px;width:100%}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--car);outline-offset:0;border-color:var(--car)}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{flex:1;min-width:52px;min-height:44px;border:1px solid #d9cbb8;border-radius:4px;background:#fff;font:500 15px "DM Sans";color:var(--esp);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--esp);color:var(--cream);border-color:var(--esp)}
+.res .btn{width:100%;margin-top:22px}
+.ok{display:none;margin-top:18px;padding:16px 18px;background:#eef0e8;border-left:3px solid var(--sage);font-size:15px}
+.ok.show{display:block}
+.ok a{font-weight:500}
+@media(max-width:860px){.visit .wrap{grid-template-columns:1fr}}
+@media(max-width:420px){.f,.contact{grid-template-columns:1fr}}
+
+/* footer */
+footer{background:var(--char);color:rgba(248,244,237,.7);padding:64px max(5vw,16px) 32px;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:36px}
+footer .logo{color:var(--cream);margin-bottom:14px}
+footer h5{margin:0 0 12px;font:500 15px "DM Sans";color:var(--cream)}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--cream)}
+.tagline{font-family:"Playfair Display",serif;font-style:italic;font-size:20px;color:var(--beige)}
+.fine{max-width:1240px;margin:48px auto 0;padding-top:22px;border-top:1px solid rgba(248,244,237,.12);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:13px}
+@media(max-width:820px){footer .wrap{grid-template-columns:1fr 1fr}footer .wrap>div:first-child{grid-column:1/-1}}
+
+/* menu tools */
+.mtools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:-16px 0 22px}
+.search{position:relative;flex:1 1 260px;max-width:380px}
+.search input{padding-left:42px;border-radius:999px}
+.search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.chip{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--esp);font:500 14px "DM Sans";cursor:pointer}
+.chip[aria-pressed=true]{background:var(--sage);border-color:var(--sage);color:var(--char)}
+.kcal{font-size:13px;color:var(--mute);white-space:nowrap}
+.item .tags{display:inline-flex;gap:6px;flex-wrap:wrap}
+.item h4{flex-wrap:wrap}
+.nores{padding:28px 0;color:var(--mute)}
+/* customiser */
+.modal{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(20,12,8,.5)}
+.modal.show{display:flex}
+.sheet{background:var(--cream);border-radius:6px;width:min(480px,100%);max-height:calc(100svh - 32px);overflow:auto;padding:28px}
+.sheet h3{font-size:28px;margin-bottom:4px}
+.sheet .sub{color:var(--mute);font-size:15px;margin-bottom:18px}
+.opt{margin-top:16px}
+.opt>span{display:block;font-size:14px;font-weight:500;color:var(--esp);margin-bottom:8px}
+.opt .seg button{font-size:14px;line-height:1.2;padding:6px 8px}
+.opt .seg small{display:block;font-size:12px;opacity:.75;font-weight:400}
+.sheet .go{display:flex;gap:12px;margin-top:24px;align-items:center}
+.sheet .go .btn{flex:1}
+/* club + gifts */
+.club{background:var(--sage);color:var(--char)}
+.club .kicker{color:#5b3a26}
+.club .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
+.panel{background:var(--cream);border-radius:6px;padding:clamp(22px,3vw,36px)}
+.stamps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:22px 0 8px;padding:20px;background:var(--esp);border-radius:6px}
+.stamps i{aspect-ratio:1;border-radius:50%;border:1.5px dashed rgba(216,193,165,.5);display:grid;place-items:center;color:var(--esp);font-style:normal;font-size:13px}
+.stamps i.on{background:var(--beige);border:0}
+.stamps i.free{border:1.5px solid var(--car);color:var(--beige);font-size:11px;text-align:center;line-height:1.1}
+.stamps svg{width:60%;height:60%}
+.cap{font-size:13px;color:var(--mute)}
+.perks{list-style:none;padding:0;margin:18px 0;display:grid;gap:10px}
+.perks li{display:grid;grid-template-columns:28px 1fr;gap:8px;align-items:start}
+.perks b{font-family:"Playfair Display",serif;font-weight:500;color:var(--car);font-size:18px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.row2 label,.panel label{display:grid;gap:6px;font-size:14px;font-weight:500;color:var(--esp)}
+.panel .btn{width:100%;margin-top:16px}
+.gcard{aspect-ratio:1.7;border-radius:10px;padding:22px 24px;background:linear-gradient(135deg,#4a2c21,#2b1914 60%,#3B241C);color:var(--cream);display:flex;flex-direction:column;justify-content:space-between;margin:18px 0 20px;position:relative;overflow:hidden;box-shadow:0 18px 30px -18px rgba(0,0,0,.6)}
+.gcard::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;border:1px solid rgba(216,193,165,.25)}
+.gcard .top{display:flex;justify-content:space-between;align-items:center;font-family:"Playfair Display",serif;font-size:18px}
+.gcard .amt{font-family:"Playfair Display",serif;font-size:clamp(30px,4vw,42px);color:var(--beige)}
+.gcard .msg{font-size:14px;color:rgba(248,244,237,.8);font-style:italic;min-height:1.4em;overflow-wrap:anywhere}
+.gcard .to{font-size:13px;color:rgba(248,244,237,.6)}
+.amts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.amts button{flex:1 1 0;min-width:0;min-height:44px;border:1px solid #d9cbb8;border-radius:4px;background:#fff;font:500 15px "DM Sans";color:var(--esp);cursor:pointer}
+.amts button[aria-pressed=true]{background:var(--esp);color:var(--cream);border-color:var(--esp)}
+@media(max-width:860px){.club .wrap{grid-template-columns:1fr}}
+@media(max-width:420px){.row2{grid-template-columns:1fr}}
+/* shop */
+.shop{background:#fff}
+.beans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.bag3{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--cream)}
+.pack{height:230px;display:grid;place-items:center;position:relative}
+.pack svg{height:200px;width:auto;filter:drop-shadow(0 14px 14px rgba(0,0,0,.18))}
+.bag3 .in{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.bag3 h3{font-size:24px}
+.notes{display:flex;gap:6px;flex-wrap:wrap}
+.notes span{font-size:13px;padding:2px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--mute)}
+.meta{display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}
+.bag3 .ctl{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end;margin-top:auto}
+.bag3 label{display:grid;gap:4px;font-size:13px;font-weight:500;color:var(--esp)}
+.bag3 label.sub-t{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--esp);cursor:pointer;min-height:36px}
+.sub-t input{width:20px;height:20px;min-height:0;accent-color:var(--car)}
+.bag3 .p{font-family:"Playfair Display",serif;font-size:24px;color:var(--esp)}
+@media(max-width:960px){.beans{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.beans{grid-template-columns:1fr}}
+/* events */
+.events{background:var(--esp);color:var(--cream)}
+.events .kicker{color:var(--beige)}
+.events .head .lede{color:rgba(248,244,237,.72)}
+.ev{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:24px;align-items:center;padding:26px 0;border-top:1px solid rgba(216,193,165,.22)}
+.ev:last-child{border-bottom:1px solid rgba(216,193,165,.22)}
+.date{text-align:center;border:1px solid rgba(216,193,165,.35);border-radius:6px;padding:10px 0}
+.date b{display:block;font-family:"Playfair Display",serif;font-weight:500;font-size:38px;line-height:1;color:var(--beige)}
+.date span{font-size:13px;color:rgba(248,244,237,.7)}
+.ev h3{font-size:26px;margin-bottom:6px}
+.ev p{color:rgba(248,244,237,.72);font-size:15px}
+.ev .info{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px;font-size:14px;color:var(--beige)}
+.ev .btn{color:var(--cream)}
+.ev .btn:hover{background:var(--cream);color:var(--esp);border-color:var(--cream)}
+@media(max-width:700px){.ev{grid-template-columns:76px minmax(0,1fr)}.ev .btn{grid-column:1/-1}.date b{font-size:30px}}
+/* bulk + faq */
+.bulk .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.bulk .panel{background:#fff;border:1px solid var(--line)}
+.offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0}
+.offers div{padding:16px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.offers b{display:block;font-family:"Playfair Display",serif;font-weight:500;font-size:18px;color:var(--esp)}
+.offers span{font-size:14px;color:var(--mute)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-of-type{border-top:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:18px 32px 18px 0;font-family:"Playfair Display",serif;font-size:20px;color:var(--esp);position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:14px;font:300 26px "DM Sans";color:var(--car);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 18px;color:var(--mute)}
+@media(max-width:860px){.bulk .wrap{grid-template-columns:1fr}.offers{grid-template-columns:1fr}}
+/* floating whatsapp + repeat */
+.wa-fab{position:fixed;right:18px;bottom:18px;z-index:45;width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.45);transition:transform .2s}
+.wa-fab:hover{transform:scale(1.06)}
+.bag-open .wa-fab{display:none}
+.repeat{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;padding:14px 16px;border:1px dashed var(--car);border-radius:6px;font-size:14px;color:var(--esp)}
+.repeat button{min-height:40px;padding:0 14px;border-radius:999px;border:0;background:var(--car);color:#fff;font:500 14px "DM Sans";cursor:pointer;white-space:nowrap}
+.bl small{grid-column:1/-1;color:var(--mute);font-size:13px;margin-top:-2px}
+
+/* bag drawer */
+.scrim{position:fixed;inset:0;background:rgba(20,12,8,.45);z-index:50;opacity:0;pointer-events:none;transition:opacity .3s}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--cream);z-index:51;transform:translateX(100%);transition:transform .38s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column}
+.bag-open .scrim{opacity:1;pointer-events:auto}
+.bag-open .drawer{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:22px 24px;border-bottom:1px solid var(--line)}
+.dh h3{font-size:26px}
+.x{width:44px;height:44px;border:0;background:transparent;font-size:26px;cursor:pointer;color:var(--esp)}
+.db{flex:1;overflow:auto;padding:8px 24px 24px}
+.bl{list-style:none;margin:0;padding:0}
+.bl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.bl b{font-family:"Playfair Display",serif;font-weight:500;font-size:18px}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:17px;color:var(--esp)}
+.qty output{min-width:26px;text-align:center;font-variant-numeric:tabular-nums}
+.empty{padding:48px 0;text-align:center;color:var(--mute)}
+.empty b{display:block;font-family:"Playfair Display",serif;font-weight:500;font-size:22px;color:var(--esp);margin-bottom:6px}
+.df{padding:20px 24px 24px;border-top:1px solid var(--line);background:#fff;display:grid;gap:12px}
+.tot{display:flex;justify-content:space-between;font-size:18px}
+.tot b{font-family:"Playfair Display",serif;font-weight:500;font-size:24px}
+.df .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.df .btn{width:100%}
+.df small{color:var(--mute);font-size:13px;text-align:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--char);color:var(--cream);padding:12px 22px;border-radius:999px;font-size:15px;z-index:60;opacity:0;pointer-events:none;transition:all .3s;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="Brew & Bloom home">
+    <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 19h20v5a10 10 0 0 1-20 0z"/><path d="M28 21h2.5a3.5 3.5 0 0 1 0 7H27"/><path d="M6 36h24"/><path d="M18 15c-3.2-1.6-3.6-5.6-.2-8.8 3.4 3.2 3 7.2.2 8.8z"/><path d="M18 15c.6-3.4 3.6-5 7-4.2-.8 3.4-3.6 4.8-7 4.2zM18 15c-.6-3.4-3.6-5-7-4.2.8 3.4 3.6 4.8 7 4.2z"/></svg>
+    Brew &amp; Bloom
+  </a>
+  <nav class="links" id="links">
+    <a href="#menu">Menu</a>
+    <a href="#shop">Shop beans</a>
+    <a href="#club">Club &amp; Gifts</a>
+    <a href="#events">Events</a>
+    <a href="#dine">Dine-in &amp; Takeaway</a>
+    <a href="#visit">Visit</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+  <button class="bagbtn" id="bagbtn" aria-label="Open takeaway bag"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Takeaway</span><b id="bagcount">0</b></button>
+</header>
+
+<main id="top">
+<section class="pour" id="pour">
+  <div class="stage">
+    <div class="pour-copy">
+      <h1>Good coffee. Beautiful moments.</h1>
+      <p>Specialty coffee, fresh bakes and an easy table, right at the heart of Greenleaf Residences.</p>
+      <div class="acts">
+        <a class="btn btn-car" href="#menu">Explore the menu</a>
+        <a class="txt" href="#dine">Order for takeaway</a>
+      </div>
+      <div class="stages" id="stages"><span>Espresso</span><span>Steamed milk</span><span>Velvet foam</span><b id="pct">0%</b></div>
+      <div class="open" id="openNow"><span class="dot"></span>Open today 7:30 am – 11:00 pm</div>
+    </div>
+    <div class="scene" id="scene" aria-hidden="true">
+      <div class="glass3d" id="g3d">
+        <svg viewBox="0 0 420 640" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <linearGradient id="gEsp" x1="0" x2="1"><stop offset="0" stop-color="#1e110c"/><stop offset=".45" stop-color="#4a2a1d"/><stop offset=".8" stop-color="#2c1911"/><stop offset="1" stop-color="#160c08"/></linearGradient>
+            <linearGradient id="gMilk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9d6bd"/><stop offset=".7" stop-color="#c79a6f"/><stop offset="1" stop-color="#8a5a3b"/></linearGradient>
+            <linearGradient id="gMilkX" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".4" stop-color="#000" stop-opacity="0"/><stop offset=".85" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient>
+            <linearGradient id="gFoam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf6ee"/><stop offset="1" stop-color="#e6d2b8"/></linearGradient>
+            <radialGradient id="gTop" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#fffaf2"/><stop offset="1" stop-color="#e8d5bb"/></radialGradient>
+            <linearGradient id="gGlass" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".12" stop-color="#fff" stop-opacity=".04"/><stop offset=".75" stop-color="#fff" stop-opacity=".02"/><stop offset=".92" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity=".3"/></linearGradient>
+            <linearGradient id="gBase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity=".06"/></linearGradient>
+            <linearGradient id="gJug" x1="0" x2="1"><stop offset="0" stop-color="#6d6a66"/><stop offset=".35" stop-color="#e9e6e1"/><stop offset=".55" stop-color="#b9b5ae"/><stop offset="1" stop-color="#57534f"/></linearGradient>
+            <radialGradient id="gShadow"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+            <radialGradient id="gGlow"><stop offset="0" stop-color="#B47A4B" stop-opacity=".45"/><stop offset="1" stop-color="#B47A4B" stop-opacity="0"/></radialGradient>
+            <clipPath id="inner"><path id="innerPath"/></clipPath>
+          </defs>
+          <ellipse cx="210" cy="420" rx="230" ry="230" fill="url(#gGlow)"/>
+          <ellipse id="shadow" cx="225" cy="604" rx="150" ry="18" fill="url(#gShadow)"/>
+          <path id="backRim" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="2"/>
+          <path id="body" fill="url(#gGlass)"/>
+          <g clip-path="url(#inner)">
+            <path id="lEsp" fill="url(#gEsp)"/>
+            <path id="lMilk" fill="url(#gMilk)"/>
+            <path id="lMilkX" fill="url(#gMilkX)"/>
+            <path id="lFoam" fill="url(#gFoam)"/>
+          </g>
+          <ellipse id="surf"/>
+          <ellipse id="ripple" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/>
+          <g id="art" opacity="0"><path id="artPath" fill="#8a5a3b" opacity=".85"/></g>
+          <g id="bubbles"></g>
+          <rect id="streamTop" rx="5"/>
+          <path id="frontEdges" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2.2"/>
+          <path id="frontRim" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="2.4"/>
+          <path id="base" fill="url(#gBase)" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/>
+          <rect id="hl" y="190" width="11" height="330" rx="5.5" fill="#fff" opacity=".38"/>
+          <rect id="hl2" y="200" width="4" height="250" rx="2" fill="#fff" opacity=".22"/>
+          <g class="steam" id="steam" opacity="0"><path d="M180 120c-14-18 14-30 0-50s10-30 4-46"/><path d="M212 116c-14-18 14-30 0-50s10-30 4-46"/><path d="M244 120c-14-18 14-30 0-50s10-30 4-46"/></g>
+          <g id="jug">
+            <path d="M0 0c-20 0-40 10-52 4l-6 14c18 8 40 4 58 10l30 120c4 16 18 24 34 24h70c16 0 30-8 34-24L200 28c4-14-6-28-20-28z" fill="url(#gJug)" stroke="rgba(0,0,0,.25)"/>
+            <path d="M196 40c22 0 34 14 30 38l-10 50c-4 18-18 24-30 20" fill="none" stroke="#8d8983" stroke-width="10" stroke-linecap="round"/>
+            <path d="M6 14l184 0" stroke="rgba(255,255,255,.6)" stroke-width="2"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="cue" id="cue"><span>Scroll to pour</span><i></i></div>
+</section>
+
+<section class="band intro">
+  <div class="wrap">
+    <div>
+      <div class="kicker">Our story</div>
+      <h2>A neighbourhood café, brewed with a roaster’s care.</h2>
+      <p class="lede">Brew &amp; Bloom began with a simple idea: the café downstairs should be as good as the best one in the city. Every cup starts with traceable beans, a dialled-in grinder and a barista who knows your order by the second visit.</p>
+      <div class="pillars">
+        <div><b>The beans</b><span>Single-origin Arabica from Chikmagalur and Coorg estates, roasted in small batches every week.</span></div>
+        <div><b>The bakes</b><span>Laminated by hand overnight and out of the oven before our doors open at 7:30.</span></div>
+        <div><b>The space</b><span>Sunlit tables, quiet corners for work and long sofas for slow Sunday catch-ups.</span></div>
+      </div>
+    </div>
+    <figure>
+      <img src="img/story.webp" alt="Sunlit window table with a French press, cups and a small flower pot">
+      <figcaption>“Come for the coffee, stay for the light.”</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band sig" id="signatures">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="kicker">Signature creations</div><h2>Four cups worth crossing the society for.</h2></div>
+      <p class="lede">Created in-house by our head barista, these are the drinks our regulars come back for.</p>
+    </div>
+    <div class="cards" id="sigCards"></div>
+  </div>
+</section>
+
+<section class="band" id="menu">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="kicker">The menu</div><h2>From first espresso to late dessert.</h2></div>
+      <p class="lede">Search, filter, and tap + to add to your takeaway bag. Every coffee can be customised: size, milk, extra shot and sweetness.</p>
+    </div>
+    <div class="mtools">
+      <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="mq" type="search" placeholder="Search the menu, e.g. latte, vegan, croissant" aria-label="Search the menu"></label>
+      <button class="chip" id="fBest" aria-pressed="false">Bestsellers</button>
+      <button class="chip" id="fVegan" aria-pressed="false">Vegan option</button>
+    </div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="menu-grid">
+      <figure class="menu-ph"><img id="menuImg" src="img/menu-hot.webp" alt=""><figcaption id="menuCap"></figcaption></figure>
+      <div><ul class="list" id="menuList"></ul><p class="menu-note"><span class="vg"></span> Vegetarian &nbsp; <span class="vg nv"></span> Non-vegetarian &nbsp;·&nbsp; Prices include GST.</p></div>
+    </div>
+  </div>
+</section>
+<section class="band club" id="club">
+  <div class="wrap">
+    <div class="panel">
+      <div class="kicker">Bloom Club</div>
+      <h2>Your tenth coffee is on us.</h2>
+      <p class="lede" style="margin-top:14px">Free to join. Collect a stamp with every handcrafted drink, dine-in or takeaway. No app to download: your card lives on your phone number.</p>
+      <div class="stamps" id="stamps" aria-label="Sample stamp card, 6 of 9 stamps collected"></div>
+      <p class="cap">Sample card: 6 stamps collected, 3 more for a free drink.</p>
+      <ul class="perks">
+        <li><b>1</b><span>A free drink of your choice after every 9 handcrafted drinks</span></li>
+        <li><b>2</b><span>A dessert on the house in your birthday week</span></li>
+        <li><b>3</b><span>First booking for workshops and members-only seasonal drinks</span></li>
+      </ul>
+      <form id="clubForm" class="row2" novalidate>
+        <label>Name<input id="cName" autocomplete="name" placeholder="Your name"></label>
+        <label>Mobile<input id="cPhone" type="tel" autocomplete="tel" placeholder="10-digit mobile"></label>
+        <button class="btn btn-car" type="submit" style="grid-column:1/-1;margin-top:4px">Join Bloom Club on WhatsApp</button>
+      </form>
+      <div class="ok" id="clubOk" role="status"></div>
+    </div>
+    <div class="panel" id="gifts">
+      <div class="kicker">Gift cards</div>
+      <h2>Give someone a beautiful moment.</h2>
+      <div class="gcard" aria-live="polite">
+        <div class="top"><span>Brew &amp; Bloom</span><span style="font-size:13px;font-family:'DM Sans'">Gift card</span></div>
+        <div><div class="amt" id="gAmt">₹1,000</div><div class="msg" id="gMsg">Coffee’s on me. Enjoy!</div></div>
+        <div class="to" id="gTo">For a friend · from you</div>
+      </div>
+      <div class="amts" id="amts"></div>
+      <div class="row2">
+        <label>To<input id="gToIn" placeholder="Their name" maxlength="30"></label>
+        <label>From<input id="gFromIn" placeholder="Your name" maxlength="30"></label>
+        <label style="grid-column:1/-1">Message<input id="gMsgIn" placeholder="Coffee’s on me. Enjoy!" maxlength="80"></label>
+      </div>
+      <a class="btn btn-car" id="gSend" href="#" target="_blank" rel="noopener">Order this gift card on WhatsApp</a>
+      <p class="cap" style="margin-top:10px">Pay by UPI and we send a digital card. Valid 12 months, usable on everything.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band craft">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="kicker">The craft</div><h2>From bean to cup, nothing rushed.</h2></div>
+      <p class="lede">Great coffee is a chain of small decisions. We make every one of them on purpose.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><img src="img/craft-beans.webp" alt="Freshly roasted coffee beans"><div><h3>Roasted weekly</h3><p>Medium roasts that keep the chocolate and stone-fruit notes of each estate. Never older than three weeks.</p></div></div>
+      <div class="step"><img src="img/craft-grind.webp" alt="Portafilter with fresh coffee grounds"><div><h3>Ground to order</h3><p>Every shot is weighed, ground fresh and pulled in 28 to 32 seconds. Our grinders are dialled in each morning.</p></div></div>
+      <div class="step"><img src="img/craft-cup.webp" alt="Black coffee with golden crema, seen from above"><div><h3>Served with care</h3><p>Milk steamed to 62°C for sweetness, poured with art, and served in warmed cups, or sealed tight to go.</p></div></div>
+    </div>
+  </div>
+</section>
+<section class="band shop" id="shop">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="kicker">Take Bloom home</div><h2>Our beans, ground the way you brew.</h2></div>
+      <p class="lede">Roasted every week, packed in 250 g valve bags. Pick your grind, or subscribe for a fresh bag every two weeks and save 10%.</p>
+    </div>
+    <div class="beans" id="beans"></div>
+  </div>
+</section>
+
+<section class="band ways" id="dine">
+  <div class="wrap">
+    <article class="way">
+      <img src="img/dinein.webp" alt="Bright café interior full of plants, wooden tables and hanging lights">
+      <div class="box">
+        <div class="kicker">Dine-in</div>
+        <h3>Stay a while.</h3>
+        <p>A calm, green room for coffee dates, laptop mornings and long weekend brunches.</p>
+        <ul class="ticks"><li>Free high-speed Wi-Fi and plug points at every work table</li><li>Table service, all day</li><li>Private corner for 8 to 12 guests on request</li></ul>
+        <div class="dine-strip"><img src="img/dinein-2.webp" alt="Café seating area with white chairs"><span>Seats 48 indoors, plus a shaded garden patio.</span></div>
+        <a class="btn btn-line" href="#visit">Reserve a table</a>
+      </div>
+    </article>
+    <article class="way take">
+      <img src="img/takeaway.webp" alt="Iced coffee in a takeaway cup with a straw">
+      <div class="box">
+        <div class="kicker">Takeaway</div>
+        <h3>Your usual, ready when you are.</h3>
+        <p>Build your order, choose a pickup time and send it to us on WhatsApp. We’ll have it ready at the counter.</p>
+        <ul class="ticks"><li>Ready in about 10 minutes</li><li>Recyclable cups and paper bags</li><li>Bring your own cup for ₹20 off</li></ul>
+        <button class="btn btn-car" id="openBag2">Start a takeaway order</button>
+      </div>
+    </article>
+  </div>
+</section>
+<section class="band events" id="events">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="kicker">Events &amp; workshops</div><h2>Learn, taste and gather.</h2></div>
+      <p class="lede">Small groups, real equipment, and coffee to take home. Bloom Club members book first.</p>
+    </div>
+    <div id="evList"></div>
+  </div>
+</section>
+
+<section class="band moments" id="moments">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="kicker">Moments</div><h2>Little rituals, every day.</h2></div>
+      <p class="lede">Share yours with <b>@brewandbloom.cafe</b> on Instagram.</p>
+    </div>
+    <div class="gal">
+      <figure class="a"><img src="img/g-cheers.webp" alt="Two friends clinking latte cups"></figure>
+      <figure class="b"><img src="img/g-terrace.webp" alt="Café tables on a quiet street terrace"></figure>
+      <figure><img src="img/g-flight.webp" alt="A flight of coffees on a round wooden table"></figure>
+      <figure><img src="img/g-toastie.webp" alt="Grilled sandwich with dips"></figure>
+      <figure class="note"><q>Your table is always ready.</q><small>Walk in, or reserve ahead below.</small></figure>
+      <figure class="c"><img src="img/g-room.webp" alt="Spacious café room with long wooden tables"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band bulk" id="bulk">
+  <div class="wrap">
+    <div>
+      <div class="kicker">Society &amp; office orders</div>
+      <h2>Coffee for the whole building.</h2>
+      <p class="lede" style="margin-top:14px">From a residents’ Diwali evening to a Monday team meeting, we deliver anywhere inside Greenleaf and nearby offices.</p>
+      <div class="offers">
+        <div><b>Coffee boxes</b><span>From 15 cups, delivered hot with milk, sugar and cups.</span></div>
+        <div><b>Bake platters</b><span>Croissants, muffins and brownies, sized for 10 to 100.</span></div>
+        <div><b>Coffee cart</b><span>A barista and espresso bar at your society event.</span></div>
+      </div>
+      <form class="panel" id="bulkForm" novalidate>
+        <div class="row2">
+          <label>For<select id="bType"><option>Society event</option><option>Office meeting</option><option>Birthday or party</option><option>Something else</option></select></label>
+          <label>Guests<input id="bCount" type="number" min="10" value="25" inputmode="numeric"></label>
+          <label>Date<input id="bDate" type="date"></label>
+          <label>Your name<input id="bWho" autocomplete="name" placeholder="Name"></label>
+          <label style="grid-column:1/-1">What do you need?<input id="bNote" placeholder="e.g. 30 coffees + croissant platter, 4 pm, Tower B"></label>
+        </div>
+        <button class="btn btn-car" type="submit">Get a quote on WhatsApp</button>
+        <div class="ok" id="bulkOk" role="status"></div>
+      </form>
+    </div>
+    <div class="faq">
+      <div class="kicker">Good to know</div>
+      <h2 style="margin-bottom:24px">Questions, answered.</h2>
+      <details open><summary>Can I work from the café?</summary><p>Yes. Work tables have plug points and our Wi-Fi is free. On weekends from 11 am to 3 pm we ask laptop guests to share bigger tables.</p></details>
+      <details><summary>Do you have dairy-free and vegan options?</summary><p>Any coffee can be made with oat or almond milk (+₹60). Look for “Vegan option” on the menu, or tap the filter.</p></details>
+      <details><summary>Are pets and kids welcome?</summary><p>Leashed pets are welcome on the garden patio, with water bowls on us. High chairs are available indoors.</p></details>
+      <details><summary>Is there parking?</summary><p>Guests can use visitor parking at Gate 2 for up to two hours. Residents can simply walk down.</p></details>
+      <details><summary>How do I pay?</summary><p>UPI, all major cards and cash. For takeaway you pay at pickup; gift cards and bulk orders are paid by UPI in advance.</p></details>
+      <details><summary>Do you deliver?</summary><p>We deliver within Greenleaf Residences for orders above ₹500. Outside the society, order from us on Swiggy or Zomato.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band visit" id="visit">
+  <div class="wrap">
+    <div>
+      <div class="kicker">Visit us</div>
+      <h2>Downstairs from home, a world away.</h2>
+      <p class="lede">Find us in the Clubhouse Arcade at Greenleaf Residences, beside the central garden. Residents and guests are always welcome.</p>
+      <table class="hours" id="hours"></table>
+      <div class="contact">
+        <div><b>Address</b><span>Shop 4, Clubhouse Arcade, Greenleaf Residences, Sector 12</span></div>
+        <div><b>Call or WhatsApp</b><span>+91 98765 43210</span></div>
+        <div><b>Email</b><span>hello@brewandbloom.cafe</span></div>
+        <div><b>Directions</b><a href="https://www.google.com/maps/search/?api=1&query=Greenleaf+Residences" target="_blank" rel="noopener">Open in Google Maps ↗</a></div>
+      </div>
+    </div>
+    <form class="res" id="resForm" novalidate>
+      <h3>Reserve a table</h3>
+      <p>We hold tables for 15 minutes. For groups over 12, give us a call.</p>
+      <div class="f">
+        <label>Name<input id="rName" required autocomplete="name" placeholder="Your name"></label>
+        <label>Phone<input id="rPhone" type="tel" required autocomplete="tel" placeholder="10-digit mobile"></label>
+        <label>Date<input id="rDate" type="date" required></label>
+        <label>Time<select id="rTime"></select></label>
+        <div class="full"><label style="margin-bottom:6px">Guests</label><div class="seg" id="rGuests"></div></div>
+        <label class="full">Occasion or request <textarea id="rNote" placeholder="Birthday, window seat, high chair…"></textarea></label>
+      </div>
+      <button class="btn btn-car" type="submit">Request reservation</button>
+      <div class="ok" id="resOk" role="status"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#top"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 19h20v5a10 10 0 0 1-20 0z"/><path d="M28 21h2.5a3.5 3.5 0 0 1 0 7H27"/><path d="M6 36h24"/><path d="M18 15c-3.2-1.6-3.6-5.6-.2-8.8 3.4 3.2 3 7.2.2 8.8z"/><path d="M18 15c.6-3.4 3.6-5 7-4.2-.8 3.4-3.6 4.8-7 4.2zM18 15c-.6-3.4-3.6-5-7-4.2.8 3.4 3.6 4.8 7 4.2z"/></svg>Brew &amp; Bloom</a>
+      <p class="tagline">Good Coffee. Beautiful Moments.</p>
+    </div>
+    <div><h5>Explore</h5><ul><li><a href="#menu">Menu</a></li><li><a href="#shop">Shop beans</a></li><li><a href="#club">Bloom Club</a></li><li><a href="#gifts">Gift cards</a></li><li><a href="#events">Events</a></li><li><a href="#bulk">Bulk orders</a></li><li><a href="#dine">Dine-in &amp; Takeaway</a></li><li><a href="#visit">Reserve</a></li></ul></div>
+    <div><h5>Hours</h5><ul><li>Mon – Fri · 7:30 am – 10:30 pm</li><li>Sat – Sun · 8:00 am – 11:30 pm</li></ul></div>
+    <div><h5>Follow</h5><ul><li><a href="#moments">Instagram</a></li><li><a href="#moments">Facebook</a></li><li><a href="#visit">Google reviews</a></li></ul></div>
+  </div>
+  <div class="fine"><span>© 2026 Brew &amp; Bloom Café</span><span>Website design by <a href="https://pixoradesigns.com" target="_blank" rel="noopener" style="color:var(--beige)">Pixora Designs</a> · WhatsApp <a href="https://wa.me/918360590488?text=Hi%20Pixora%20Designs!%20I%20saw%20the%20Brew%20%26%20Bloom%20caf%C3%A9%20demo%20and%20want%20a%20website%20like%20this." target="_blank" rel="noopener" style="color:var(--beige);white-space:nowrap">+91 83605 90488</a> · Demo concept: brand, address, prices and contact details are samples.</span></div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Takeaway bag" aria-hidden="true">
+  <div class="dh"><h3>Your takeaway</h3><button class="x" id="closeBag" aria-label="Close">×</button></div>
+  <div class="db"><ul class="bl" id="bagList"></ul></div>
+  <div class="df" id="bagFoot">
+    <div class="tot"><span>Total</span><b class="price" id="bagTotal">₹0</b></div>
+    <div class="two">
+      <label style="display:grid;gap:4px;font-size:13px;font-weight:500">Pickup<select id="pickup"></select></label>
+      <label style="display:grid;gap:4px;font-size:13px;font-weight:500">Name<input id="bName" placeholder="For the cup" autocomplete="given-name"></label>
+    </div>
+    <a class="btn btn-car" id="waBtn" href="#" target="_blank" rel="noopener">Send order on WhatsApp</a>
+    <button class="btn btn-line" id="copyBtn" type="button">Copy order</button>
+    <small>Pay at pickup by UPI, card or cash.</small>
+  </div>
+</aside>
+<div class="modal" id="cust" role="dialog" aria-modal="true" aria-labelledby="custName">
+  <div class="sheet">
+    <h3 id="custName">Cappuccino</h3>
+    <p class="sub" id="custDesc"></p>
+    <div class="opt"><span>Size</span><div class="seg" data-o="size"></div></div>
+    <div class="opt"><span>Milk</span><div class="seg" data-o="milk"></div></div>
+    <div class="opt"><span>Extra shot</span><div class="seg" data-o="shot"></div></div>
+    <div class="opt"><span>Sweetness</span><div class="seg" data-o="sweet"></div></div>
+    <div class="go"><button class="btn btn-line" type="button" id="custCancel">Cancel</button><button class="btn btn-car" type="button" id="custAdd">Add · ₹260</button></div>
+  </div>
+</div>
+<a class="wa-fab" href="https://wa.me/?text=Hi%20Brew%20%26%20Bloom!" target="_blank" rel="noopener" aria-label="Chat with Brew &amp; Bloom on WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const rs=n=>'₹'+n.toLocaleString('en-IN');
+const SIG=[
+ {id:'s1',n:'Caramel Cloud Cold Brew',d:'18-hour cold brew, house salted caramel and a slow-falling cream float.',p:360,img:'sig-caramel',alt:'Iced cold brew with cream swirling through it'},
+ {id:'s2',n:'Rose Cardamom Latte',d:'Double ristretto, steamed milk, green cardamom and a whisper of rose.',p:340,img:'sig-rose',alt:'Latte with leaf latte art on a saucer'},
+ {id:'s3',n:'Velvet Flat White',d:'Our Chikmagalur single origin with micro-foamed milk. Silky and strong.',p:290,img:'sig-velvet',alt:'Milk being poured into a flat white held in hand'},
+ {id:'s4',n:'Estate Espresso',d:'This week’s single-origin shot: dark chocolate, plum and a long, sweet finish.',p:190,img:'sig-espresso',alt:'Espresso in a black cup on a dark table'}
+];
+const MENU=[
+ {k:'Hot coffee',img:'menu-hot',cap:'Cappuccinos and lattes, poured with care.',alt:'Lattes with latte art among green plants',items:[
+  ['h1','Espresso','A single-origin double shot.',180],['h2','Americano','Espresso lengthened with hot water.',220],['h3','Cappuccino','Equal parts espresso, milk and dense foam.',260],['h4','Café Latte','Espresso with silky steamed milk.',280],['h5','Mocha','Belgian dark chocolate, espresso and milk.',320],['h6','Cortado','Espresso cut with a little warm milk.',240]]},
+ {k:'Cold & iced',img:'menu-cold',cap:'Built over ice, never watered down.',alt:'Iced latte in a glass on a wooden table',items:[
+  ['c1','Classic Cold Brew','Steeped 18 hours. Smooth and low in acidity.',290],['c2','Iced Latte','Espresso over ice and cold milk.',300],['c3','Iced Spanish Latte','Condensed milk sweetness with a double shot.',330],['c4','Coffee Frappé','Blended iced coffee, whipped cream on top.',340],['c5','Espresso Tonic','A double shot over tonic and orange peel.',310]]},
+ {k:'Bakery',img:'menu-bakery',cap:'Baked every morning before we open.',alt:'Golden croissants dusted with flour',items:[
+  ['b1','Butter Croissant','Hand-laminated with French-style butter.',190,'v'],['b2','Almond Croissant','Twice-baked with almond cream and flakes.',240,'v'],['b3','Pain au Chocolat','Flaky pastry with two bars of dark chocolate.',220,'v'],['b4','Cinnamon Roll','Brown butter glaze, sticky centre.',210,'v'],['b5','Blueberry Muffin','Crumb-topped, bursting with berries.',180,'v']]},
+ {k:'Sandwiches & bites',img:'menu-bites',cap:'Proper food for lunch and late hunger.',alt:'Cheeseburger with lettuce, tomato and onion',items:[
+  ['f1','Avocado Sourdough Toast','Smashed avocado, chilli flakes, feta, microgreens.',340,'v'],['f2','Pesto Paneer Panini','Grilled paneer, basil pesto, sun-dried tomato.',320,'v'],['f3','Chipotle Chicken Sandwich','Pulled chicken, chipotle mayo, pickled onion.',360,'n'],['f4','Bloom Smash Burger','Double patty, cheddar, house sauce, brioche bun.',420,'n'],['f5','Garden Veg Burger','Crispy veg patty, slaw and mint mayo.',360,'v'],['f6','Truffle Parmesan Fries','Hand-cut fries with truffle oil.',260,'v']]},
+ {k:'Desserts',img:'menu-desserts',cap:'Something sweet to finish.',alt:'Stack of fudgy chocolate brownies',items:[
+  ['d1','Belgian Chocolate Brownie','Fudgy, warm, with sea salt.',240,'v'],['d2','Basque Burnt Cheesecake','Caramelised top, creamy centre.',320,'v'],['d3','Tiramisu','Espresso-soaked layers, mascarpone, cocoa.',340,'v'],['d4','Affogato','Vanilla bean gelato drowned in espresso.',280,'v']]},
+ {k:'Not coffee',img:'menu-refresh',cap:'Bright, cold and refreshing.',alt:'Iced tea with lime and mint on a dark table',items:[
+  ['n1','Sparkling Lemon Iced Tea','Black tea, fresh lime and soda.',240],['n2','Hibiscus Berry Cooler','Hibiscus, mixed berries, mint.',260],['n3','Ceremonial Matcha Latte','Whisked matcha with your choice of milk.',320],['n4','Hot Chocolate','Belgian chocolate and steamed milk.',290],['n5','Masala Chai','Brewed with fresh ginger and whole spices.',180]]}
+];
+const ALL={};SIG.forEach(s=>ALL[s.id]={n:s.n,p:s.p});MENU.forEach(c=>c.items.forEach(i=>ALL[i[0]]={n:i[1],p:i[3]}));
+
+/* signatures */
+$('#sigCards').innerHTML=SIG.map(s=>`<article class="card"><div class="ph"><img src="img/${s.img}.webp" alt="${s.alt}"></div><h3>${s.n}</h3><p>${s.d}</p><div class="row"><span class="price">${rs(s.p)}</span><button class="add" data-add="${s.id}">Add to takeaway</button></div></article>`).join('');
+
+/* menu */
+const META={h1:[10],h2:[15,'v'],h3:[130,'b'],h4:[190,'b'],h5:[290],h6:[100],c1:[15,'bv'],c2:[180,'v'],c3:[260,'b'],c4:[380],c5:[90,'v'],b1:[310,'b'],b2:[420],b3:[340],b4:[390],b5:[360],f1:[420,'b'],f2:[480],f3:[520],f4:[780,'b'],f5:[610],f6:[430,'v'],d1:[410,'b'],d2:[450],d3:[390],d4:[210],n1:[110,'v'],n2:[120,'v'],n3:[170,'v'],n4:[310],n5:[140]};
+const CUST=new Set(['s1','s2','s3','h2','h3','h4','h5','h6','c1','c2','c3','c4','n3','n4','n5']);
+let cur=0,fB=false,fV=false;
+const tabs=$('#tabs');
+tabs.innerHTML=MENU.map((c,i)=>`<button class="tab" role="tab" id="tab${i}" aria-selected="${i===0}" data-i="${i}">${c.k}</button>`).join('');
+const itemHTML=([id,n,d,p,v])=>{const m=META[id]||[0,''];const tg=(m[1]||'');
+ return`<li class="item"><h4>${v?`<span class="vg${v==='n'?' nv':''}" aria-label="${v==='n'?'Non-vegetarian':'Vegetarian'}"></span>`:''}${n}<span class="tags">${tg.includes('b')?'<span class="tag">Bestseller</span>':''}${tg.includes('v')?'<span class="tag" style="color:#5f6b4a;border-color:#a5a995">Vegan option</span>':''}</span></h4><span class="price">${rs(p)}</span><button class="add" data-add="${id}" aria-label="Add ${n} to takeaway">+</button><p>${d} <span class="kcal">· ${m[0]} kcal</span></p></li>`};
+const showMenu=i=>{cur=i;const c=MENU[i];const q=$('#mq').value.trim().toLowerCase();
+ tabs.querySelectorAll('.tab').forEach((t,j)=>t.setAttribute('aria-selected',!q&&j===i));
+ const im=$('#menuImg');if(!im.src.endsWith(c.img+'.webp')){im.style.opacity=0;setTimeout(()=>{im.src=`img/${c.img}.webp`;im.alt=c.alt;im.style.opacity=1},150)}
+ const pool=q?MENU.flatMap(x=>x.items):c.items;
+ const list=pool.filter(it=>{const tg=(META[it[0]]||[0,''])[1]||'';return(!fB||tg.includes('b'))&&(!fV||tg.includes('v'))&&(!q||(it[1]+' '+it[2]+' '+(tg.includes('v')?'vegan':'')).toLowerCase().includes(q))});
+ $('#menuCap').textContent=q?`Results for “${$('#mq').value.trim()}” across the menu`:c.cap;
+ $('#menuList').innerHTML=list.length?list.map(itemHTML).join(''):'<li class="nores">Nothing matches yet. Try “latte”, “vegan” or “chocolate”.</li>';
+};
+tabs.addEventListener('click',e=>{const t=e.target.closest('.tab');if(t){$('#mq').value='';showMenu(+t.dataset.i)}});
+tabs.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=(cur+(e.key==='ArrowRight'?1:MENU.length-1))%MENU.length;showMenu(n);$('#tab'+n).focus()}});
+$('#mq').addEventListener('input',()=>showMenu(cur));
+$('#fBest').addEventListener('click',e=>{fB=!fB;e.currentTarget.setAttribute('aria-pressed',fB);showMenu(cur)});
+$('#fVegan').addEventListener('click',e=>{fV=!fV;e.currentTarget.setAttribute('aria-pressed',fV);showMenu(cur)});
+showMenu(0);
+MENU.forEach(c=>{const i=new Image();i.src=`img/${c.img}.webp`});
+
+/* hours */
+const H=[['Monday','7:30 am – 10:30 pm'],['Tuesday','7:30 am – 10:30 pm'],['Wednesday','7:30 am – 10:30 pm'],['Thursday','7:30 am – 10:30 pm'],['Friday','7:30 am – 11:00 pm'],['Saturday','8:00 am – 11:30 pm'],['Sunday','8:00 am – 11:30 pm']];
+const today=(new Date().getDay()+6)%7;
+$('#hours').innerHTML=H.map((h,i)=>`<tr class="${i===today?'today':''}"><td>${h[0]}${i===today?' · today':''}</td><td>${h[1]}</td></tr>`).join('');
+$('#openNow').innerHTML=`<span class="dot"></span>Open today ${H[today][1]}`;
+
+/* nav */
+const nav=$('#nav');const onS=()=>nav.classList.toggle('solid',scrollY>(document.getElementById('pour').offsetHeight-80)||$('#links').classList.contains('open'));addEventListener('scroll',onS,{passive:true});onS();
+$('#burger').addEventListener('click',()=>{const o=$('#links').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o);onS()});
+$('#links').addEventListener('click',e=>{if(e.target.tagName==='A'){$('#links').classList.remove('open');$('#burger').setAttribute('aria-expanded',false);onS()}});
+
+/* beans shop data (joins the bag) */
+const BEANS=[
+ {id:'p1',n:'Greenleaf House Blend',o:'Chikmagalur, medium roast',notes:['Dark chocolate','Hazelnut','Caramel'],p:650,c:'#3B241C',a:'#D8C1A5',best:'milk drinks & espresso'},
+ {id:'p2',n:'Coorg Estate Single Origin',o:'Coorg, light-medium roast',notes:['Orange','Jaggery','Cocoa nib'],p:780,c:'#A5A995',a:'#252321',best:'pour-over & French press'},
+ {id:'p3',n:'Monsoon Malabar',o:'Malabar coast, medium-dark',notes:['Spice','Earthy','Low acidity'],p:720,c:'#B47A4B',a:'#F8F4ED',best:'South Indian filter & moka pot'}];
+BEANS.forEach(b=>ALL[b.id]={n:b.n+' 250 g',p:b.p});
+const GRINDS=['Whole bean','Espresso','Moka pot','Filter (South Indian)','Pour-over','French press'];
+/* bag: each line keeps its options and their extra cost */
+let bag={},last=null;
+try{bag=JSON.parse(localStorage.getItem('bb-bag2'))||{};last=JSON.parse(localStorage.getItem('bb-last'))}catch(e){}
+for(const k in bag)if(!bag[k]||!ALL[bag[k].id])delete bag[k];
+const unit=b=>Math.max(0,ALL[b.id].p+b.x);
+const addLine=(id,x=0,l='',q=1)=>{const k=id+'|'+l;if(bag[k])bag[k].q+=q;else bag[k]={id,x,l,q};render()};
+const pick=$('#pickup');
+const slots=()=>{const d=new Date();const o=['As soon as possible (~10 min)'];d.setMinutes(Math.ceil((d.getMinutes()+20)/15)*15,0,0);for(let i=0;i<8;i++){o.push(d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'}));d.setMinutes(d.getMinutes()+15)}pick.innerHTML=o.map(t=>`<option>${t}</option>`).join('')};slots();
+const total=()=>Object.values(bag).reduce((s,b)=>s+b.q*unit(b),0);
+const text=()=>{const l=Object.values(bag).map(b=>`${b.q} × ${ALL[b.id].n}${b.l?' ('+b.l+')':''}: ${rs(b.q*unit(b))}`);
+ return `Hi Brew & Bloom! Takeaway order${$('#bName').value.trim()?' for '+$('#bName').value.trim():''}:\n${l.join('\n')}\nTotal: ${rs(total())}\nPickup: ${pick.value}`};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const render=()=>{try{localStorage.setItem('bb-bag2',JSON.stringify(bag))}catch(e){}
+ const ent=Object.entries(bag);const count=ent.reduce((s,[,b])=>s+b.q,0);
+ $('#bagcount').textContent=count;$('#bagbtn').classList.toggle('has',count>0);
+ const rep=last&&last.length?`<div class="repeat"><span>Your last order · ${last.reduce((s,b)=>s+b.q,0)} items</span><button type="button" id="repeatBtn">Order again</button></div>`:'';
+ $('#bagList').innerHTML=ent.length?ent.map(([k,b])=>`<li><b>${esc(ALL[b.id].n)}</b><span class="price">${rs(b.q*unit(b))}</span>${b.l?`<small>${esc(b.l)}</small>`:''}<span style="color:var(--mute);font-size:14px">${rs(unit(b))} each</span><span class="qty"><button data-dec="${esc(k)}" aria-label="One less">−</button><output>${b.q}</output><button data-inc="${esc(k)}" aria-label="One more">+</button></span></li>`).join('')+rep:`<li class="empty" style="display:block;border:0"><b>Your bag is empty</b>Add a coffee or a croissant from the menu to get started.${rep}</li>`;
+ $('#bagFoot').style.display=ent.length?'grid':'none';
+ $('#bagTotal').textContent=rs(total());
+ $('#waBtn').href='https://wa.me/?text='+encodeURIComponent(text());
+};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),1800)};
+/* drink customiser */
+const OPTS={size:[['Regular',0],['Large',40]],milk:[['Dairy',0],['Oat',60],['Almond',60],['Skimmed',0]],shot:[['No',0],['Extra shot',50]],sweet:[['Regular',0],['Less sweet',0],['No sugar',0]]};
+let cId=null,cSel={};
+const cust=$('#cust');
+const cPrice=()=>ALL[cId].p+Object.entries(cSel).reduce((s,[o,i])=>s+OPTS[o][i][1],0);
+const cDraw=()=>{cust.querySelectorAll('.seg').forEach(g=>{const o=g.dataset.o;g.innerHTML=OPTS[o].map(([n,x],i)=>`<button type="button" data-i="${i}" aria-pressed="${cSel[o]===i}">${n}${x?`<small>+${rs(x)}</small>`:''}</button>`).join('')});$('#custAdd').textContent=`Add to bag · ${rs(cPrice())}`};
+const openCust=id=>{cId=id;cSel={size:0,milk:0,shot:0,sweet:0};$('#custName').textContent=ALL[id].n;
+ const src=SIG.find(s=>s.id===id)||MENU.flatMap(c=>c.items).map(i=>({id:i[0],d:i[2]})).find(s=>s.id===id);$('#custDesc').textContent=src?src.d:'';
+ if(id==='c1'||id==='n5'){cSel.shot=0}cDraw();cust.classList.add('show');$('#custAdd').focus()};
+const closeCust=()=>cust.classList.remove('show');
+cust.addEventListener('click',e=>{if(e.target===cust)closeCust();const b=e.target.closest('.seg button');if(b){cSel[b.parentNode.dataset.o]=+b.dataset.i;cDraw()}});
+$('#custCancel').addEventListener('click',closeCust);
+$('#custAdd').addEventListener('click',()=>{const l=Object.entries(cSel).filter(([o,i])=>i>0).map(([o,i])=>OPTS[o][i][0]+(o==='milk'?' milk':'')).join(', ');
+ addLine(cId,cPrice()-ALL[cId].p,l);closeCust();toast(`${ALL[cId].n} added to your bag`)});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a){const k=a.dataset.add;if(CUST.has(k)){openCust(k)}else{addLine(k);toast(`${ALL[k].n} added to your bag`)}}
+ const i=e.target.closest('[data-inc]');if(i){bag[i.dataset.inc].q++;render()}
+ const d=e.target.closest('[data-dec]');if(d){const k=d.dataset.dec;if(--bag[k].q<=0)delete bag[k];render()}
+ if(e.target.id==='repeatBtn'&&last){last.forEach(b=>{if(ALL[b.id])addLine(b.id,b.x,b.l,b.q)});toast('Your last order is back in the bag')}});
+const openBag=o=>{document.body.classList.toggle('bag-open',o);$('#drawer').setAttribute('aria-hidden',!o);if(o){slots();render();$('#closeBag').focus()}};
+$('#bagbtn').addEventListener('click',()=>openBag(true));
+$('#openBag2').addEventListener('click',()=>{if(Object.keys(bag).length)openBag(true);else{location.hash='menu';toast('Pick your favourites with +')}});
+$('#closeBag').addEventListener('click',()=>openBag(false));$('#scrim').addEventListener('click',()=>openBag(false));
+addEventListener('keydown',e=>{if(e.key==='Escape'){openBag(false);closeCust()}});
+pick.addEventListener('change',render);$('#bName').addEventListener('input',render);
+$('#waBtn').addEventListener('click',()=>{last=Object.values(bag);try{localStorage.setItem('bb-last',JSON.stringify(last))}catch(e){}});
+$('#copyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text());toast('Order copied')}catch(e){toast('Copy not allowed here')}});
+render();
+
+/* shop */
+const pack=b=>`<svg viewBox="0 0 120 170"><path d="M18 20h84l6 140H12z" fill="${b.c}"/><path d="M18 20h84l-2 12H20z" fill="rgba(0,0,0,.18)"/><path d="M12 160h96l-2 6H14z" fill="rgba(0,0,0,.25)"/><rect x="22" y="58" width="76" height="70" rx="4" fill="${b.a}" opacity=".95"/><g transform="translate(44 64) scale(.8)" fill="none" stroke="${b.c}" stroke-width="2" stroke-linecap="round"><path d="M8 19h20v5a10 10 0 0 1-20 0z"/><path d="M28 21h2.5a3.5 3.5 0 0 1 0 7H27"/><path d="M18 15c-3.2-1.6-3.6-5.6-.2-8.8 3.4 3.2 3 7.2.2 8.8z"/></g><text x="60" y="110" text-anchor="middle" font-family="Playfair Display,serif" font-size="8.2" fill="${b.c}">BREW &amp; BLOOM</text><text x="60" y="121" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="5.6" fill="${b.c}">250 g · whole or ground</text><circle cx="60" cy="40" r="4" fill="rgba(255,255,255,.25)"/><path d="M26 22l-4 136" stroke="rgba(255,255,255,.18)" stroke-width="4"/></svg>`;
+$('#beans').innerHTML=BEANS.map(b=>`<article class="bag3"><div class="pack" style="background:color-mix(in srgb,${b.c} 14%,#fff)">${pack(b)}</div><div class="in"><h3>${b.n}</h3><div class="meta"><span>${b.o}</span></div><div class="notes">${b.notes.map(n=>`<span>${n}</span>`).join('')}</div><p class="cap">Best for ${b.best}</p>
+ <div class="ctl"><label>Grind<select data-grind="${b.id}">${GRINDS.map(g=>`<option>${g}</option>`).join('')}</select></label><span class="p price" data-bp="${b.id}">${rs(b.p)}</span></div>
+ <label class="sub-t"><input type="checkbox" data-sub="${b.id}"> Subscribe: every 2 weeks, save 10%</label>
+ <button class="btn btn-line" data-buy="${b.id}">Add to bag</button></div></article>`).join('');
+$('#beans').addEventListener('change',e=>{const s=e.target.closest('[data-sub]');if(s){const b=BEANS.find(x=>x.id===s.dataset.sub);$(`[data-bp="${b.id}"]`).textContent=rs(s.checked?Math.round(b.p*.9):b.p)}});
+$('#beans').addEventListener('click',e=>{const t=e.target.closest('[data-buy]');if(!t)return;const id=t.dataset.buy,b=BEANS.find(x=>x.id===id);
+ const g=$(`[data-grind="${id}"]`).value,sub=$(`[data-sub="${id}"]`).checked;
+ addLine(id,sub?-Math.round(b.p*.1):0,g+(sub?', subscription every 2 weeks':''));toast(`${b.n} added to your bag`)});
+
+/* club */
+$('#stamps').innerHTML=[...Array(10)].map((_,i)=>i<6?'<i class="on"><svg viewBox="0 0 40 40" fill="none" stroke="#3B241C" stroke-width="2.4" stroke-linecap="round"><path d="M8 19h20v5a10 10 0 0 1-20 0z"/><path d="M18 15c-3.2-1.6-3.6-5.6-.2-8.8 3.4 3.2 3 7.2.2 8.8z"/></svg></i>':i===9?'<i class="free">Free<br>drink</i>':'<i></i>').join('');
+const okMsg=(el,txt,link,label)=>{el.innerHTML='';const s=document.createElement('span');s.textContent=txt+' ';el.append(s);if(link){const a=document.createElement('a');a.href=link;a.target='_blank';a.rel='noopener';a.textContent=label;el.append(a)}el.classList.add('show')};
+$('#clubForm').addEventListener('submit',e=>{e.preventDefault();const n=$('#cName').value.trim(),p=$('#cPhone').value.replace(/\D/g,'');
+ if(!n||p.length<10)return okMsg($('#clubOk'),'Add your name and a 10-digit mobile to join.');
+ okMsg($('#clubOk'),`Welcome, ${n}! Your card starts with your next drink.`,'https://wa.me/?text='+encodeURIComponent(`Hi Brew & Bloom! Please add me to Bloom Club. Name: ${n}, mobile: ${p}.`),'Send on WhatsApp to activate →')});
+/* gift card */
+let gA=1000;const AM=[500,1000,2000,3000];
+const gDraw=()=>{$('#amts').innerHTML=AM.map(a=>`<button type="button" data-a="${a}" aria-pressed="${a===gA}">${rs(a)}</button>`).join('');
+ const to=$('#gToIn').value.trim()||'a friend',fr=$('#gFromIn').value.trim()||'you',msg=$('#gMsgIn').value.trim()||'Coffee’s on me. Enjoy!';
+ $('#gAmt').textContent=rs(gA);$('#gMsg').textContent=msg;$('#gTo').textContent=`For ${to} · from ${fr}`;
+ $('#gSend').href='https://wa.me/?text='+encodeURIComponent(`Hi Brew & Bloom! I'd like a ${rs(gA)} gift card for ${to}, from ${fr}. Message: "${msg}"`)};
+$('#amts').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b){gA=+b.dataset.a;gDraw()}});
+['#gToIn','#gFromIn','#gMsgIn'].forEach(s=>$(s).addEventListener('input',gDraw));gDraw();
+/* events: dates follow today */
+const nextDow=(dow,addWeeks=0)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+((dow-d.getDay()+7)%7||7)+addWeeks*7);return d};
+const EV=[
+ {d:nextDow(6),t:'11:00 am – 1:00 pm',n:'Latte art for beginners',x:'Steam milk like a pro and pour your first heart and tulip. All milk and coffee included.',p:'₹1,200',seats:'4 of 8 seats left'},
+ {d:nextDow(4),t:'6:30 pm – 7:30 pm',n:'Cupping: taste three estates',x:'Slurp, score and compare our Chikmagalur, Coorg and Malabar coffees with our roaster.',p:'₹600',seats:'6 of 12 seats left'},
+ {d:nextDow(0,1),t:'5:00 pm – 7:00 pm',n:'Sunday acoustic evening',x:'Local musicians in the garden, with a special seasonal menu. Entry is free; tables fill fast.',p:'Free entry',seats:'Reserve a table'}].sort((a,b)=>a.d-b.d);
+$('#evList').innerHTML=EV.map(v=>{const ds=v.d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
+ return`<div class="ev"><div class="date"><b>${v.d.getDate()}</b><span>${v.d.toLocaleDateString('en-IN',{month:'short'})} · ${v.d.toLocaleDateString('en-IN',{weekday:'short'})}</span></div><div><h3>${v.n}</h3><p>${v.x}</p><div class="info"><span>${ds}, ${v.t}</span><span>${v.p}</span><span>${v.seats}</span></div></div><a class="btn btn-line" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(`Hi Brew & Bloom! I'd like to book a seat for "${v.n}" on ${ds}.`)}">Book a seat</a></div>`}).join('');
+/* bulk orders */
+{const t=new Date();t.setDate(t.getDate()+3);$('#bDate').value=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`}
+$('#bulkForm').addEventListener('submit',e=>{e.preventDefault();const who=$('#bWho').value.trim(),n=+$('#bCount').value;
+ if(!who)return okMsg($('#bulkOk'),'Add your name so we know who to call back.');
+ const ds=new Date($('#bDate').value+'T00:00').toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
+ okMsg($('#bulkOk'),`${$('#bType').value} for ${n} guests on ${ds}. We reply with a quote within the hour.`,'https://wa.me/?text='+encodeURIComponent(`Hi Brew & Bloom! Quote request from ${who}: ${$('#bType').value}, ${n} guests, ${ds}. ${$('#bNote').value.trim()}`),'Send on WhatsApp →')});
+
+/* reservation */
+const pad=n=>String(n).padStart(2,'0');const now=new Date();
+$('#rDate').value=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;$('#rDate').min=$('#rDate').value;
+const times=[];for(let h=8;h<=22;h++)for(const m of[0,30])times.push(new Date(2026,0,1,h,m).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'}));
+$('#rTime').innerHTML=times.map(t=>`<option${t.startsWith('7:00 pm')?' selected':''}>${t}</option>`).join('');
+let guests=2;const g=$('#rGuests');
+g.innerHTML=['1','2','3','4','5','6','7+'].map(n=>`<button type="button" aria-pressed="${n==='2'}" data-g="${n}">${n}</button>`).join('');
+g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;guests=b.dataset.g;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+$('#resForm').addEventListener('submit',e=>{e.preventDefault();const ok=$('#resOk');
+ const n=$('#rName').value.trim(),p=$('#rPhone').value.replace(/\D/g,'');
+ if(!n||p.length<10){ok.textContent='Please add your name and a 10-digit mobile number.';ok.classList.add('show');(n?$('#rPhone'):$('#rName')).focus();return}
+ const d=new Date($('#rDate').value+'T00:00');const ds=d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
+ const msg=`Hi Brew & Bloom! I'd like to reserve a table for ${guests} on ${ds} at ${$('#rTime').value}. Name: ${n}, phone: ${p}.${$('#rNote').value.trim()?' Note: '+$('#rNote').value.trim():''}`;
+ ok.innerHTML='';const s=document.createElement('span');s.textContent=`Table for ${guests} on ${ds} at ${$('#rTime').value}. `;const a=document.createElement('a');a.href='https://wa.me/?text='+encodeURIComponent(msg);a.target='_blank';a.rel='noopener';a.textContent='Send request on WhatsApp to confirm →';ok.append(s,a);ok.classList.add('show')});
+}
+</script>
+<script>
+{
+const NS='http://www.w3.org/2000/svg',$=id=>document.getElementById(id);
+const sec=$('pour'),g3d=$('g3d'),scene=$('scene'),stage=sec.querySelector('.stage');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const CX=210,TOP=140,BOT=560,IB=530,K=.16;
+const ow=y=>104+24*(BOT-y)/(BOT-TOP);
+const iw=y=>ow(y)-9;
+const lvl=f=>IB-f*(IB-160);
+const cl=v=>Math.max(0,Math.min(1,v));
+const set=(el,o)=>{for(const k in o)el.setAttribute(k,o[k])};
+/* static glass */
+const tw=ow(TOP),bw=ow(BOT),ibw=iw(IB),itw=iw(TOP);
+$('innerPath').setAttribute('d',`M${CX-itw} ${TOP} L${CX-ibw} ${IB} A${ibw} ${ibw*K} 0 0 0 ${CX+ibw} ${IB} L${CX+itw} ${TOP}Z`);
+$('body').setAttribute('d',`M${CX-tw} ${TOP} L${CX-bw} ${BOT} A${bw} ${bw*K} 0 0 0 ${CX+bw} ${BOT} L${CX+tw} ${TOP} A${tw} ${tw*K} 0 0 0 ${CX-tw} ${TOP}Z`);
+$('backRim').setAttribute('d',`M${CX-tw} ${TOP} A${tw} ${tw*K} 0 0 1 ${CX+tw} ${TOP}`);
+$('frontRim').setAttribute('d',`M${CX-tw} ${TOP} A${tw} ${tw*K} 0 0 0 ${CX+tw} ${TOP}`);
+$('frontEdges').setAttribute('d',`M${CX-tw} ${TOP} L${CX-bw} ${BOT} M${CX+tw} ${TOP} L${CX+bw} ${BOT}`);
+$('base').setAttribute('d',`M${CX-bw} ${BOT} A${bw} ${bw*K} 0 0 0 ${CX+bw} ${BOT} L${CX+ibw} ${IB} A${ibw} ${ibw*K} 0 0 1 ${CX-ibw} ${IB}Z`);
+$('artPath').setAttribute('d','M0 .5C-.15 .2-.95 -.05-.7-.6-.5-1-.1-.85 0-.45.1-.85.5-1 .7-.6.95-.05.15.2 0 .5Z');
+/* layer between fills a (bottom) and b (top) */
+const layer=(a,b)=>{if(b-a<.001)return'';const yT=lvl(b),yB=a<=0?IB:lvl(a),rT=iw(yT),rB=iw(yB);
+ return`M${CX-rT} ${yT}A${rT} ${rT*K} 0 0 0 ${CX+rT} ${yT}L${CX+rB} ${yB}A${rB} ${rB*K} 0 0 1 ${CX-rB} ${yB}Z`};
+/* foam bubbles */
+let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+const bub=[...Array(26)].map(()=>{const c=document.createElementNS(NS,'circle');c.setAttribute('fill','rgba(255,255,255,.7)');$('bubbles').append(c);return{c,a:rnd()*6.28,r:.2+rnd()*.75,z:1+rnd()*2.4}});
+/* floating beans with depth */
+const beanSVG='<svg viewBox="0 0 34 24"><ellipse cx="17" cy="12" rx="16" ry="11" fill="#6b4029"/><ellipse cx="14" cy="9" rx="9" ry="5" fill="#8a5636" opacity=".6"/><path d="M4 13c8-6 18 4 26-3" stroke="#2a170f" stroke-width="2" fill="none"/></svg>';
+const beans=[...Array(14)].map(()=>{const d=document.createElement('div');d.className='bean';d.innerHTML=beanSVG;const b={d,x:rnd()*100,y:20+rnd()*110,z:.35+rnd()*.95,r:rnd()*360};
+ const wide=innerWidth>820;if(wide&&b.x<48)b.x=48+rnd()*52;if(!wide)b.y=55+rnd()*75;d.style.left=b.x+'%';d.style.top=b.y+'%';d.style.opacity=(.15+b.z*.5).toFixed(2);d.style.zIndex=wide&&b.z>1?3:0;stage.append(d);return b});
+/* stages */
+const st=[...$('stages').querySelectorAll('span')],pct=$('pct'),cue=$('cue');
+let q=reduce?1:0,mx=0,tmx=0,shown=true;
+stage.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')tmx=(e.clientX/innerWidth-.5)*2});
+const target=()=>{if(reduce)return 1;const r=sec.getBoundingClientRect();return cl(-r.top/(r.height-innerHeight)/.9)};
+const frame=t=>{
+ const tq=target();q+=(tq-q)*.14;if(Math.abs(tq-q)<.0005)q=tq;mx+=(tmx-mx)*.08;
+ const c=cl(q/.42)*.40,m=cl((q-.42)/.38)*.40,fo=cl((q-.8)/.16)*.14,tot=c+m+fo;
+ $('lEsp').setAttribute('d',layer(0,c));
+ $('lMilk').setAttribute('d',layer(c,c+m));$('lMilkX').setAttribute('d',layer(c,c+m));
+ $('lFoam').setAttribute('d',layer(c+m,tot));
+ const yS=lvl(tot),rS=iw(yS),surf=$('surf');
+ set(surf,{cx:CX,cy:yS,rx:tot>.004?rS:0,ry:rS*K,fill:fo>0?'url(#gTop)':m>0?'#dcc2a3':'#5a3526'});
+ /* jug + stream */
+ const pouring=q>.015&&q<.965,phase=q<.42?0:q<.8?1:2;
+ const inA=cl(q/.04),outA=cl((q-.965)/.035),ang=-8-30*inA+30*outA,sc=.78;
+ const tx=300+(1-inA)*160+outA*220,ty=8-(1-inA)*40-outA*120;
+ const ra=ang*Math.PI/180,lx=-58*sc,ly=11*sc,sx=tx+lx*Math.cos(ra)-ly*Math.sin(ra),sy=ty+lx*Math.sin(ra)+ly*Math.cos(ra);
+ $('jug').setAttribute('transform',`translate(${tx} ${ty}) rotate(${ang}) scale(${sc})`);$('jug').setAttribute('opacity',(inA*(1-outA)).toFixed(2));
+ const sw=phase===2?13:phase===1?10:8,wob=Math.sin(t/90)*1.2;
+ set($('streamTop'),{x:sx-sw/2+wob,y:sy,width:pouring?sw:0,height:Math.max(0,yS-sy),fill:['#4a2a1d','#f1e4d1','#fbf6ee'][phase]});
+ const rp=(t/700)%1;set($('ripple'),{cx:sx+wob,cy:yS,rx:pouring&&tot>.01?rS*(.15+.6*rp):0,ry:rS*K*(.15+.6*rp),opacity:1-rp});
+ bub.forEach(b=>set(b.c,{cx:CX+Math.cos(b.a)*b.r*rS*.9,cy:yS+Math.sin(b.a)*b.r*rS*K*.9,r:fo>0?b.z*cl(fo/.08):0}));
+ const done=cl((q-.97)/.03);
+ $('art').setAttribute('opacity',done.toFixed(2));$('art').setAttribute('transform',`translate(${CX} ${yS+2}) scale(${rS*.5} ${rS*K*.95})`);
+ $('steam').setAttribute('opacity',done.toFixed(2));$('steam').setAttribute('transform',`translate(0 ${yS-185})`);
+ /* 3D turn */
+ const ry=-16+26*q+mx*10;
+ g3d.style.transform=`rotateX(5deg) rotateY(${ry.toFixed(2)}deg)`;
+ $('hl').setAttribute('x',CX+tw-34-ry*.9);$('hl2').setAttribute('x',CX-tw+18-ry*.5);
+ $('shadow').setAttribute('cx',225-ry*1.2);
+ const sp=-(innerHeight*.9);
+ beans.forEach(b=>{b.d.style.transform=`translate3d(${mx*b.z*-14}px,${(q*sp*b.z*.8).toFixed(1)}px,0) rotate(${(b.r+q*140*b.z).toFixed(1)}deg) scale(${b.z.toFixed(2)})`});
+ st.forEach((e,i)=>e.classList.toggle('on',tot>0&&i<=phase));
+ pct.textContent=Math.round(tot/.94*100)+'%';
+ cue.style.opacity=q>.03?0:1;
+ if(shown)requestAnimationFrame(frame);
+};
+new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!shown){shown=true;requestAnimationFrame(frame)}shown=v}).observe(sec);
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
