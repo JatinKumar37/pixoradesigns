@@ -27,6 +27,10 @@ RewriteCond %{QUERY_STRING} (\.\./|%2e%2e%2f) [NC,OR]
 RewriteCond %{QUERY_STRING} (union.*select|concat\(|base64_|eval\(|GLOBALS|_REQUEST) [NC]
 RewriteRule ^ - [F,L]
 
+# 4b. Short address for the Best Architect demo: /architect shows /best-architect
+RewriteRule ^architect$ /architect/ [R=301,L]
+RewriteRule ^architect/(.*)$ /best-architect/$1 [L]
+
 # 5. Stop other websites from showing your photos and QR code (hotlinking)
 #    (the link-preview image and icons stay open for WhatsApp, Facebook and Google)
 RewriteCond %{REQUEST_URI} !(og-image|apple-touch-icon|favicon-32|icon-512)\.png$ [NC]
