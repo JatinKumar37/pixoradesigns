@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurelia Skyline</title>
+<meta name="description" content="Aurelia Skyline by Aurelia Developments: 30-storey luxury 3 & 4 BHK residences in Chandigarh. Explore the tower in 3D, inspect every floor plan and take a virtual walkthrough. Concept demo with fictional data.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#101C2C">
+<meta property="og:title" content="Aurelia Skyline — Experience Elevated Living">
+<meta property="og:description" content="Explore a 30-storey residential tower in 3D, pick a floor, inspect a residence and walk through it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Residence","name":"Aurelia Skyline (concept demo)","address":{"@type":"PostalAddress","addressLocality":"Chandigarh","addressCountry":"IN"},"description":"Fictional 30-storey luxury residential tower used as an interactive demo."}</script>
+  <script type="module" crossorigin src="./assets/index-BPqSkN4a.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Dfo4zTgY.css">
+</head>
+<body>
+<div class="loader" id="loader" aria-hidden="true">
+  <svg viewBox="0 0 120 160" class="loader-tower"><path d="M40 150V40h40v110M40 40l20-24 20 24M48 150V52M56 150V52M64 150V52M72 150V52M30 150h60"/></svg>
+  <b>AURELIA</b>
+  <div class="loader-bar"><i></i></div>
+</div>
+
+<div class="demo-bar">Concept demo — Aurelia Developments and every price, area and availability shown are fictional.</div>
+
+<header class="nav" id="nav">
+  <a href="#home" class="logo" aria-label="Aurelia Skyline home">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 5 29h4.5l2.4-6h8.2l2.4 6H27L16 3Zm-2.6 16L16 12l2.6 7h-5.2Z" fill="currentColor"/></svg>
+    <span><b>AURELIA</b><small>Skyline · Chandigarh</small></span>
+  </a>
+  <nav class="links" id="links" aria-label="Main">
+    <a href="#home">Home</a><a href="#project">The Project</a><a href="#residences">Residences</a><a href="#explorer">3D Explorer</a><a href="#amenities">Amenities</a><a href="#location">Location</a><a href="#developer">About Developer</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="nav-cta">
+    <button class="btn ghost sm" data-open="visit">Schedule a Visit</button>
+    <a class="btn gold sm" href="#explorer" data-explore>Explore Residences</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><i></i><i></i><i></i></button>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="walk" id="home">
+<div class="hero">
+  <div class="hero-img"><img src="img/hero.webp" alt="Aurelia Skyline residential tower at dusk with lit balconies and a landscaped pool deck (stock image)" fetchpriority="high"></div>
+  <div class="hero-3d" id="hero-3d"></div>
+  <div class="hero-shade"></div>
+  <div class="hero-in" id="hero-in">
+    <p class="kicker reveal-h">Aurelia Developments presents Aurelia Skyline</p>
+    <h1 class="reveal-h">Live Above.<br>Live Beyond.</h1>
+    <p class="lead reveal-h">Discover a new perspective on luxury living. Explore thoughtfully designed residences, exceptional architecture and spaces created around your lifestyle.</p>
+    <div class="hero-ctas reveal-h">
+      <a class="btn gold" href="#explorer" data-explore>Explore 3D Building</a>
+      <a class="btn glass" href="#residences">Discover Residences</a>
+    </div>
+  </div>
+  <div class="hero-facts reveal-h" id="hero-facts">
+    <div><b>30</b><span>storeys</span></div><div><b>3 &amp; 4</b><span>BHK residences</span></div><div><b>Sector 00</b><span>Chandigarh</span></div>
+  </div>
+
+  <div class="wk-chap" id="wk-chap" aria-live="polite">
+    <p class="wk-n"><span id="wk-n">01</span> / <span id="wk-of">05</span> · Residence 1201</p>
+    <h2 id="wk-title">Living Room</h2>
+    <p class="wk-dim" id="wk-dim">18′ × 14′</p>
+    <p class="wk-txt" id="wk-txt"></p>
+  </div>
+  <nav class="wk-rail" id="wk-rail" aria-label="Rooms in this walkthrough"></nav>
+  <div class="wk-end" id="wk-end">
+    <p class="eyebrow">You have walked through</p>
+    <h2>Residence 1201</h2>
+    <p class="wk-end-sub">3 BHK · 1,850 sq. ft. · Floor 12 · <b id="wk-price"></b></p>
+    <div class="wk-end-ctas">
+      <button class="btn gold" type="button" id="wk-book">Book This Residence</button>
+      <button class="btn glass" type="button" id="wk-free">Walk Freely Inside</button>
+    </div>
+    <a class="wk-end-link" href="#explorer" data-explore>Or explore the tower floor by floor →</a>
+  </div>
+  <div class="wk-bar"><i id="wk-bar"></i></div>
+  <a class="scroll-ind" href="#project" id="scroll-ind" aria-label="Scroll to walk through the residence"><i></i><span>Scroll to walk in</span></a>
+  <a class="wk-skip" href="#project" id="wk-skip">Skip tour ↓</a>
+</div>
+</section>
+
+<!-- PROJECT -->
+<section class="band light" id="project">
+  <div class="wrap overview">
+    <div class="ov-text reveal">
+      <p class="eyebrow">The Project</p>
+      <h2>Architecture That Redefines Living.</h2>
+      <p>Aurelia Skyline rises thirty storeys above Chandigarh's green avenues. Four residences share each floor, so every home has two open sides, a deep balcony and a view of the Shivalik hills or the city's tree canopy.</p>
+      <p>A double-height lobby, a two-acre landscaped podium and a rooftop infinity pool complete a tower designed to feel calm, private and generous at every level.</p>
+      <div class="stats" id="stats">
+        <div><b data-count="30">0</b><span>Residential floors</span></div>
+        <div><b data-count="120">0</b><span>Premium residences</span></div>
+        <div><b>3 &amp; 4</b><span>BHK configurations</span></div>
+        <div><b data-count="360" data-suffix="°">0</b><span>Living experience</span></div>
+      </div>
+    </div>
+    <figure class="ov-img reveal"><img src="img/overview.webp" alt="Residential blocks around a landscaped pool garden (stock image)" loading="lazy"><figcaption>Landscaped podium and pool garden (stock image)</figcaption></figure>
+  </div>
+  <div class="wrap highlights" id="highlights"></div>
+</section>
+
+<!-- RESIDENCES -->
+<section class="band cream" id="residences">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><p class="eyebrow">Residences</p><h2>Two plans, one generous idea.</h2></div>
+      <p>Every residence is a corner home. Pick a configuration to see its plan, then find the exact unit on any floor of the 3D tower.</p>
+    </div>
+    <div class="types" id="types"></div>
+  </div>
+</section>
+
+<!-- 3D EXPLORER -->
+<section class="explorer" id="explorer">
+  <div class="ex-head wrap">
+    <div>
+      <p class="eyebrow gold">3D Explorer</p>
+      <h2>Explore the tower, floor by floor.</h2>
+    </div>
+    <ol class="journey" id="journey" aria-label="Your journey">
+      <li data-step="1" class="on">Tower</li><li data-step="2">Floor</li><li data-step="3">Residence</li><li data-step="4">Walkthrough</li><li data-step="5">Book</li>
+    </ol>
+  </div>
+  <div class="ex-grid">
+    <div class="bv" id="bv">
+      <div class="bv-top">
+        <div class="seg" role="tablist" aria-label="View">
+          <button class="on" data-view="exterior">Exterior</button>
+          <button data-view="exploded" id="btn-explode">Explore Floors</button>
+        </div>
+        <div class="bv-tools">
+          <button class="icon-btn" data-bv="top" title="Top view" aria-label="Top view"></button>
+          <button class="icon-btn" data-bv="zin" title="Zoom in" aria-label="Zoom in"></button>
+          <button class="icon-btn" data-bv="zout" title="Zoom out" aria-label="Zoom out"></button>
+          <button class="icon-btn" data-bv="spin" title="Auto-rotate" aria-label="Auto-rotate"></button>
+          <button class="icon-btn" data-bv="tod" title="Day / dusk" aria-label="Day or dusk lighting"></button>
+          <button class="icon-btn" data-bv="reset" title="Reset view" aria-label="Reset view"></button>
+        </div>
+      </div>
+      <div class="bv-hint" id="bv-hint">Drag to rotate · Scroll or pinch to zoom · Right-drag or two fingers to pan · Click a floor</div>
+      <div class="bv-legend"><span><i class="dot available"></i>Available</span><span><i class="dot booked"></i>Booked</span><span><i class="dot sold"></i>Sold</span></div>
+      <div class="bv-tip" id="bv-tip" hidden></div>
+      <div class="bv-loading" id="bv-loading">Building the tower…</div>
+    </div>
+    <div class="rail" id="rail" aria-label="Floor selector">
+      <button class="rail-toggle" id="rail-toggle" aria-expanded="true">Floors</button>
+      <div class="rail-list" id="rail-list"></div>
+    </div>
+    <aside class="panel" id="panel" aria-live="polite"></aside>
+  </div>
+  <p class="wrap ex-note">Availability, areas and prices are demo data. Tap any floor in the tower or the floor list, then any residence.</p>
+</section>
+
+<!-- AMENITIES -->
+<section class="band light" id="amenities">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><p class="eyebrow">Amenities</p><h2>A resort that happens to be home.</h2></div>
+      <p>Ten amenities across the podium, the clubhouse and the roof, with something within a lift ride of every residence.</p>
+    </div>
+    <div class="amen" id="amen"></div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="band navy" id="location">
+  <div class="wrap loc">
+    <div class="loc-text reveal">
+      <p class="eyebrow gold">Location &amp; Connectivity</p>
+      <h2>Everything Chandigarh, minutes away.</h2>
+      <p>Set on a quiet sector road off a main avenue, with the city's schools, hospitals and business district all within a short drive.</p>
+      <ul class="loc-list" id="loc-list"></ul>
+      <p class="small muted">Illustrative demo distances and drive times. Not to scale.</p>
+    </div>
+    <div class="map reveal" id="map"></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="band light" id="gallery">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><p class="eyebrow">Gallery</p><h2>Light, stone, glass and green.</h2></div>
+      <p>Representative imagery for this concept. Open any picture for a full-screen view.</p>
+    </div>
+    <div class="filters" id="g-filters" role="tablist"></div>
+    <div class="gal" id="gal"></div>
+  </div>
+</section>
+
+<!-- DEVELOPER -->
+<section class="band cream" id="developer">
+  <div class="wrap dev">
+    <figure class="dev-img reveal"><img src="img/dev.webp" alt="Sales consultation at the Aurelia experience centre (stock image)" loading="lazy"></figure>
+    <div class="dev-text reveal">
+      <p class="eyebrow">About the Developer</p>
+      <h2>Aurelia Developments</h2>
+      <p>Aurelia Developments is a fictional developer created for this demo. Its brief is simple: fewer homes per floor, honest numbers and a buying journey that lets families see exactly what they are buying before they visit the site.</p>
+      <ul class="pledges">
+        <li><b>Transparent pricing.</b> Base rate, floor rise and every charge are shown before you book.</li>
+        <li><b>Real plans, real dimensions.</b> Every residence can be measured room by room online.</li>
+        <li><b>Registered project.</b> RERA No. DEMO/2026/0000 (placeholder for this concept).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="band navy" id="contact">
+  <div class="wrap contact">
+    <div class="ct-text reveal">
+      <p class="eyebrow gold">Enquire</p>
+      <h2>Find Your Perfect Residence.</h2>
+      <p>Tell us what you are looking for and a relationship manager will call you back. This demo form does not send anything.</p>
+      <div class="ct-actions">
+        <button class="ct-card" data-open="visit"><span class="ct-ic" data-ic="calendar"></span><b>Schedule a Site Visit</b><small>Pick a day and a time slot</small></button>
+        <button class="ct-card" data-open="brochure"><span class="ct-ic" data-ic="download"></span><b>Download Brochure</b><small>Plans, specifications, price list</small></button>
+        <button class="ct-card" data-open="sales"><span class="ct-ic" data-ic="phone"></span><b>Speak to Sales Team</b><small>10 am to 7 pm, all days</small></button>
+      </div>
+    </div>
+    <form class="form reveal" id="enquiry" novalidate>
+      <div class="chosen" id="chosen" hidden></div>
+      <div class="row2">
+        <label>Full Name<input id="f-name" name="name" required autocomplete="name" placeholder="Aarav Sharma"></label>
+        <label>Phone Number<input id="f-phone" name="phone" required inputmode="tel" autocomplete="tel" placeholder="+91 98XXX XXXXX"></label>
+      </div>
+      <label>Email Address<input id="f-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+      <div class="row3">
+        <label>Apartment Type<select id="f-type" name="type"><option value="">Any</option><option>3 BHK</option><option>4 BHK</option></select></label>
+        <label>Preferred Floor<select id="f-floor" name="floor"><option value="">Any</option><option>Lower (1–10)</option><option>Middle (11–20)</option><option>Upper (21–30)</option></select></label>
+        <label>Budget Range<select id="f-budget" name="budget"><option value="">Select</option><option>₹1.75 – 2.25 Cr</option><option>₹2.25 – 2.75 Cr</option><option>₹2.75 – 3.25 Cr</option><option>Above ₹3.25 Cr</option></select></label>
+      </div>
+      <label>Message<textarea id="f-msg" name="message" rows="3" placeholder="Preferred floor, facing, move-in timeline…"></textarea></label>
+      <button class="btn gold wide" type="submit">Request a Callback</button>
+      <p class="small muted">Demo form: nothing is sent or stored.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <a href="#home" class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 5 29h4.5l2.4-6h8.2l2.4 6H27L16 3Zm-2.6 16L16 12l2.6 7h-5.2Z" fill="currentColor"/></svg><span><b>AURELIA</b><small>Developments</small></span></a>
+      <p>Experience Elevated Living.</p>
+    </div>
+    <div><h4>Project</h4><a href="#project">Overview</a><a href="#residences">Residences</a><a href="#explorer">3D Explorer</a><a href="#amenities">Amenities</a></div>
+    <div><h4>Visit</h4><p>Experience Centre, Sector 00<br>Chandigarh 160000 (demo address)</p><p>+91 00000 00000<br>sales@aurelia-demo.in</p></div>
+    <div><h4>Plan your visit</h4><button class="link" data-open="visit">Schedule a site visit</button><button class="link" data-open="brochure">Brochure</button><button class="link" data-open="sales">Speak to sales</button></div>
+  </div>
+  <div class="wrap foot-legal">
+    <p>Disclaimer: Aurelia Developments and Aurelia Skyline are fictional. All specifications, availability, dimensions, prices, distances and contact details on this website are demo data. Photographs are stock imagery used for illustration.</p>
+    <p>Concept demo by <a href="https://pixoradesigns.com" target="_blank" rel="noopener">Pixora Designs</a></p>
+  </div>
+</footer>
+
+<!-- floating actions -->
+<button class="wa" id="wa" aria-label="Chat with sales (demo)"></button>
+<div class="wa-pop" id="wa-pop" hidden>
+  <div class="wa-h"><b>Aurelia Sales</b><span>Typically replies in minutes (demo)</span><button class="icon-btn sm" data-close-wa aria-label="Close"></button></div>
+  <div class="wa-body"><p class="bubble">Namaste! Looking for a 3 or 4 BHK at Aurelia Skyline? Pick a question below.</p><div class="wa-q"></div></div>
+</div>
+<button class="totop" id="totop" aria-label="Back to top"></button>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<!-- Residence drawer -->
+<div class="modal unit" id="unit" hidden role="dialog" aria-modal="true" aria-labelledby="u-title">
+  <div class="modal-bg" data-close></div>
+  <div class="sheet">
+    <header class="u-head">
+      <div><p class="eyebrow" id="u-crumb">Floor 12</p><h3 id="u-title">Residence 1201</h3></div>
+      <div class="u-head-r"><span class="pill" id="u-status"></span><button class="icon-btn" data-close aria-label="Close"></button></div>
+    </header>
+    <div class="u-body">
+      <div class="u-plan">
+        <div class="u-plan-bar">
+          <div class="seg sm"><button class="on" data-plan="2d">2D Floor Plan</button><button data-plan="3d" id="btn-3dplan">View 3D Floor Plan</button></div>
+          <span class="muted small" id="u-total"></span>
+        </div>
+        <div class="fp" id="fp"></div>
+        <p class="small muted fp-note">Hover a room for its size, click to highlight it. Drag to pan, scroll or pinch to zoom. Demo measurements.</p>
+      </div>
+      <div class="u-side">
+        <div class="u-price"><span>Price (all-inclusive estimate)</span><b id="u-price"></b><small id="u-rate"></small></div>
+        <div class="u-ctas">
+          <button class="btn gold wide" id="u-walk"><span data-ic="walk"></span>Experience Virtual Walkthrough</button>
+          <button class="btn navy wide" id="u-book"><span data-ic="key"></span>Book This Residence</button>
+          <button class="btn ghost-dark wide" id="u-enq">Enquire About This Apartment</button>
+        </div>
+        <dl class="spec" id="u-spec"></dl>
+        <h4 class="u-sub">Room dimensions</h4>
+        <ul class="rooms-list" id="u-rooms"></ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Walkthrough / 3D plan experience -->
+<div class="xp" id="xp" hidden role="dialog" aria-modal="true" aria-label="Virtual walkthrough">
+  <div class="xp-stage"></div>
+  <div class="xp-fade"></div>
+  <div class="xp-top">
+    <div class="xp-unit"></div>
+    <div class="seg dark"><button data-mode="plan">3D Floor Plan</button><button data-mode="walk">Walkthrough</button></div>
+    <div class="xp-top-r">
+      <button class="chip" data-xp="tod"></button>
+      <button class="chip" data-xp="close"><span data-ic="arrowLeft"></span><span>Back to floor plan</span></button>
+    </div>
+  </div>
+  <div class="xp-room"></div>
+  <p class="xp-hint"></p>
+  <div class="xp-pad" aria-label="Movement controls">
+    <button data-pad="f" aria-label="Move forward"></button>
+    <button data-pad="l" aria-label="Turn left"></button>
+    <button data-pad="b" aria-label="Move back"></button>
+    <button data-pad="r" aria-label="Turn right"></button>
+    <button data-xp="zin" aria-label="Zoom in" class="z"></button>
+    <button data-xp="zout" aria-label="Zoom out" class="z"></button>
+  </div>
+  <div class="xp-cta">
+    <button class="btn gold" data-xp="book"><span data-ic="key"></span>Book This Residence</button>
+    <button class="btn glass" data-xp="enquire">Enquire About This Apartment</button>
+  </div>
+  <nav class="xp-rooms" aria-label="Rooms"></nav>
+</div>
+
+<!-- Booking -->
+<div class="modal book" id="book" hidden role="dialog" aria-modal="true" aria-labelledby="b-title">
+  <div class="modal-bg" data-close></div>
+  <div class="sheet narrow">
+    <header class="u-head"><div><p class="eyebrow" id="b-crumb"></p><h3 id="b-title">Book Residence</h3></div><button class="icon-btn" data-close aria-label="Close"></button></header>
+    <ol class="steps" id="b-steps"><li class="on">Residence</li><li>Your details</li><li>Confirm</li></ol>
+    <div class="b-body" id="b-body"></div>
+  </div>
+</div>
+
+<!-- Generic small modals: visit, brochure, sales -->
+<div class="modal small" id="dlg" hidden role="dialog" aria-modal="true">
+  <div class="modal-bg" data-close></div>
+  <div class="sheet narrow"><header class="u-head"><div><p class="eyebrow" id="dlg-k"></p><h3 id="dlg-t"></h3></div><button class="icon-btn" data-close aria-label="Close"></button></header><div class="dlg-body" id="dlg-body"></div></div>
+</div>
+
+<!-- Lightbox -->
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button class="icon-btn lb-x" data-lb="close" aria-label="Close"></button>
+  <button class="icon-btn lb-p" data-lb="prev" aria-label="Previous"></button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="icon-btn lb-n" data-lb="next" aria-label="Next"></button>
+</div>
+
+</body>
+</html>
