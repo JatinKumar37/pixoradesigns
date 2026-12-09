@@ -228,6 +228,8 @@ section{position:relative;padding:72px 0}
 .e-seal::after{content:"A&A";position:absolute;inset:0;display:grid;place-items:center;font-family:var(--script);font-size:inherit;color:#5a3a10;text-shadow:0 1px 0 rgba(255,246,220,.75),0 -1px 1px rgba(60,35,5,.5)}
 .magic{background:radial-gradient(50% 40% at 50% 45%,rgba(255,240,200,.45),rgba(255,240,200,0) 70%)}
 @media (prefers-reduced-motion:reduce){.e-ribbon i{transition:opacity .3s}}
+/* clean envelope: no gold lines */
+.e-ribbon,.e-front svg,.e-flap svg{display:none}
 .royal .blessing{margin:2px 0 0;letter-spacing:.04em;font-size:14px}
 #cover .royal .names{margin:clamp(14px,3vh,24px) 0 0;line-height:1.18;padding-top:.06em}
 /* gallery: balanced columns, natural ratios */
@@ -237,7 +239,7 @@ section{position:relative;padding:72px 0}
 /* scratch card on the opening card */
 #cover .royal .sd{width:min(330px,84vw);max-width:none;margin:12px auto 14px}
 #cover .royal .sd-hint{font-size:10.5px;letter-spacing:.24em;color:#F3E2B8;margin:0 0 8px}
-#cover .royal .sc-wrap{aspect-ratio:2.5/1;border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 0 1px rgba(233,211,160,.8),0 0 30px rgba(233,211,160,.25)}
+#cover .royal .sc-wrap{aspect-ratio:2.5/1;border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.5)}
 #cover .royal .sc-prize{padding:8px;gap:2px}
 #cover .royal .sc-prize .eyebrow{font-size:9.5px;letter-spacing:.2em;color:var(--gold-d)}
 #cover .royal .sc-prize b{font-size:clamp(30px,8.6vw,40px)}
@@ -2024,7 +2026,6 @@ function partyPopper(){
     const g=c.createLinearGradient(0,0,r.width,r.height);g.addColorStop(0,'#E9D3A0');g.addColorStop(.35,'#C7A66A');g.addColorStop(.55,'#F3E2B8');g.addColorStop(.8,'#B08D4F');g.addColorStop(1,'#D9BE86');
     c.globalCompositeOperation='source-over';c.fillStyle=g;c.fillRect(0,0,r.width,r.height);
     for(let i=0;i<160;i++){c.fillStyle=`rgba(255,255,255,${Math.random()*.35})`;c.beginPath();c.arc(Math.random()*r.width,Math.random()*r.height,Math.random()*1.6,0,7);c.fill()}
-    c.strokeStyle='rgba(113,31,50,.35)';c.setLineDash([4,6]);c.strokeRect(10,10,r.width-20,r.height-20);c.setLineDash([]);
     const fs=Math.min(38,r.height*.3);c.fillStyle='#5a1828';c.textAlign='center';c.font=fs+'px "Great Vibes",cursive';c.fillText('Our shubh muhurat…',r.width/2,r.height/2+fs*.12);
     c.font='600 10.5px "DM Sans",sans-serif';c.fillText('✦  SCRATCH HERE  ✦',r.width/2,r.height/2+fs*.12+22)}
   document.fonts&&document.fonts.load('40px "Great Vibes"').then(()=>{if(!done)paint()});paint();
