@@ -1,0 +1,779 @@
+{
+ "meta": {
+  "id": "ishita-vihaan-2027",
+  "siteUrl": "",
+  "title": "Ishita & Vihaan · Udaipur · 12–16 January 2027",
+  "description": "You are warmly invited to celebrate the wedding of Ishita & Vihaan in Udaipur, 12–16 January 2027. Events, gallery, venue details and RSVP.",
+  "ogImage": "assets/img/1795531822800-ad650e95dd02.webp",
+  "lang": "en",
+  "timezone": "Asia/Kolkata",
+  "utcOffset": "+05:30"
+ },
+ "theme": {
+  "colors": {
+   "wine": "#5C1A2B",
+   "gold": "#A98245",
+   "champagne": "#D9C3A0",
+   "ivory": "#FBF7F1",
+   "cream": "#F4EADB",
+   "blush": "#EFD3CC",
+   "ink": "#2A1B19",
+   "muted": "#6E5A55"
+  },
+  "fonts": {
+   "script": "Pinyon Script",
+   "serif": "Cormorant Garamond",
+   "sans": "Jost"
+  }
+ },
+ "couple": {
+  "monogram": "I & V",
+  "bride": {
+   "first": "Ishita",
+   "full": "Ishita Malhotra",
+   "parents": "Daughter of Mrs. Kavita & Mr. Rajiv Malhotra",
+   "bio": "An architect who sketches old havelis on weekends, collects block-printed textiles and makes the best masala chai in Delhi.",
+   "photo": "",
+   "instagram": ""
+  },
+  "groom": {
+   "first": "Vihaan",
+   "full": "Vihaan Rathore",
+   "parents": "Son of Mrs. Sunita & Mr. Vikram Rathore",
+   "bio": "A cardiologist with a weakness for old Kishore Kumar songs, long drives and losing to Ishita at carrom.",
+   "photo": "",
+   "instagram": ""
+  },
+  "photo": "assets/img/px-37380254.webp",
+  "photoFocus": "50% 30%",
+  "introTitle": "Two hearts, one story",
+  "introText": "We met over a borrowed umbrella outside a Delhi bookshop in the monsoon of 2021. Six years, two cities and countless cups of chai later, we are bringing our families together by the lakes of Udaipur — and we would love you to be there.",
+  "quote": "Whatever our souls are made of, his and mine are the same."
+ },
+ "reveal": {
+  "style": "palace",
+  "palace": {
+   "headline": "An Invitation to Forever",
+   "subline": "Two Families. One Beautiful Celebration.",
+   "cta": "Touch to Enter",
+   "sound": true
+  },
+  "photo": "assets/img/1795531822800-ad650e95dd02.webp",
+  "photoFocus": "45% 22%",
+  "photoFocusDesktop": "45% 25%",
+  "tagline": "Together with their families",
+  "cta": "Tap to Unveil the Celebration",
+  "dateLine": "12 – 16 January 2027 · Udaipur",
+  "inviteLine": "request the pleasure of your company at their wedding celebrations",
+  "envelopeNote": "An invitation for",
+  "defaultGuest": "You & Your Family",
+  "heroLine": "Together Begins Forever",
+  "photoLift": "12%"
+ },
+ "welcome": {
+  "title": "Welcome",
+  "message": "With immense joy, the Malhotra and Rathore families invite you to five days of colour, music and blessings as Ishita and Vihaan begin their life together."
+ },
+ "scratch": {
+  "enabled": true,
+  "title": "Scratch to reveal the grand date",
+  "foilText": "Scratch to reveal",
+  "foilScript": "the grand date",
+  "event": "wedding",
+  "city": "Udaipur",
+  "note": "Shubh muhurat 7:15 AM – 2:13 PM"
+ },
+ "story": {
+  "title": "Our Story in Pictures",
+  "subtitle": "A walk through the moments that brought us here",
+  "seconds": 5,
+  "chapters": [
+   {
+    "photo": "assets/img/px-37380246.webp",
+    "focus": "50% 35%",
+    "year": "2021",
+    "title": "A borrowed umbrella",
+    "text": "A sudden monsoon shower, one umbrella, two strangers — and a conversation that never really ended."
+   },
+   {
+    "photo": "assets/img/px-37380250.webp",
+    "focus": "50% 45%",
+    "year": "2022",
+    "title": "Long walks, longer talks",
+    "text": "Weekend walks through Lodhi Garden turned into plans, then dreams, then a shared playlist."
+   },
+   {
+    "photo": "assets/img/px-18357547.webp",
+    "focus": "50% 50%",
+    "year": "2024",
+    "title": "Two cities, one heart",
+    "text": "Delhi and Bengaluru, a thousand video calls and every festival flight home."
+   },
+   {
+    "photo": "assets/img/1767790692557-0ddb29cb9e7a.webp",
+    "focus": "50% 40%",
+    "year": "2026",
+    "title": "The question",
+    "text": "Under a canopy of lights, surrounded by both families, he asked — and she said yes before he finished."
+   },
+   {
+    "photo": "assets/img/1767790693205-c9f4df07a234.webp",
+    "focus": "50% 30%",
+    "year": "2027",
+    "title": "Forever begins",
+    "text": "And now, by the lakes of Udaipur, we begin our forever — with you."
+   }
+  ]
+ },
+ "gallery": {
+  "title": "Cinematic Gallery",
+  "slideshowSeconds": 4,
+  "categories": [
+   {
+    "id": "prewedding",
+    "label": "Pre-wedding"
+   },
+   {
+    "id": "portraits",
+    "label": "Couple Portraits"
+   },
+   {
+    "id": "engagement",
+    "label": "Engagement"
+   },
+   {
+    "id": "candid",
+    "label": "Candid Moments"
+   }
+  ],
+  "items": [
+   {
+    "src": "assets/img/px-37380253.webp",
+    "category": "portraits",
+    "caption": "Silver and sage",
+    "focus": "50% 40%",
+    "w": 1600,
+    "h": 2000
+   },
+   {
+    "src": "assets/img/px-6056431.webp",
+    "category": "candid",
+    "caption": "Sunset embrace",
+    "focus": "50% 40%",
+    "w": 1600,
+    "h": 2400
+   },
+   {
+    "src": "assets/img/px-36967371.webp",
+    "category": "prewedding",
+    "caption": "Mughal mornings",
+    "focus": "50% 40%",
+    "w": 1600,
+    "h": 1067
+   },
+   {
+    "src": "assets/img/px-12498189.webp",
+    "category": "prewedding",
+    "caption": "Silhouettes at sunset",
+    "focus": "50% 40%",
+    "w": 1600,
+    "h": 1067
+   },
+   {
+    "src": "assets/img/1598875206191-5f88198c0a35.webp",
+    "category": "prewedding",
+    "caption": "Autumn in bloom",
+    "focus": "50% 40%",
+    "w": 1600,
+    "h": 2400
+   },
+   {
+    "src": "assets/img/1757030477778-9a1710b16948.webp",
+    "category": "prewedding",
+    "caption": "A royal pavilion",
+    "focus": "50% 40%",
+    "w": 1600,
+    "h": 2000
+   },
+   {
+    "src": "assets/img/px-24244468.webp",
+    "category": "prewedding",
+    "caption": "Phulkari & village lanes",
+    "focus": "50% 40%",
+    "w": 1600,
+    "h": 2400
+   },
+   {
+    "src": "assets/img/1743685102554-ef8e4eb11415.webp",
+    "category": "prewedding",
+    "caption": "Sun-kissed fields",
+    "focus": "50% 40%",
+    "w": 1600,
+    "h": 1066
+   },
+   {
+    "src": "assets/img/1744891471728-5f0c9476424e.webp",
+    "category": "prewedding",
+    "caption": "Misty mornings in the hills",
+    "focus": "50% 40%",
+    "w": 1600,
+    "h": 1067
+   },
+   {
+    "src": "assets/img/px-36683117.webp",
+    "category": "prewedding",
+    "caption": "Red against sandstone",
+    "focus": "50% 40%",
+    "w": 1600,
+    "h": 1072
+   },
+   {
+    "src": "assets/img/px-36683124.webp",
+    "category": "portraits",
+    "caption": "Forehead to forehead",
+    "focus": "50% 40%",
+    "w": 1600,
+    "h": 2400
+   },
+   {
+    "src": "assets/img/1795531822666-d8c6d8a6ed6b.webp",
+    "category": "portraits",
+    "caption": "Velvet and blush",
+    "focus": "50% 40%",
+    "w": 1600,
+    "h": 2400
+   },
+   {
+    "src": "assets/img/1767790692964-93711dff01b5.webp",
+    "category": "portraits",
+    "caption": "A twirl under fairy lights",
+    "focus": "50% 40%",
+    "w": 1600,
+    "h": 2400
+   },
+   {
+    "src": "assets/img/px-33244222.webp",
+    "category": "portraits",
+    "caption": "Blush & ivory",
+    "focus": "50% 40%",
+    "w": 1600,
+    "h": 1067
+   },
+   {
+    "src": "assets/img/1707593390375-e83eabb40afa.webp",
+    "category": "engagement",
+    "caption": "First dance",
+    "focus": "50% 40%",
+    "w": 1600,
+    "h": 1146
+   },
+   {
+    "src": "assets/img/1707593394791-cc7a7aca2f8c.webp",
+    "category": "engagement",
+    "caption": "Engagement night",
+    "focus": "50% 40%",
+    "w": 1600,
+    "h": 1067
+   },
+   {
+    "src": "assets/img/1700765277969-554a3666eaac.webp",
+    "category": "engagement",
+    "caption": "Two rings, one promise",
+    "focus": "50% 40%",
+    "w": 1600,
+    "h": 1067
+   },
+   {
+    "src": "assets/img/px-32792634.webp",
+    "category": "candid",
+    "caption": "By the river",
+    "focus": "50% 40%",
+    "w": 1600,
+    "h": 1068
+   },
+   {
+    "src": "assets/img/px-32792654.webp",
+    "category": "candid",
+    "caption": "River at golden hour",
+    "focus": "50% 40%",
+    "w": 1600,
+    "h": 1068
+   }
+  ],
+  "videos": []
+ },
+ "events": [
+  {
+   "id": "roka",
+   "type": "roka",
+   "name": "Roka & Ring Ceremony",
+   "enabled": true,
+   "date": "2027-01-12",
+   "start": "11:00",
+   "end": "14:00",
+   "venue": "The Courtyard, Amrit Bagh",
+   "address": "Lake Pichola Road, Udaipur, Rajasthan 313001",
+   "mapUrl": "https://www.google.com/maps/search/?api=1&query=Lake+Pichola+Udaipur",
+   "description": "Where it all becomes official — the exchange of rings and the first blessings of both families, followed by a long, lazy lunch.",
+   "photo": "assets/img/1601120979673-b3f6f4c7d2ba.webp",
+   "focus": "50% 50%",
+   "dressCode": {
+    "title": "Pastel Indian",
+    "note": "Soft pastels, light silks and chikankari.",
+    "swatches": [
+     "#F3D9DC",
+     "#E8E2C9",
+     "#D7E4DD",
+     "#F6E7C1"
+    ]
+   },
+   "instructions": [
+    "Lunch is served after the ceremony.",
+    "Kindly arrive 15 minutes early."
+   ],
+   "theme": {
+    "accent": "#A94763",
+    "tint": "#FBEFF1",
+    "motif": "ring"
+   }
+  },
+  {
+   "id": "cocktail",
+   "type": "cocktail",
+   "name": "Cocktail Soirée",
+   "enabled": true,
+   "date": "2027-01-12",
+   "start": "19:30",
+   "end": "23:30",
+   "venue": "The Moonlit Terrace",
+   "address": "Lake Pichola Road, Udaipur, Rajasthan 313001",
+   "mapUrl": "https://www.google.com/maps/search/?api=1&query=Lake+Pichola+Udaipur",
+   "description": "Candles, a live jazz trio and the lake at night. Raise a glass to the couple.",
+   "photo": "assets/img/1765550013305-242367d3697f.webp",
+   "focus": "50% 50%",
+   "dressCode": {
+    "title": "Black Tie Glam",
+    "note": "Midnight tones with a touch of shimmer.",
+    "swatches": [
+     "#1C2333",
+     "#3A2B48",
+     "#C9B37E",
+     "#0F0F12"
+    ]
+   },
+   "instructions": [
+    "Non-alcoholic signature drinks are available.",
+    "Valet parking at the main porch."
+   ],
+   "theme": {
+    "accent": "#2C3A5E",
+    "tint": "#EEF0F6",
+    "motif": "glass"
+   }
+  },
+  {
+   "id": "haldi",
+   "type": "haldi",
+   "name": "Haldi",
+   "enabled": true,
+   "date": "2027-01-13",
+   "start": "10:00",
+   "end": "13:00",
+   "venue": "Marigold Lawns",
+   "address": "Amrit Bagh Gardens, Udaipur, Rajasthan 313001",
+   "mapUrl": "https://www.google.com/maps/search/?api=1&query=Udaipur",
+   "description": "Turmeric, marigolds and a lot of laughter. Expect to get a little yellow!",
+   "photo": "assets/img/1732382636325-13089740153b.webp",
+   "focus": "50% 40%",
+   "dressCode": {
+    "title": "Shades of Sunshine",
+    "note": "Yellow, mustard and white — clothes you don't mind getting haldi on.",
+    "swatches": [
+     "#F2C230",
+     "#F7DE7E",
+     "#FFFFFF",
+     "#E9A23B"
+    ]
+   },
+   "instructions": [
+    "Flip-flops recommended — the lawn gets messy.",
+    "Towels and a change area are provided."
+   ],
+   "theme": {
+    "accent": "#B9810E",
+    "tint": "#FFF7E0",
+    "motif": "sun"
+   }
+  },
+  {
+   "id": "mehendi",
+   "type": "mehendi",
+   "name": "Mehendi",
+   "enabled": true,
+   "date": "2027-01-13",
+   "start": "16:00",
+   "end": "20:00",
+   "venue": "Courtyard of Mirrors",
+   "address": "Amrit Bagh, Lake Pichola Road, Udaipur 313001",
+   "mapUrl": "https://www.google.com/maps/search/?api=1&query=Udaipur",
+   "description": "Henna artists, folk musicians and chaat counters as the evening light fades over the courtyard.",
+   "photo": "assets/img/1640745683498-a19de110faf5.webp",
+   "focus": "50% 45%",
+   "dressCode": {
+    "title": "Garden Greens",
+    "note": "Greens, florals and playful prints.",
+    "swatches": [
+     "#4F7A3A",
+     "#A7C48A",
+     "#F1B5C1",
+     "#E9D9A6"
+    ]
+   },
+   "instructions": [
+    "Mehendi artists for every guest who would like it.",
+    "Please avoid white clothing."
+   ],
+   "theme": {
+    "accent": "#4D7337",
+    "tint": "#F0F6EA",
+    "motif": "leaf"
+   }
+  },
+  {
+   "id": "sangeet",
+   "type": "sangeet",
+   "name": "Sangeet Night",
+   "enabled": true,
+   "date": "2027-01-14",
+   "start": "19:00",
+   "end": "00:30",
+   "venue": "The Grand Durbar Hall",
+   "address": "Amrit Bagh, Lake Pichola Road, Udaipur 313001",
+   "mapUrl": "https://www.google.com/maps/search/?api=1&query=Udaipur",
+   "description": "Family performances, a surprise from the groom's side and a DJ until late. Bring your dancing shoes.",
+   "photo": "assets/img/1745573673416-66e829644ae9.webp",
+   "focus": "50% 50%",
+   "dressCode": {
+    "title": "Indo-Western Glam",
+    "note": "Jewel tones, sequins and statement pieces.",
+    "swatches": [
+     "#7B2D6E",
+     "#1E5F74",
+     "#C9A227",
+     "#B3203C"
+    ]
+   },
+   "instructions": [
+    "Family performances begin at 8:00 PM sharp.",
+    "Dinner is served from 9:30 PM."
+   ],
+   "theme": {
+    "accent": "#7B2D6E",
+    "tint": "#F7EEF6",
+    "motif": "music"
+   }
+  },
+  {
+   "id": "wedding",
+   "type": "wedding",
+   "name": "The Wedding",
+   "enabled": true,
+   "date": "2027-01-15",
+   "start": "10:30",
+   "end": "14:00",
+   "venue": "Lakeside Mandap, Amrit Bagh",
+   "address": "Lake Pichola Road, Udaipur, Rajasthan 313001",
+   "mapUrl": "https://www.google.com/maps/search/?api=1&query=Lake+Pichola+Udaipur",
+   "description": "The baraat arrives at 10:30 AM. Pheras by the lake within the shubh vivah muhurat (7:15 AM – 2:13 PM), at about 11:30 AM, followed by the wedding lunch.",
+   "photo": "assets/img/1756190564669-215843660e93.webp",
+   "focus": "50% 40%",
+   "dressCode": {
+    "title": "Traditional Royal",
+    "note": "Rich reds, golds and ivory — sarees, lehengas, sherwanis and safas.",
+    "swatches": [
+     "#8E1B2C",
+     "#C9A45C",
+     "#F5ECDC",
+     "#B3542F"
+    ]
+   },
+   "instructions": [
+    "Pheras begin at about 11:30 AM — please be seated by 11:15 AM.",
+    "Safas for the baraat are provided at the gate."
+   ],
+   "theme": {
+    "accent": "#8E1B2C",
+    "tint": "#FBF0EC",
+    "motif": "flame"
+   }
+  },
+  {
+   "id": "vidaai",
+   "type": "vidaai",
+   "name": "Vidaai",
+   "enabled": true,
+   "date": "2027-01-15",
+   "start": "16:00",
+   "end": "17:00",
+   "venue": "The Palace Gates, Amrit Bagh",
+   "address": "Lake Pichola Road, Udaipur, Rajasthan 313001",
+   "mapUrl": "https://www.google.com/maps/search/?api=1&query=Udaipur",
+   "description": "A tender farewell as Ishita leaves her parents' home with blessings, rice and rose petals.",
+   "photo": "assets/img/1493728695749-5a3603bd6908.webp",
+   "focus": "50% 45%",
+   "dressCode": {
+    "title": "As at the wedding",
+    "note": "Stay in your wedding outfits.",
+    "swatches": [
+     "#8E1B2C",
+     "#C9A45C",
+     "#F5ECDC"
+    ]
+   },
+   "instructions": [
+    "Close family gathers at the gates by 3:45 PM."
+   ],
+   "theme": {
+    "accent": "#9C4A5C",
+    "tint": "#F9EEF0",
+    "motif": "petal"
+   }
+  },
+  {
+   "id": "reception",
+   "type": "reception",
+   "name": "Reception",
+   "enabled": true,
+   "date": "2027-01-16",
+   "start": "19:30",
+   "end": "23:30",
+   "venue": "The Lake Pavilion",
+   "address": "Lake Pichola Road, Udaipur, Rajasthan 313001",
+   "mapUrl": "https://www.google.com/maps/search/?api=1&query=Lake+Pichola+Udaipur",
+   "description": "An evening under the stars to welcome Mr. & Mrs. Rathore — dinner, toasts and a first dance.",
+   "photo": "assets/img/1744805624954-a6686543c3ff.webp",
+   "focus": "50% 45%",
+   "dressCode": {
+    "title": "Evening Formal",
+    "note": "Gowns, sarees, bandhgalas and suits in ivory, champagne or emerald.",
+    "swatches": [
+     "#F5ECDC",
+     "#D9C3A0",
+     "#1F4B44",
+     "#2A1B19"
+    ]
+   },
+   "instructions": [
+    "Cocktails from 7:30 PM, dinner from 9:00 PM."
+   ],
+   "theme": {
+    "accent": "#1F5A50",
+    "tint": "#EDF5F2",
+    "motif": "star"
+   }
+  }
+ ],
+ "countdown": {
+  "target": "2027-01-15T11:30",
+  "title": "Counting down to forever",
+  "subtitle": "Shubh vivah muhurat · Friday 15 January 2027",
+  "afterTitle": "Just married!",
+  "afterMessage": "Thank you for being part of our forever. Our hearts are full — with love, Ishita & Vihaan.",
+  "photo": "assets/img/1706961121527-4017856774c7.webp",
+  "focus": "50% 50%"
+ },
+ "rsvp": {
+  "enabled": true,
+  "title": "Kindly RSVP",
+  "note": "Please reply by 31 December 2026 so we can plan your stay and seating.",
+  "deadline": "2026-12-31",
+  "maxGuests": 6,
+  "askEmail": true,
+  "refPrefix": "IV",
+  "dietaryOptions": [
+   "Vegetarian",
+   "Jain",
+   "Vegan",
+   "Non-vegetarian",
+   "Gluten-free"
+  ],
+  "acceptTitle": "We can't wait to celebrate with you!",
+  "acceptMessage": "Your response has been saved. Please keep your reference number — you will need it to change your reply.",
+  "regretTitle": "You will be missed",
+  "regretMessage": "Thank you for letting us know. We will keep you in our hearts on the day."
+ },
+ "family": {
+  "title": "With the blessings of",
+  "subtitle": "Our families",
+  "blessing": "With the heavenly blessings of our grandparents, Late Smt. Kamla Devi & Late Shri Harish Malhotra, and Smt. Shanti & Shri Bhanu Pratap Rathore.",
+  "photo": "",
+  "photoFocus": "50% 35%",
+  "sides": [
+   {
+    "title": "The Bride's Family",
+    "surname": "Malhotra",
+    "members": [
+     {
+      "name": "Mrs. Kavita Malhotra",
+      "relation": "Mother",
+      "photo": ""
+     },
+     {
+      "name": "Mr. Rajiv Malhotra",
+      "relation": "Father",
+      "photo": ""
+     },
+     {
+      "name": "Aarav Malhotra",
+      "relation": "Brother",
+      "photo": ""
+     }
+    ]
+   },
+   {
+    "title": "The Groom's Family",
+    "surname": "Rathore",
+    "members": [
+     {
+      "name": "Mrs. Sunita Rathore",
+      "relation": "Mother",
+      "photo": ""
+     },
+     {
+      "name": "Mr. Vikram Rathore",
+      "relation": "Father",
+      "photo": ""
+     },
+     {
+      "name": "Dr. Meher Rathore",
+      "relation": "Sister",
+      "photo": ""
+     }
+    ]
+   }
+  ]
+ },
+ "venue": {
+  "title": "The Venue",
+  "name": "Amrit Bagh, Udaipur",
+  "address": "Lake Pichola Road, Udaipur, Rajasthan 313001",
+  "mapQuery": "Lake Pichola, Udaipur",
+  "mapUrl": "https://www.google.com/maps/search/?api=1&query=Lake+Pichola+Udaipur",
+  "photo": "assets/img/1690708186073-17037cd66467.webp",
+  "photoFocus": "50% 60%",
+  "intro": "All celebrations are hosted on the shores of Lake Pichola, in the City of Lakes.",
+  "directions": [
+   {
+    "mode": "plane",
+    "title": "By air",
+    "text": "Maharana Pratap Airport (UDR) is 25 km away — about 40 minutes. Our team will meet you at arrivals."
+   },
+   {
+    "mode": "train",
+    "title": "By train",
+    "text": "Udaipur City station is 6 km away. Shuttles run on 11 and 12 January."
+   },
+   {
+    "mode": "car",
+    "title": "By road",
+    "text": "About 4 hours from Jodhpur and 6 hours from Jaipur via NH48."
+   }
+  ],
+  "parking": "Complimentary valet parking at the main porch for all events. Shuttles run every 20 minutes between the guest hotels and the venue.",
+  "stays": [
+   {
+    "name": "Lakeside Guest Wing",
+    "note": "Rooms held for family and outstation guests, 11–17 January.",
+    "photo": "assets/img/1629210132098-592c636e3d1a.webp"
+   },
+   {
+    "name": "The Old City Haveli",
+    "note": "A short shuttle ride away, with views of the City Palace.",
+    "photo": "assets/img/1615836245337-f5b9b2303f10.webp"
+   }
+  ],
+  "gallery": [
+   "assets/img/1703092289004-79efb90cd190.webp",
+   "assets/img/1744385307864-50c38bbda91b.webp"
+  ]
+ },
+ "music": {
+  "enabled": true,
+  "src": "",
+  "title": "Original instrumental",
+  "credit": "Composed for this invitation"
+ },
+ "share": {
+  "hashtag": "#IshVihaanForever",
+  "whatsappText": "You're invited! Ishita & Vihaan are getting married in Udaipur, 12–16 January 2027. Details & RSVP:"
+ },
+ "contacts": [
+  {
+   "name": "Aarav Malhotra",
+   "role": "Bride's brother · travel & stay",
+   "phone": "+91 90000 00001"
+  },
+  {
+   "name": "Dr. Meher Rathore",
+   "role": "Groom's sister · events",
+   "phone": "+91 90000 00002"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Are children welcome?",
+   "a": "Absolutely — little ones are part of the family. A supervised kids' corner runs during the evening events."
+  },
+  {
+   "q": "What's the weather like in January?",
+   "a": "Sunny days around 24°C and chilly evenings near 8°C. Bring a shawl or jacket for the evening events."
+  },
+  {
+   "q": "Is accommodation provided?",
+   "a": "Yes, for outstation guests from 11 to 17 January. Please mention your travel dates in your RSVP."
+  },
+  {
+   "q": "Can I bring a gift?",
+   "a": "Your presence is the only gift we need. If you wish to bless us, a gift table will be at the reception."
+  },
+  {
+   "q": "I have a dietary requirement — will it be catered for?",
+   "a": "Every meal has vegetarian and Jain options. Tell us anything else in the RSVP and we will make sure of it."
+  }
+ ],
+ "wishes": {
+  "enabled": true,
+  "title": "Wishes for the couple",
+  "seed": [
+   {
+    "name": "Naani",
+    "message": "May your home always be full of laughter, chai and love. Ashirwad, beta."
+   },
+   {
+    "name": "Riya & Kabir",
+    "message": "The best couple we know! Can't wait to dance at the sangeet."
+   }
+  ]
+ },
+ "pdf": {
+  "photo": "assets/img/1795531822800-ad650e95dd02.webp",
+  "photoFocus": "45% 22%"
+ },
+ "footer": {
+  "note": "With love, the Malhotra & Rathore families",
+  "credit": "Crafted by Pixora Designs"
+ },
+ "nav": {
+  "sections": [
+   "welcome",
+   "story",
+   "events",
+   "gallery",
+   "family",
+   "venue",
+   "rsvp",
+   "wishes",
+   "faq"
+  ]
+ }
+}
