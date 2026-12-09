@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Olivia &amp; James · Wedding Invitation</title>
+<meta name="description" content="Together with their families, Olivia and James invite you to celebrate their wedding. Saturday, 20 February 2027, Lake Como.">
+<meta name="theme-color" content="#858A79">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Cinzel:wght@400;500&family=Pinyon+Script&display=swap">
+<link rel="preload" as="image" href="assets/couple-800.webp">
+<link rel="stylesheet" href="css/envelope.css">
+</head>
+<body class="is-loading">
+
+<!-- ============ 1. ENVELOPE STAGE ============ -->
+<main id="stage" class="stage" aria-label="Wedding invitation envelope">
+  <div class="backdrop" aria-hidden="true"></div>
+  <svg class="leaf-shadow" aria-hidden="true" viewBox="0 0 600 600"><g id="shadowBranch"></g></svg>
+
+  <div class="scene" id="scene">
+    <div class="env-shadow" aria-hidden="true"></div>
+    <div class="cam" id="cam">
+      <div class="env" id="env">
+        <!-- inner pocket (ivory liner) -->
+        <div class="pocket" aria-hidden="true"></div>
+
+        <!-- the invitation card that rises out -->
+        <article class="card" id="card" aria-hidden="true">
+          <div class="card-in">
+            <div class="mono" data-mono></div>
+            <p class="c-k">You are cordially invited</p>
+            <p class="c-names"><span data-bride></span> <em>&amp;</em> <span data-groom></span></p>
+            <div class="c-rule"></div>
+            <p class="c-date" data-date></p>
+          </div>
+        </article>
+
+        <!-- four front flaps: left & right lowest, bottom above, top uppermost -->
+        <div class="flap flap-l" data-flap="l"><div class="face front"><div class="paper"></div><div class="shade"></div></div><div class="face back"><div class="paper"></div><div class="shade"></div></div></div>
+        <div class="flap flap-r" data-flap="r"><div class="face front"><div class="paper"></div><div class="shade"></div></div><div class="face back"><div class="paper"></div><div class="shade"></div></div></div>
+        <div class="flap flap-b" data-flap="b"><div class="face front"><div class="paper"></div><div class="shade"></div></div><div class="face back"><div class="paper"></div><div class="shade"></div></div></div>
+        <div class="flap flap-t" data-flap="t"><div class="face front"><div class="paper"></div><div class="shade"></div></div><div class="face back"><div class="paper"></div><div class="shade"></div></div></div>
+
+        <button class="seal" id="seal" type="button" aria-label="Tap the wax seal to open the invitation">
+          <span class="seal-half seal-a"></span><span class="seal-half seal-b"></span>
+          <span class="seal-shine" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <p class="hint" id="hint"><span class="hint-line"></span>Tap to unveil the celebration<span class="hint-line"></span></p>
+</main>
+
+<div class="butterfly" id="butterfly" aria-hidden="true">
+  <div class="bf-body">
+    <div class="wing wl"></div><div class="wing wr"></div><div class="thorax"></div>
+  </div>
+</div>
+
+<!-- ============ 2. "YOU'RE CORDIALLY INVITED" CARD ============ -->
+<section id="invite" class="invite-screen" aria-label="You're cordially invited" hidden>
+  <div class="bf-spot" id="bfSpot"></div>
+  <h2 class="cordial"><span class="l1">You're</span><span class="l2">Cordially</span><span class="l3">Invited</span></h2>
+  <p class="inv-names"><span data-bride></span> <em>&amp;</em> <span data-groom></span></p>
+</section>
+
+<canvas id="dust" class="dust" aria-hidden="true"></canvas>
+<div class="bloom" id="bloom" aria-hidden="true"></div>
+
+<!-- ============ 3. COUPLE REVEAL ============ -->
+<section id="reveal" class="reveal" aria-label="Couple" hidden>
+  <div class="photo"><img id="couplePhoto" src="assets/couple-800.webp" srcset="assets/couple-800.webp 800w, assets/couple.webp 1600w" sizes="100vw" alt="Olivia and James in a golden field at sunset"></div>
+  <div class="veil"></div>
+  <svg class="frame" id="frame" aria-hidden="true"></svg>
+  <div class="copy">
+    <p class="pre r-in">Together with their families</p>
+    <h1 class="names r-in"><span data-bride></span><em>&amp;</em><span data-groom></span></h1>
+    <svg class="divider r-in" viewBox="0 0 220 24" aria-hidden="true"><use href="#sprigDivider"/></svg>
+    <p class="invite r-in">invite you to celebrate their wedding</p>
+    <p class="date r-in" data-date></p>
+    <p class="place r-in" data-place></p>
+    <p class="credit r-in">Demo invitation with fictional names · Photo: Pexels · Design by <a href="https://pixoradesigns.com" target="_blank" rel="noopener">Pixora Designs</a></p>
+  </div>
+  <button class="replay" id="replay" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Replay opening</button>
+</section>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="goldLine" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b9a675"/><stop offset=".35" stop-color="#efe3bf"/><stop offset=".6" stop-color="#D7C69A"/><stop offset="1" stop-color="#a8955f"/>
+    </linearGradient>
+    <symbol id="sprigDivider" viewBox="0 0 220 24">
+      <path d="M8 12H92M128 12h84" stroke="url(#goldLine)" stroke-width="1"/>
+      <g fill="none" stroke="url(#goldLine)" stroke-width="1.1" stroke-linecap="round">
+        <path d="M96 12c5-6 11-7 14-7-1 4-6 8-14 7zM124 12c-5-6-11-7-14-7 1 4 6 8 14 7zM96 12c5 6 11 7 14 7-1-4-6-8-14-7zM124 12c-5 6-11 7-14 7 1-4 6-8 14-7z"/>
+      </g>
+      <circle cx="110" cy="12" r="2.2" fill="#D7C69A"/>
+    </symbol>
+  </defs>
+</svg>
+
+<noscript><p style="padding:40px;text-align:center;font-family:Georgia,serif">Please enable JavaScript to open this invitation.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
