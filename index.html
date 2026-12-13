@@ -359,7 +359,7 @@ html,body{overflow-x:clip}.steps.hw{grid-template-columns:repeat(3,minmax(0,1fr)
   <div class="hv-lap"><div class="hv-lid"><i class="hv-cam" aria-hidden="true"></i><div class="hv-scr"><video id="hvD" src="images/hero/hero-d.mp4" poster="images/hero/hero-d.webp" muted playsinline loop autoplay preload="auto" aria-hidden="true"></video></div></div><div class="hv-base" aria-hidden="true"><i></i></div></div>
   <div class="hv-ph"><i class="hv-isl" aria-hidden="true"></i><div class="hv-pscr"><video id="hvM" src="images/hero/hero-m.mp4" poster="images/hero/hero-m.webp" muted playsinline loop autoplay preload="auto" aria-hidden="true"></video></div></div>
  </div>
- <a class="hv-cap" id="hvCap" href="/multani/" target="_blank" rel="noopener"><i class="hv-dot" aria-hidden="true"></i><span>Now playing:</span> <b id="hvName">Multani Rasoi</b> <em id="hvKind">Client website, Sirsa</em> <span class="hv-go" aria-hidden="true">&#8599;</span></a>
+ <a class="hv-cap" id="hvCap" href="/aurelia-skyline/" target="_blank" rel="noopener"><i class="hv-dot" aria-hidden="true"></i><span>Now playing:</span> <b id="hvName">Aurelia Skyline</b> <em id="hvKind">Live 3D tour of a luxury tower</em> <span class="hv-go" aria-hidden="true">&#8599;</span></a>
 </div> </div> </section>  <section class="sc" id="work" aria-labelledby="scT">
  <div class="wrap">
   <div class="sc-head">
@@ -405,8 +405,8 @@ upd();
 {
 const d=document.getElementById('hvD'),m=document.getElementById('hvM');
 if(d&&m){
-const SEG=[[0,'Multani Rasoi','Client website, Sirsa','/multani/'],[7.7,'Aanya & Arjun','Wedding invite','/wedding/'],[15.1,'Brew & Bloom','Café website','/brew-and-bloom/'],[22.5,'Aurelia Skyline','Luxury real estate, live 3D','/aurelia-skyline/']];
-const cap=document.getElementById('hvCap'),nm=document.getElementById('hvName'),kd=document.getElementById('hvKind');let cur=0;
+const SEG=[[0,'Aurelia Skyline','Live 3D tour of a luxury tower','/aurelia-skyline/'],[17.9,'Aanya & Arjun','Wedding invite','/wedding/'],[25.3,'Multani Rasoi','Client website, Sirsa','/multani/'],[32.7,'Brew & Bloom','Café website','/brew-and-bloom/']];
+const cap=document.getElementById('hvCap'),nm=document.getElementById('hvName'),kd=document.getElementById('hvKind');let cur=-1;
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(RM){d.removeAttribute('autoplay');m.removeAttribute('autoplay');d.pause();m.pause()}
 const set=k=>{if(k===cur)return;cur=k;const s=SEG[k];nm.textContent=s[1];kd.textContent=s[2];cap.href=s[3];cap.classList.remove('hv-name-in');void cap.offsetWidth;cap.classList.add('hv-name-in')};
