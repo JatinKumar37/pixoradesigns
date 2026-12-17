@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tara &amp; Reyansh · Written in the Stars</title>
+<meta name="description" content="Tara &amp; Reyansh invite you to celebrate under the desert sky · 25–28 November 2027 · Chandni Mahal, Jaisalmer">
+<meta name="claude:search" content="Written in the Stars wedding invitation for Tara and Reyansh: a night-sky opening with a luxury monogram, names written in stars over a lit palace, scratch-to-reveal celebration dates, love story, five celebrations with photos, venue, countdown, gallery, RSVP and a heart of blessing stars guests light.">
+<meta name="theme-color" content="#070B1F">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tara &amp; Reyansh · Written in the Stars">
+<meta property="og:description" content="Our stars aligned. 25–28 November 2027 · Jaisalmer">
+<meta property="og:image" content="assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&family=Parisienne&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/hero.webp">
+<link rel="stylesheet" href="css/stars.css">
+</head>
+<body class="is-locked">
+
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="horizon" aria-hidden="true"></div>
+<div class="palace" aria-hidden="true"><img src="assets/img/palace.webp" alt="" fetchpriority="high"></div>
+
+<!-- ============ opening: the sky, the house, the names ============ -->
+<section id="intro" aria-label="Opening">
+  <div class="in-pre">
+    <p class="in-guest" hidden></p>
+    <p class="in-kicker" data-k="intro.pre"></p>
+    <button type="button" class="in-tap" id="tapBtn">
+      <span class="tap-star" aria-hidden="true"></span>
+      <span data-k="intro.tap"></span>
+    </button>
+    <p class="in-sound">Sound on ✦ best with headphones</p>
+  </div>
+
+  <!-- the couple as a luxury house -->
+  <div class="house" aria-hidden="true">
+    <svg class="h-mark" viewBox="0 0 240 240">
+      <defs>
+        <linearGradient id="foil" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#F7E7C1"/><stop offset=".35" stop-color="#D6B06C"/>
+          <stop offset=".55" stop-color="#FFF3D4"/><stop offset=".8" stop-color="#C39A55"/><stop offset="1" stop-color="#EBD3A0"/>
+        </linearGradient>
+        <linearGradient id="shine" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="240" y2="70" gradientTransform="translate(-300 0)">
+          <stop offset=".38" stop-color="#FFF8E6" stop-opacity="0"/><stop offset=".5" stop-color="#FFFDF5" stop-opacity=".95"/><stop offset=".62" stop-color="#FFF8E6" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <circle class="h-ring" cx="120" cy="120" r="112" pathLength="1"/>
+      <circle class="h-ring2" cx="120" cy="120" r="104" pathLength="1"/>
+      <g class="h-ticks">
+        <path d="M120 2 v10 M120 228 v10 M2 120 h10 M228 120 h10" />
+      </g>
+      <text class="h-l h-l1" x="84" y="140" text-anchor="middle"></text>
+      <path class="h-star" d="M120 104 L124 116 L136 120 L124 124 L120 136 L116 124 L104 120 L116 116 Z"/>
+      <text class="h-l h-l2" x="156" y="140" text-anchor="middle"></text>
+      <g class="h-glint">
+        <circle cx="120" cy="120" r="112" fill="none" stroke="url(#shine)" stroke-width="1.4"/>
+        <text class="h-g h-g1" x="84" y="140" text-anchor="middle"></text>
+        <path d="M120 104 L124 116 L136 120 L124 124 L120 136 L116 124 L104 120 L116 116 Z" fill="url(#shine)"/>
+        <text class="h-g h-g2" x="156" y="140" text-anchor="middle"></text>
+      </g>
+    </svg>
+    <p class="h-word"><span data-k="couple.house"></span></p>
+    <p class="h-est"><span data-k="couple.est"></span></p>
+  </div>
+
+  <div class="in-aligned" aria-hidden="true">
+    <p class="al-k" data-k="intro.aligned"></p>
+    <p class="al-d"><span data-k="intro.date"></span></p>
+    <p class="al-p" data-k="intro.place"></p>
+  </div>
+</section>
+<canvas id="cons" aria-hidden="true"></canvas>
+
+<header class="bar" id="bar">
+  <a class="bar-mono" href="#hero" aria-label="Back to top"><span class="bm-l1"></span><i>✦</i><span class="bm-l2"></span></a>
+  <nav class="bar-nav" aria-label="Sections">
+    <a href="#story">Story</a><a href="#events">Celebrations</a><a href="#venue">Venue</a><a href="#rsvp">RSVP</a><a href="#blessings">Blessings</a>
+  </nav>
+  <button class="bar-music" id="musicBtn" type="button" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="mlabel">Music</span></button>
+</header>
+
+<main id="main">
+  <!-- ============ hero ============ -->
+  <section id="hero" aria-labelledby="heroTitle">
+    <div class="hero-photo"><img id="heroImg" alt="Tara and Reyansh walking hand in hand under evening lights" fetchpriority="high"></div>
+    <div class="hero-copy">
+      <p class="eyebrow" data-k="hero.eyebrow"></p>
+      <h1 id="heroTitle" class="hero-names"><span class="n-b"></span><span class="amp">&amp;</span><span class="n-g"></span></h1>
+      <p class="hero-line" data-k="hero.line"></p>
+      <div class="scratch" id="scratch">
+        <div class="sc-under"><ol class="sc-list" id="scList"></ol></div>
+        <canvas class="sc-foil" aria-hidden="true"></canvas>
+        <span class="sc-hand" aria-hidden="true"></span>
+        <button type="button" class="sc-key" id="scratchKey">Reveal the celebration dates</button>
+      </div>
+      <div class="hero-meta"><span data-k="hero.place"></span></div>
+      <div class="hero-cta">
+        <a class="btn btn-gold" href="#rsvp">RSVP</a>
+        <button class="btn btn-ghost" type="button" id="calBtn">Save the date</button>
+      </div>
+    </div>
+    <a class="scroll-cue" href="#families"><span>Journey through our sky</span><i></i></a>
+  </section>
+
+  <!-- ============ families ============ -->
+  <section id="families" class="sec">
+    <div class="fam">
+      <div class="fam-col"><p class="eyebrow" data-k="families.bride.label"></p><p class="fam-name" data-k="couple.brideFull"></p><p class="fam-par" data-k="families.bride.parents"></p><p class="fam-city" data-k="families.bride.city"></p></div>
+      <div class="fam-star" aria-hidden="true">✦</div>
+      <div class="fam-col"><p class="eyebrow" data-k="families.groom.label"></p><p class="fam-name" data-k="couple.groomFull"></p><p class="fam-par" data-k="families.groom.parents"></p><p class="fam-city" data-k="families.groom.city"></p></div>
+    </div>
+    <p class="fam-bless" data-k="families.blessing"></p>
+  </section>
+
+  <!-- ============ love story: a path of stars ============ -->
+  <section id="story" class="sec" aria-labelledby="storyTitle">
+    <header class="sec-head"><p class="eyebrow">Our love story</p><h2 id="storyTitle" class="h2">Five stars, <em>one constellation</em></h2></header>
+    <div class="path">
+      <svg class="path-line" aria-hidden="true"><path id="pathD"/><path id="pathLit"/></svg>
+      <ol class="chapters" id="chapters"></ol>
+    </div>
+  </section>
+
+  <!-- ============ events: the five celebrations ============ -->
+  <section id="events" class="sec" aria-labelledby="eventsTitle">
+    <header class="sec-head"><p class="eyebrow">The celebrations</p><h2 id="eventsTitle" class="h2">Four nights, <em>five celebrations</em></h2>
+      <p class="sec-sub">Every ceremony is a night to remember. Tap “Add to calendar” on the ones you'll join.</p></header>
+    <div class="events" id="eventList"></div>
+  </section>
+
+  <!-- ============ countdown ============ -->
+  <section id="clock" class="sec" aria-labelledby="clockTitle">
+    <p class="eyebrow">Pheras · 27 November 2027 · 9:15 PM</p>
+    <h2 id="clockTitle" class="h2" data-k="countdown.title"></h2>
+    <div class="ck" role="timer" aria-live="off">
+      <div><b id="cdD">0</b><span>Days</span></div><div><b id="cdH">0</b><span>Hours</span></div>
+      <div><b id="cdM">0</b><span>Minutes</span></div><div><b id="cdS">0</b><span>Seconds</span></div>
+    </div>
+    <p class="ck-note" id="ckNote"></p>
+  </section>
+
+  <!-- ============ venue ============ -->
+  <section id="venue" class="sec" aria-labelledby="venueTitle">
+    <div class="venue">
+      <figure class="v-photo"><img src="assets/img/venue.webp" alt="The carved sandstone courtyard of the palace in Jaisalmer" loading="lazy"></figure>
+      <div class="v-copy">
+        <p class="eyebrow">Where the stars meet the sand</p>
+        <h2 id="venueTitle" class="h2"><span data-k="venue.name"></span></h2>
+        <p class="v-city" data-k="venue.city"></p>
+        <p class="v-addr" data-k="venue.address"></p>
+        <div class="v-btns"><a class="btn btn-gold" id="dirBtn" target="_blank" rel="noopener">Get directions</a><button class="btn btn-ghost" type="button" id="copyAddr">Copy address</button></div>
+        <dl class="v-notes" id="venueNotes"></dl>
+      </div>
+    </div>
+    <a class="v-night" id="nightCard" target="_blank" rel="noopener" aria-label="Open the venue in Google Maps">
+      <img src="assets/img/venue-2.webp" alt="" loading="lazy">
+      <span class="vn-copy"><b>Jaisalmer has some of India's darkest skies.</b><span>Pheras under the open desert sky →</span></span>
+    </a>
+  </section>
+
+  <!-- ============ gallery ============ -->
+  <section id="gallery" class="sec" aria-labelledby="galTitle">
+    <header class="sec-head"><p class="eyebrow">Pre-wedding portraits</p><h2 id="galTitle" class="h2">Moments <em>between the stars</em></h2></header>
+    <div class="gal" id="gal"></div>
+  </section>
+
+  <!-- ============ RSVP: add your star ============ -->
+  <section id="rsvp" class="sec" aria-labelledby="rsvpTitle">
+    <header class="sec-head"><p class="eyebrow">Kindly reply by <span data-k="rsvp.deadline"></span></p><h2 id="rsvpTitle" class="h2">Add your star <em>to our sky</em></h2>
+      <p class="sec-sub">Every guest who joins us becomes a star in our constellation.</p></header>
+    <div class="guest-sky" id="guestSky" aria-label="Guests who have joined"><p class="gs-count" id="gsCount"></p></div>
+    <form class="rs" id="rsvpForm" novalidate>
+      <div class="f-row">
+        <label class="f"><span>Your name</span><input name="name" required autocomplete="name" maxlength="80"></label>
+        <label class="f"><span>Phone (WhatsApp)</span><input name="phone" type="tel" required autocomplete="tel" maxlength="20" inputmode="tel"></label>
+      </div>
+      <fieldset class="f-att"><legend>Will you join us?</legend>
+        <label><input type="radio" name="attending" value="yes" checked><span>Joyfully accept</span></label>
+        <label><input type="radio" name="attending" value="no"><span>Regretfully decline</span></label>
+      </fieldset>
+      <div class="f-yes">
+        <label class="f f-sm"><span>Guests (including you)</span><select name="guests" id="guestsSel"></select></label>
+        <fieldset class="f-ev"><legend>Celebrations you'll attend</legend><div id="evChecks"></div></fieldset>
+      </div>
+      <label class="f"><span>A wish for the couple (optional)</span><textarea name="note" rows="3" maxlength="400"></textarea></label>
+      <button class="btn btn-gold btn-wide" type="submit" id="rsSubmit">Send my RSVP ✦</button>
+      <p class="rs-msg" id="rsMsg" role="status" aria-live="polite"></p>
+    </form>
+    <div class="rs-done" id="rsDone" hidden tabindex="-1">
+      <div class="rd-star" aria-hidden="true">✦</div>
+      <h3 class="rd-title" id="rdTitle"></h3>
+      <p class="rd-text" id="rdText"></p>
+      <a class="btn btn-ghost" id="rdShare" target="_blank" rel="noopener">Share the invitation on WhatsApp</a>
+    </div>
+    <div class="contacts" id="contacts"></div>
+  </section>
+
+  <!-- ============ blessing sky: guests light the stars of a heart ============ -->
+  <section id="blessings" class="sec" aria-labelledby="blTitle">
+    <header class="sec-head"><p class="eyebrow">Blessings in our sky</p><h2 id="blTitle" class="h2" data-k="blessings.title"></h2>
+      <p class="sec-sub" data-k="blessings.sub"></p></header>
+    <div class="bl-sky" id="blSky">
+      <svg class="bl-svg" id="blSvg" viewBox="0 0 100 82" role="group" aria-label="A heart of stars. Each lit star is a guest's blessing."></svg>
+      <div class="bl-mid" aria-hidden="true"><p class="bl-mono"><span class="bm-l1"></span><i>✦</i><span class="bm-l2"></span></p><p class="bl-count" id="blCount"></p></div>
+    </div>
+    <p class="bl-status" id="blStatus" role="status" aria-live="polite"></p>
+    <div class="bl-latest" id="blLatest" aria-live="polite"></div>
+  </section>
+
+  <div class="bl-dlg" id="blDlg" hidden>
+    <div class="bl-card" role="dialog" aria-modal="true" aria-labelledby="blDlgT">
+      <button class="bl-x" type="button" id="blClose" aria-label="Close">×</button>
+      <form id="blForm" novalidate>
+        <p class="eyebrow">Star <span id="blNo"></span></p>
+        <h3 class="bl-h" id="blDlgT">Light this star for <span class="n-b"></span> &amp; <span class="n-g"></span></h3>
+        <label class="f"><span>Your name</span><input name="name" required maxlength="40" autocomplete="name"></label>
+        <label class="f"><span>Your blessing</span><textarea name="text" rows="3" required maxlength="160"></textarea></label>
+        <p class="bl-left" id="blLeft">160 characters left</p>
+        <button class="btn btn-gold btn-wide" type="submit" id="blSend">Light my star ✦</button>
+        <p class="rs-msg" id="blMsg" role="status" aria-live="polite"></p>
+      </form>
+      <div class="bl-read" id="blRead" hidden>
+        <div class="rd-star" aria-hidden="true">✦</div>
+        <p class="bl-text" id="blText"></p>
+        <p class="bl-from" id="blFrom"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ closing ============ -->
+  <section id="closing" aria-label="Closing">
+    <img src="assets/img/closing.webp" alt="The Milky Way over the desert with a camel caravan on the horizon" loading="lazy">
+    <div class="cl-copy">
+      <p class="cl-names"><span class="n-b"></span> <i>&amp;</i> <span class="n-g"></span></p>
+      <p class="cl-line" data-k="closing.line"></p>
+      <p class="cl-tag" data-k="couple.hashtag"></p>
+      <a class="cl-made" href="https://wa.me/918360590488?text=Hi%20Pixora%2C%20I%20loved%20the%20Written%20in%20the%20Stars%20invitation" target="_blank" rel="noopener">Invitation crafted by Pixora Designs</a>
+    </div>
+  </section>
+</main>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo"><button class="lb-x" type="button" aria-label="Close">×</button><img alt=""></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="js/config.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
