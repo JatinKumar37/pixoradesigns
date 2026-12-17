@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Navya &amp; Rohan · Boarding Pass</title>
+<meta name="description" content="Navya &amp; Rohan invite you on board · 22–25 January 2027 · Mandrem, North Goa">
+<meta name="claude:search" content="Boarding Pass wedding invitation for Navya and Rohan: a plane skywrites their initials, a personal boarding pass prints with the guest's name, a flight-path itinerary of five celebrations with dress codes and calendar links, an airport departures board countdown, a love story seen through airplane windows, Goa destination guide, gallery and RSVP check-in that issues a QR boarding pass.">
+<meta name="theme-color" content="#F3B58B">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Navya &amp; Rohan · Boarding Pass">
+<meta property="og:description" content="Now boarding: our wedding in Goa · 22–25 January 2027">
+<meta property="og:image" content="assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=IBM+Plex+Mono:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/plane.webp">
+<link rel="preload" as="image" href="assets/img/hero.webp">
+<link rel="stylesheet" href="css/pass.css">
+</head>
+<body class="is-locked">
+
+<!-- ================= opening: sky, skywriting plane, the pass prints ================= -->
+<section id="opening" aria-label="Opening">
+  <div class="gate" id="gate">
+    <div class="g-glow" aria-hidden="true"></div>
+    <div class="g-runway" aria-hidden="true"><i></i></div>
+    <div class="g-top"><span class="g-air"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#topPlane"/></svg><span data-k="couple.airline"></span></span><span class="g-clock" id="gClock"></span></div>
+    <p class="g-k">Departures</p>
+    <div class="gboard" id="gBoard" aria-hidden="true"></div>
+    <p class="g-sr" id="gSr"></p>
+    <button type="button" class="g-btn" id="checkBtn"><span>Check in</span><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#topPlane"/></svg></button>
+    <p class="g-hint">Sound on · tap to check in</p>
+  </div>
+  <div class="sky" aria-hidden="true">
+    <div class="sun"></div>
+    <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div><div class="cloud c4"></div><div class="cloud c5"></div>
+  </div>
+
+  <svg class="skywrite" viewBox="0 0 1000 380" aria-hidden="true">
+    <defs>
+      <filter id="smoke" x="-10%" y="-20%" width="120%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="9" result="d"/>
+        <feGaussianBlur in="d" stdDeviation="2.2" id="smokeBlur"/>
+      </filter>
+      <clipPath id="writeClip"><rect id="writeRect" x="0" y="0" width="0" height="380"/></clipPath>
+    </defs>
+    <g clip-path="url(#writeClip)">
+      <g filter="url(#smoke)" class="smoke">
+        <text x="500" y="250" text-anchor="middle" class="sw-text" id="swText">N &amp; R</text>
+      </g>
+    </g>
+  </svg>
+  <div class="plane3d" aria-hidden="true"><img class="plane" id="plane" src="assets/img/plane.webp" alt=""></div>
+  <div class="cloud front f1" aria-hidden="true"></div><div class="cloud front f2" aria-hidden="true"></div>
+
+  <div class="kiosk">
+    <p class="k-kicker" data-k="intro.kicker"></p>
+    <div class="slot" aria-hidden="true"><span class="slot-led"></span></div>
+    <div class="feed">
+      <article class="bpass" id="bpass" aria-label="Your boarding pass">
+        <div class="bp-main">
+          <header class="bp-head">
+            <span class="bp-air"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#topPlane"/></svg><span data-k="couple.airline"></span></span>
+            <span class="bp-type">Boarding pass</span>
+          </header>
+          <div class="bp-pax">
+            <span class="lbl">Passenger</span>
+            <span class="bp-name" id="paxName"></span>
+          </div>
+          <div class="bp-route">
+            <div><b data-k="flight.from.code"></b><small data-k="flight.from.city"></small></div>
+            <span class="bp-arc" aria-hidden="true"><svg viewBox="0 0 120 40"><path d="M6 34 Q60 -6 114 34" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 4"/></svg><svg class="bp-arc-pl" viewBox="0 0 40 40"><use href="#topPlane"/></svg></span>
+            <div class="r"><b data-k="flight.to.code"></b><small data-k="flight.to.city"></small></div>
+          </div>
+          <dl class="bp-grid">
+            <div><dt>Flight</dt><dd data-k="flight.code"></dd></div>
+            <div><dt>Date</dt><dd data-k="flight.date"></dd></div>
+            <div><dt>Boarding</dt><dd data-k="flight.boarding"></dd></div>
+            <div><dt>Gate</dt><dd data-k="flight.gate"></dd></div>
+            <div><dt>Seat</dt><dd data-k="flight.seat"></dd></div>
+            <div><dt>Class</dt><dd data-k="flight.cls"></dd></div>
+          </dl>
+        </div>
+        <div class="bp-perf" aria-hidden="true"></div>
+        <div class="bp-stub">
+          <div class="bp-bars" aria-hidden="true"></div>
+          <button type="button" class="bp-board" id="boardBtn">
+            <span data-k="intro.board"></span>
+            <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#topPlane"/></svg>
+          </button>
+          <p class="bp-sound" data-k="intro.sound"></p>
+        </div>
+      </article>
+    </div>
+    <p class="k-line" data-k="intro.line"></p>
+  </div>
+</section>
+
+
+<!-- ================= boarding: a seat by the window ================= -->
+<section id="cabin" aria-hidden="true">
+  <div class="cab-wall"></div>
+  <div class="cab-signs"><span class="belt"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a2.6 2.6 0 1 1 0 5.2A2.6 2.6 0 0 1 12 2zm-4.5 7h9l-1.2 6H14v7h-4v-7H8.7z"/></svg>Fasten seatbelt</span></div>
+  <div class="cab-win">
+    <div class="cw-sky"></div>
+    <div class="cw-cloud k1"></div><div class="cw-cloud k2"></div><div class="cw-cloud k3"></div><div class="cw-cloud k4"></div>
+    <div class="cw-sea"></div>
+    <svg class="cw-wing" viewBox="0 0 200 120"><path d="M0 120 L0 70 L190 18 L200 24 L40 120 Z" fill="#E9ECF3"/><path d="M0 92 L196 21 L200 24 L40 120 L0 120Z" fill="#CDD3E0"/><path d="M182 20 L186 2 L194 2 L192 22Z" fill="#E07A5F"/></svg>
+    <div class="cw-shade"></div>
+  </div>
+  <div class="cab-text">
+    <p class="cab-k">Seat <b>1A</b> · Window · Flight <b id="cabFlight"></b></p>
+    <p class="cab-line" id="cabLine"></p>
+  </div>
+</section>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="topPlane" viewBox="0 0 40 40"><path fill="currentColor" d="M20 2 C22 2 23 5 23 8 L23 15 L38 23 L38 26.5 L23 22 L23 31 L28 35 L28 37.5 L20 35.5 L12 37.5 L12 35 L17 31 L17 22 L2 26.5 L2 23 L17 15 L17 8 C17 5 18 2 20 2 Z"/></symbol>
+</svg>
+
+<!-- ================= the invitation ================= -->
+<header class="topbar" aria-label="Flight">
+  <span class="tb-flight"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#topPlane"/></svg><span id="tbFlight"></span></span>
+  <button type="button" class="tb-music" id="musicBtn" aria-pressed="false" aria-label="Music">
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="tb-mlabel">Music</span>
+  </button>
+</header>
+
+<main id="site" aria-hidden="true">
+
+  <section id="hero" class="hero">
+    <div class="hero-photo"><img id="heroImg" alt="Navya and Rohan on a hilltop at sunrise"></div>
+    <div class="hero-text">
+      <p class="eyebrow" data-k="hero.eyebrow"></p>
+      <h1 class="names"><span data-k="couple.bride"></span><em>&amp;</em><span data-k="couple.groom"></span></h1>
+      <p class="hero-line" data-k="hero.line"></p>
+      <div class="hero-strip">
+        <div><span class="lbl">Departs</span><b data-k="hero.dates"></b></div>
+        <div><span class="lbl">Destination</span><b data-k="hero.place"></b></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="invite" class="invite rv">
+    <p class="eyebrow">A message from the captain</p>
+    <p class="inv-bless" data-k="families.blessing"></p>
+    <div class="inv-fam">
+      <div><span class="lbl" data-k="families.bride.label"></span><b data-k="families.bride.parents"></b><small data-k="families.bride.city"></small></div>
+      <span class="inv-amp">&amp;</span>
+      <div><span class="lbl" data-k="families.groom.label"></span><b data-k="families.groom.parents"></b><small data-k="families.groom.city"></small></div>
+    </div>
+    <p class="inv-text">request the pleasure of your company on a three-day journey to celebrate the wedding of their children</p>
+    <p class="inv-names"><span data-k="couple.brideFull"></span> <em>&amp;</em> <span data-k="couple.groomFull"></span></p>
+  </section>
+
+  <section id="journey" class="journey">
+    <div class="sec-head rv">
+      <p class="eyebrow">Your itinerary</p>
+      <h2>Five stops, one destination</h2>
+      <p class="sec-sub">Scroll to fly the route. Every stop is a celebration, with its gate, time and baggage policy (that's the dress code).</p>
+    </div>
+    <div class="route">
+      <svg class="route-line" aria-hidden="true"><path id="routePath" d=""/><path id="routeDone" d=""/></svg>
+      <svg class="route-plane" id="routePlane" viewBox="0 0 40 40" aria-hidden="true"><use href="#topPlane"/></svg>
+      <ol class="stops" id="stops"></ol>
+    </div>
+  </section>
+
+  <section id="board" class="board">
+    <div class="board-in rv">
+      <p class="board-title"><span class="dot"></span>Departures · <span data-k="flight.to.code"></span></p>
+      <p class="board-cd-lbl" data-k="countdown.title"></p>
+      <div class="flaps" id="flaps" aria-live="off"></div>
+      <div class="flap-units"><span>Days</span><span>Hours</span><span>Minutes</span><span>Seconds</span></div>
+      <table class="dep" aria-label="Departures">
+        <thead><tr><th>Time</th><th>Flight</th><th>Destination</th><th>Gate</th><th>Status</th></tr></thead>
+        <tbody id="depRows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="story" class="story">
+    <div class="sec-head rv">
+      <p class="eyebrow">The view from our window</p>
+      <h2>How we got here</h2>
+      <p class="sec-sub">Tap a window to lift the shade.</p>
+    </div>
+    <div class="windows" id="windows"></div>
+  </section>
+
+  <section id="destination" class="dest">
+    <div class="dest-photo rv"><img data-src-k="venue.photo" alt="A glass mandap on the beach facing the sea" loading="lazy"><span class="dest-tag">Arriving · <b data-k="venue.name"></b></span></div>
+    <div class="dest-body">
+      <div class="sec-head rv left">
+        <p class="eyebrow">Destination guide</p>
+        <h2><span data-k="venue.name"></span>, <em data-k="venue.city"></em></h2>
+        <p class="dest-addr" data-k="venue.address"></p>
+        <a class="btn" id="mapsBtn" target="_blank" rel="noopener">Open in Maps</a>
+      </div>
+      <div class="notes" id="notes"></div>
+      <div class="dest-photo2 rv"><img data-src-k="venue.photo2" alt="Aerial view of a Goa beach and resort" loading="lazy"><span>Your view on landing</span></div>
+    </div>
+  </section>
+
+  <section id="album" class="album">
+    <div class="sec-head rv">
+      <p class="eyebrow">In-flight album</p>
+      <h2>Moments from the journey</h2>
+      <p class="sec-sub">Swipe through</p>
+    </div>
+    <div class="strip" id="strip" tabindex="0" aria-label="Photo gallery"></div>
+  </section>
+
+  <section id="checkin" class="checkin">
+    <div class="sec-head rv">
+      <p class="eyebrow">Online check-in</p>
+      <h2>Check in for the wedding</h2>
+      <p class="sec-sub">Please check in by <b data-k="rsvp.deadline"></b>. You'll get a confirmed boarding pass with your QR code.</p>
+    </div>
+    <form class="kiosk-form rv" id="rsvpForm" novalidate>
+      <div class="f-row">
+        <label class="f"><span>Full name</span><input name="name" required autocomplete="name" maxlength="80"></label>
+        <label class="f"><span>Phone (WhatsApp)</span><input name="phone" required inputmode="tel" autocomplete="tel" maxlength="20"></label>
+      </div>
+      <fieldset class="f choice" id="attendSet">
+        <legend>Will you be on board?</legend>
+        <label><input type="radio" name="attending" value="yes" checked><span>Joyfully boarding ✈</span></label>
+        <label><input type="radio" name="attending" value="no"><span>Sadly can't make it</span></label>
+      </fieldset>
+      <div class="yes-only">
+        <div class="f-row">
+          <div class="f"><span>Passengers (including you)</span>
+            <div class="stepper"><button type="button" data-step="-1" aria-label="Fewer">−</button><output id="paxOut">1</output><button type="button" data-step="1" aria-label="More">+</button></div>
+          </div>
+          <label class="f"><span>Arriving on</span>
+            <select name="arrival"><option>Thursday, 21 Jan</option><option selected>Friday, 22 Jan</option><option>Saturday, 23 Jan</option></select>
+          </label>
+        </div>
+        <fieldset class="f chips" id="evChips"><legend>Which stops will you join?</legend></fieldset>
+        <div class="f-row">
+          <fieldset class="f choice small"><legend>Meal</legend>
+            <label><input type="radio" name="meal" value="Veg" checked><span>Veg</span></label>
+            <label><input type="radio" name="meal" value="Jain"><span>Jain</span></label>
+            <label><input type="radio" name="meal" value="Non-veg"><span>Non-veg</span></label>
+          </fieldset>
+          <fieldset class="f choice small"><legend>Travelling by</legend>
+            <label><input type="radio" name="travel" value="Flight" checked><span>Flight</span></label>
+            <label><input type="radio" name="travel" value="Train"><span>Train</span></label>
+            <label><input type="radio" name="travel" value="Road"><span>Road</span></label>
+          </fieldset>
+        </div>
+      </div>
+      <label class="f"><span>A note for the couple (optional)</span><textarea name="note" rows="3" maxlength="400"></textarea></label>
+      <button class="btn big" type="submit" id="rsvpBtn">Check in ✈</button>
+      <p class="f-status" id="rsvpStatus" role="status"></p>
+    </form>
+    <div class="confirmed" id="confirmed" hidden></div>
+  </section>
+
+  <section id="crew" class="crew">
+    <div class="sec-head rv"><p class="eyebrow">Cabin crew</p><h2>Need help on the way?</h2></div>
+    <div class="crew-list rv" id="crewList"></div>
+  </section>
+
+  <section id="landing" class="landing">
+    <img data-src-k="closing.photo" alt="Navya and Rohan by the sea" loading="lazy">
+    <div class="land-text">
+      <svg class="land-plane" viewBox="0 0 120 40" aria-hidden="true"><use href="#sidePlane"/></svg>
+      <p class="eyebrow">Now landing</p>
+      <h2 class="land-h">Welcome to forever</h2>
+      <p class="land-line" data-k="closing.line"></p>
+      <p class="land-tag" data-k="couple.hashtag"></p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>Crafted by <a href="https://pixoradesigns.com" target="_blank" rel="noopener">Pixora Designs</a> · Digital wedding invitations · <a href="https://wa.me/918360590488" target="_blank" rel="noopener">WhatsApp +91 83605 90488</a></p>
+    <p class="foot-note">Sample invitation. Names and contacts are illustrative. The wedding date is taken from published January 2027 vivah muhurat lists; confirm the exact phera time with your family pandit.</p>
+    <button type="button" class="foot-host" id="hostBtn">For the family: personal pass links &amp; guest list</button>
+  </footer>
+</main>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="sidePlane" viewBox="0 0 120 40"><g fill="currentColor"><path d="M12 17 L4 2 L13 2 L28 15 Z"/><path d="M8 20 C8 16 14 14 24 14 L96 14 C106 14 115 17 118 20 C115 23.5 106 26 96 26 L24 26 C14 26 8 24 8 20 Z"/><path d="M50 22 L36 37 L45 37 L72 23 Z"/></g></symbol>
+</svg>
+
+<dialog class="host" id="hostDlg">
+  <form method="dialog" class="host-close"><button aria-label="Close">×</button></form>
+  <h3>Personal boarding passes</h3>
+  <p>Type a guest or family name. Their link opens a pass printed with that name.</p>
+  <div class="host-row"><input id="hostName" placeholder="e.g. Sharma Family" maxlength="40"><button type="button" class="btn" id="hostMake">Make link</button></div>
+  <div class="host-out" id="hostOut" hidden>
+    <input id="hostLink" readonly>
+    <div class="host-acts"><button type="button" class="btn ghost" id="hostCopy">Copy link</button><a class="btn ghost" id="hostWa" target="_blank" rel="noopener">Send on WhatsApp</a></div>
+  </div>
+  <h3>Passenger manifest</h3>
+  <div id="manifest"><p class="muted">Loading…</p></div>
+</dialog>
+
+<script src="js/config.js"></script>
+<script src="assets/vendor/qrcode.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
