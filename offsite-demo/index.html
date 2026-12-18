@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ascend 2027 offsite invite</title>
+<meta name="claude:search" content="A sample corporate offsite invitation website for a fictional company's three-day leadership retreat in the hills of Kasauli. Employees see their own name, a countdown, a day-wise agenda, travel and stay details, a packing checklist, their activity team, live updates and an RSVP form that issues a QR entry pass. Like an event microsite or digital invite for company offsites and townhalls.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Sample corporate offsite invite by Pixora Designs: agenda, travel, stay, teams, RSVP and QR entry pass in one link.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f6f2,#0b1d18);--card:light-dark(#fff,#12291f);--ink:light-dark(#10241d,#e9f1ec);--mut:light-dark(#53665d,#a3b8ad);--line:light-dark(#dde5df,#22392f);--pine:#12372e;--pine2:#1c4d40;--sun:#ff6b4a;--sun-ink:light-dark(#c2401f,#ff8a6e);--on-sun:#fff;--soft:light-dark(color-mix(in srgb,var(--pine2) 85%,#fff),color-mix(in srgb,var(--pine2) 30%,#fff));--snow:#f5f6f2}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;margin:0}
+h2{font-size:clamp(28px,5vw,42px);margin-bottom:10px}
+h3{font-size:19px}
+p{margin:0}
+a{color:inherit}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.band{padding-block:clamp(48px,7vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1180px;margin:0 auto}
+.lead{color:var(--mut);font-size:17px;max-width:60ch}
+.eye{color:var(--sun-ink);font-weight:600;font-size:15px;margin-bottom:8px}
+button,.btn{font:600 16px Inter,sans-serif;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--sun);color:var(--on-sun);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.ghost{background:transparent;border:1.5px solid currentColor;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+
+/* opening */
+#gate{position:fixed;inset:0;z-index:50;background:var(--pine);color:var(--snow);display:grid;place-items:center;text-align:center;padding:24px;transition:opacity .6s,visibility .6s}
+#gate.gone{opacity:0;visibility:hidden}
+.logo{width:64px;height:64px;margin:0 auto 22px}
+#gate .hi{font:600 18px Inter;color:#cfe0d8}
+#gate h1{font-size:clamp(38px,9vw,68px);margin:10px 0 8px}
+#gate .sub{color:#cfe0d8;margin-bottom:30px}
+#gate .tag{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom,0px));left:0;right:0;font-size:13px;color:#9fbbb0}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--pine) 94%,transparent);backdrop-filter:blur(8px);color:var(--snow);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.bar .in{display:flex;align-items:center;gap:14px;height:60px}
+.bar b{font-family:Sora;font-size:17px;display:flex;align-items:center;gap:10px;flex:none}
+.bar b svg{width:28px;height:28px}
+.nav{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+.nav a{flex:none;text-decoration:none;font-size:14px;font-weight:600;padding:8px 12px;border-radius:999px;color:#d6e5de}
+.nav a:hover{background:#ffffff1a}
+.nav .rs{background:var(--sun);color:var(--on-sun)}
+
+/* hero */
+.hero{position:relative;min-height:min(92vh,860px);display:flex;align-items:flex-end;color:#fff}
+.hero>img{position:absolute;inset:0}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0b1d1826 0%,#0b1d1873 38%,#0b1d18eb 100%)}
+.hero .in{position:relative;z-index:1;width:100%}
+.hero .who{font-weight:600;font-size:18px;color:#ffe1d8;margin-bottom:10px;text-shadow:0 1px 12px #0009}
+.hero h1{font-size:clamp(44px,9vw,96px);letter-spacing:-.01em}
+.hero .what{font-size:clamp(18px,2.6vw,24px);margin:12px 0 26px;max-width:36ch;color:#e6efe9}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;font-weight:600}
+.facts span{display:flex;gap:8px;align-items:center}
+.cd{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+.cd div{background:#ffffff1f;border:1px solid #ffffff33;border-radius:14px;padding:10px 14px;min-width:78px;text-align:center}
+.cd b{display:block;font:700 30px Sora}
+.cd small{font-size:13px;color:#d9e6df}
+
+/* why strip */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:30px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.stat b{font:700 34px Sora;color:var(--soft)}
+:root[data-theme=dark] .stat b{color:#8fd1b6}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .stat b{color:#8fd1b6}}
+.stat p{color:var(--mut);font-size:15px}
+
+/* updates */
+.upd{background:var(--pine);color:var(--snow)}
+.upd .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px;align-items:start}
+.upd h2{color:#fff}
+.upd .lead{color:#c3d6cd}
+.feed{display:grid;gap:10px}
+.feed div{background:#ffffff12;border:1px solid #ffffff22;border-radius:14px;padding:14px 16px}
+.feed time{font-size:13px;color:#ffb8a6;font-weight:600}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--sun);margin-right:8px;animation:p 1.6s infinite}
+@keyframes p{50%{opacity:.3}}
+
+/* agenda */
+.tabs{display:flex;gap:8px;margin:22px 0 18px;overflow-x:auto}
+.tabs button{flex:none;background:var(--card);color:var(--ink);border:1px solid var(--line);text-align:left;flex-direction:column;align-items:flex-start;gap:0;padding:10px 18px;min-height:56px;border-radius:16px}
+.tabs button small{font-weight:400;color:var(--mut);font-size:13px}
+.tabs button[aria-selected=true]{background:var(--pine);color:#fff;border-color:var(--pine)}
+.tabs button[aria-selected=true] small{color:#c3d6cd}
+.ag{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--line);margin-left:8px}
+.tl li{position:relative;padding:0 0 22px 24px}
+.tl li:before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--pine2)}
+.tl li.key:before{background:var(--sun);border-color:var(--sun)}
+.tl time{font-weight:600;color:var(--sun-ink);font-size:14px}
+.tl p{color:var(--mut);font-size:15px}
+.ph{border-radius:22px;overflow:hidden;aspect-ratio:4/5;position:sticky;top:80px}
+.ph figcaption{position:absolute}
+.cap{position:relative}
+.cap span{position:absolute;left:14px;bottom:14px;background:#0b1d18c2;color:#fff;font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px}
+
+/* travel + stay */
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:26px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+.card h3{margin-bottom:12px;display:flex;gap:10px;align-items:center}
+.route{display:grid;gap:12px}
+.route div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start}
+.route i{font-style:normal;width:38px;height:38px;border-radius:12px;background:light-dark(#e6efe9,#1d3a2f);display:grid;place-items:center;font-size:19px}
+.route p{color:var(--mut);font-size:15px}
+.route div>div{overflow-wrap:anywhere}
+.card{overflow:clip;overflow-clip-margin:6px}
+.weather{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.weather div{flex:1 1 90px;background:light-dark(#eef3ef,#183329);border-radius:14px;padding:12px;text-align:center}
+.weather b{display:block;font:700 22px Sora}
+.weather small{color:var(--mut)}
+.pack{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+.pack label{display:flex;gap:12px;align-items:center;min-height:40px;cursor:pointer}
+.pack input{width:22px;height:22px;accent-color:var(--pine2);flex:none}
+.pack input:checked+span{text-decoration:line-through;color:var(--mut)}
+.prog{height:8px;border-radius:9px;background:var(--line);margin:4px 0 14px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--sun);width:0;transition:width .3s}
+.stay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:24px;overflow:hidden;background:var(--card);border:1px solid var(--line);margin-top:26px}
+.stay .txt{padding:clamp(22px,4vw,40px);display:grid;gap:14px;align-content:center}
+.stay>img{width:100%;height:100%;max-height:460px;object-fit:cover}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kv div{border-top:1px solid var(--line);padding-top:10px}
+.kv small{color:var(--mut);display:block;font-size:13px}
+.kv b{font-size:16px}
+
+/* highlights */
+.hl{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:auto auto;gap:14px;margin-top:26px}
+.hl figure{margin:0;border-radius:22px;overflow:hidden;position:relative;min-height:240px}
+.hl figure:first-child{grid-row:span 2;min-height:520px}
+.hl figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 16px;background:linear-gradient(#0000,#000000b3);color:#fff}
+.hl figcaption b{font-family:Sora;font-size:20px;display:block}
+
+/* team */
+.team{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+.finder{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+input[type=text],input[type=email],select,textarea{font:16px Inter,sans-serif;min-height:48px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.finder input{flex:1 1 200px;width:auto}
+.tcard{border-radius:24px;padding:28px;color:#fff;min-height:240px;display:grid;align-content:space-between;gap:20px;background:var(--pine2)}
+.tcard .big{font:700 clamp(32px,6vw,48px) Sora}
+.tcard .mates{display:flex;flex-wrap:wrap;gap:8px}
+.tcard .mates span{background:#ffffff26;border-radius:999px;padding:5px 12px;font-size:14px}
+
+/* rsvp */
+.rs-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+form{display:grid;gap:14px}
+.f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label.l{display:grid;gap:6px;font-weight:600;font-size:15px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0}
+.seg span{display:inline-flex;min-height:44px;align-items:center;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px;cursor:pointer}
+.seg input:checked+span{background:var(--pine);border-color:var(--pine);color:#fff}
+.seg input:focus-visible+span{outline:3px solid var(--sun);outline-offset:2px}
+.pass{border-radius:26px;overflow:hidden;background:var(--pine);color:#fff;box-shadow:0 24px 50px -24px #0b1d1880}
+.pass .top{padding:22px 24px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px dashed #ffffff40}
+.pass .mid{padding:24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center}
+.pass small{color:#a9c4b8;display:block;font-size:12px}
+.pass .nm{font:700 26px Sora;margin-bottom:14px}
+.pass .kv div{border-color:#ffffff30}
+.pass .kv small{color:#a9c4b8}
+.qr{background:#fff;border-radius:14px;padding:10px;width:132px;height:132px}
+.qr svg{width:100%;height:100%;display:block}
+.pass .ft{background:#0b1d18;padding:12px 24px;font-size:13px;color:#a9c4b8}
+.empty{border:2px dashed var(--line);border-radius:26px;padding:34px;text-align:center;color:var(--mut)}
+.empty b{display:block;font:700 20px Sora;color:var(--ink);margin-bottom:6px}
+
+/* faq */
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{font-weight:600;cursor:pointer;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary:after{content:"+";color:var(--sun-ink);font-size:22px;line-height:1}
+details[open] summary:after{content:"−"}
+details p{color:var(--mut);margin-top:8px}
+
+/* pixora */
+.px{background:#0b3b24;color:#fff}
+.px .in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}
+.px h2{color:#fff}
+.px ul{margin:16px 0 0;padding-left:20px;color:#cfe9da;display:grid;gap:6px}
+.px .ctas{display:flex;flex-wrap:wrap;gap:10px}
+.px .btn{background:#1dbf73;color:#05260f}
+.px .ghost{color:#fff}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:22px 16px calc(22px + env(safe-area-inset-bottom,0px))}
+
+/* v2: brand, calendar, live mode, speakers, poll, dashboard */
+.blogo{display:none;object-fit:contain;background:#fff;border-radius:22%}
+.haslogo .blogo{display:block}.haslogo .mk{display:none}
+#gate .blogo{width:72px;height:72px;margin:0 auto 22px;padding:6px}
+.bar .blogo{width:30px;height:30px;padding:2px}
+.hacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hacts .btn{min-height:44px;font-size:15px;padding:0 18px}
+.hacts .ghost{color:#fff;background:#ffffff14;border-color:#ffffff80;backdrop-filter:blur(6px)}
+.sm{min-height:40px;font-size:14px;padding:0 16px}
+#live{display:none;position:sticky;top:60px;z-index:19;background:var(--sun);color:var(--on-sun);font-size:14px;font-weight:600;padding:9px max(5vw,16px)}
+#live.on{display:block}
+#live .in{display:flex;gap:12px;align-items:center}
+#livetx{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#live em{font-style:normal;background:#00000030;border-radius:6px;padding:2px 8px;font-size:12px;letter-spacing:.08em}
+#live button{min-height:32px;padding:0 12px;font-size:13px;background:#00000030;color:inherit;flex:none}
+.agtools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 18px}
+.agtools .ghost{color:var(--ink)}
+.agtools small{color:var(--mut)}
+.tl li.done{opacity:.5}
+.tl li.now{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px 10px 24px;margin:0 0 22px 10px;box-shadow:0 10px 30px -18px #0006}
+.tl li.now:before{background:var(--sun);border-color:var(--sun);left:-17px;top:16px;box-shadow:0 0 0 6px color-mix(in srgb,var(--sun) 25%,transparent)}
+.tag2{display:inline-block;font:700 11px Inter;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:2px 7px;margin-left:8px;vertical-align:middle;background:var(--sun);color:var(--on-sun)}
+.tag2.nx{background:var(--line);color:var(--ink)}
+.spk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+.spk>div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;gap:6px;align-content:start}
+.av{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--pine2);color:#fff;font:700 19px Sora;margin-bottom:8px}
+.spk small{color:var(--mut)}
+.spk p{font-family:Sora;font-weight:600;font-size:17px;line-height:1.25;margin-top:6px}
+.spk time{color:var(--sun-ink);font-weight:600;font-size:14px}
+.pollw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center}
+.pollo{display:grid;gap:10px;margin-top:16px}
+.pollo button{justify-content:flex-start;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;text-align:left;font-weight:600}
+.pollo button:hover{border-color:var(--sun)}
+.pr{position:relative;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;overflow:hidden;display:flex;justify-content:space-between;gap:12px;font-weight:600}
+.pr i{position:absolute;inset:0 auto 0 0;background:color-mix(in srgb,var(--sun) 22%,transparent);border-radius:0 4px 4px 0;transition:width .6s}
+.pr span{position:relative}
+.pr.me{border-color:var(--sun)}
+.note{color:var(--mut);font-size:14px;margin-top:12px}
+.host{background:light-dark(#eef1ec,#0e2019)}
+.dtiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:26px 0 14px}
+.dtiles div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.dtiles b{display:block;font:700 34px Sora}
+.dtiles small{color:var(--mut);font-size:14px}
+.dgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.bars{display:grid;gap:10px;margin-top:14px}
+.br{display:grid;grid-template-columns:80px minmax(0,1fr) 34px;gap:10px;align-items:center;font-size:14px}
+.br .tr{height:12px}
+.br .tr i{display:block;height:100%;background:var(--soft);border-radius:0 4px 4px 0}
+.br b{text-align:right}
+.dacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.dacts .ghost{color:var(--ink)}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;background:#fff;color:#10241d;box-shadow:0 10px 30px #0000004d;border:1px solid #0000001a}
+.bp{position:fixed;right:16px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:31;width:min(360px,calc(100vw - 32px));max-height:calc(100dvh - 100px);overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 24px 60px #0000005c;display:none}
+.bp.on{display:grid;gap:12px}
+.bp .row{display:flex;gap:8px;flex-wrap:wrap}
+.bp .ghost{color:var(--ink)}
+.sw{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.sw button{width:40px;height:40px;min-height:0;padding:0;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 1px var(--line)}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+.bp input[type=file]{font-size:13px;padding:8px}
+
+@media(max-width:860px){
+.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.upd .in,.ag,.team,.rs-wrap,.px .in,.stay{grid-template-columns:minmax(0,1fr)}
+.grid2{grid-template-columns:minmax(0,1fr)}
+.ph{position:relative;top:0;aspect-ratio:16/10}
+.stay img{aspect-ratio:16/11}
+.hl{grid-template-columns:minmax(0,1fr)}
+.hl figure:first-child{grid-row:auto;min-height:300px}
+.spk,.dtiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pollw,.dgrid{grid-template-columns:minmax(0,1fr)}
+.hero{padding-bottom:96px}
+}
+@media(max-width:520px){#live .lt{display:none}#live{font-weight:500}.f2,.kv{grid-template-columns:minmax(0,1fr)}.bar b span{display:none}.pass .mid{grid-template-columns:minmax(0,1fr)}.qr{margin:0 auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mk" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" style="fill:var(--sun)"/><path d="M14 46 27 24l8 12 5-7 10 17z" fill="#fff"/><circle cx="44" cy="18" r="5" fill="#fff"/></symbol></svg>
+
+<div id="gate" role="dialog" aria-label="Invitation">
+  <div>
+    <svg class="logo mk"><use href="#mk"/></svg><img class="blogo" alt="Company logo">
+    <p class="hi"><span class="gname">Aditi</span>, you're invited</p>
+    <h1 class="ev">Ascend 2027</h1>
+    <p class="sub"><span class="co">Nexora</span> Leadership Offsite · Kasauli · 21–23 Jan 2027</p>
+    <button id="open" type="button">Open invitation</button>
+  </div>
+  <p class="tag">Sample invite by Pixora Designs</p>
+</div>
+
+<header class="bar"><div class="in">
+  <b><svg class="mk"><use href="#mk"/></svg><img class="blogo" alt="Company logo"><span><span class="co">Nexora</span> · <span class="ev">Ascend 2027</span></span></b>
+  <nav class="nav" aria-label="Sections"><a href="#agenda">Agenda</a><a href="#speakers">Speakers</a><a href="#travel">Travel</a><a href="#stay">Stay</a><a href="#team">Team</a><a href="#poll">Vote</a><a href="#host">For HR</a><a class="rs" href="#rsvp">RSVP</a></nav>
+</div></header>
+<div id="live" role="status"><div class="in"><em>LIVE</em><span id="livetx"></span><button type="button" id="liveoff">Exit preview</button></div></div>
+
+<section class="hero band">
+  <img src="img/hills.webp" alt="Pine-covered hills of the Shivaliks near Kasauli" fetchpriority="high">
+  <div class="in">
+    <p class="who">Hi <span class="gname">Aditi</span>, your seat at the table is ready.</p>
+    <h1 class="ev">Ascend 2027</h1>
+    <p class="what">Three days in the hills to set our direction, build our teams and celebrate the year we've had.</p>
+    <div class="facts"><span>📅 Thu 21 – Sat 23 Jan 2027</span><span>📍 Pinecrest Hill Resort, Kasauli</span><span>👥 120 leaders</span></div>
+    <div class="cd" id="cd" aria-label="Countdown to departure"></div>
+    <div class="hacts"><a class="btn" id="gcal" target="_blank" rel="noopener">📅 Add to Google Calendar</a><button class="btn ghost" type="button" id="ics">Apple / Outlook</button><button class="btn ghost" type="button" id="share">↗ Share</button></div>
+  </div>
+</section>
+
+<section class="band"><div class="in">
+  <p class="eye">Why we're going</p>
+  <h2>One room, one direction for 2027</h2>
+  <p class="lead">Ascend brings every team lead in <span class="co">Nexora</span> together, away from screens and deadlines, to agree on what we build next and who we build it with.</p>
+  <div class="stats">
+    <div class="stat"><b>3</b><p>days in Kasauli</p></div>
+    <div class="stat"><b>120</b><p>leaders from 6 offices</p></div>
+    <div class="stat"><b>4</b><p>strategy breakouts</p></div>
+    <div class="stat"><b>1</b><p>plan for the year</p></div>
+  </div>
+</div></section>
+
+<section class="upd band"><div class="in">
+  <div>
+    <p class="eye" style="color:#ffb8a6">Live updates</p>
+    <h2>Always the latest plan</h2>
+    <p class="lead">The organisers post changes here, and everyone sees them instantly on the same link. No forwarded PDFs.</p>
+  </div>
+  <div class="feed">
+    <div><time><span class="dot"></span>Today, 10:15 AM</time><p>Coach pickup from Tribune Chowk is now <b>7:30 AM</b> (was 7:00 AM).</p></div>
+    <div><time>Yesterday, 6:40 PM</time><p>Team T-shirt sizes close on <b>10 Jan</b>. Please RSVP to lock yours.</p></div>
+    <div><time>15 Dec</time><p>Room lists are out. Find your roommate on your entry pass after RSVP.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="poll"><div class="in pollw">
+  <div>
+    <p class="eye">Have your say</p>
+    <h2>Vote before you pack</h2>
+    <p class="lead">Every leader votes on the big question before the offsite. The CEO opens the keynote with the result.</p>
+  </div>
+  <div class="card"><h3>Which bet should we back first in 2027?</h3><div class="pollo" id="pollo"></div><p class="note" id="pn"></p></div>
+</div></section>
+
+<section class="band" id="agenda"><div class="in">
+  <p class="eye">Agenda</p>
+  <h2>Three days, planned to the minute</h2>
+  <div class="agtools"><button class="btn ghost sm" type="button" id="edm" aria-pressed="false">▶ Preview event-day mode</button><small>On the day, the invite shows what's on now and what's next.</small></div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="ag">
+    <ol class="tl" id="tl"></ol>
+    <figure class="ph cap" style="margin:0"><img id="agimg" src="img/session.webp" alt=""><span id="agcap"></span></figure>
+  </div>
+</div></section>
+
+<section class="band" id="speakers" style="padding-top:0"><div class="in">
+  <p class="eye">On stage</p>
+  <h2>Who you'll hear from</h2>
+  <div class="spk">
+    <div><span class="av" aria-hidden="true">RA</span><b>Ritika Anand</b><small>CEO, <span class="co">Nexora</span></small><p>Where we go in 2027</p><time>Day 1 · 11:30 AM</time></div>
+    <div><span class="av" aria-hidden="true">FS</span><b>Farah Siddiqui</b><small>VP, Customer Success</small><p>What 2,000 customers told us</p><time>Day 1 · 2:30 PM</time></div>
+    <div><span class="av" aria-hidden="true">SK</span><b>Sameer Kohli</b><small>Chief Product Officer</small><p>Our product &amp; growth bets</p><time>Day 2 · 3:00 PM</time></div>
+    <div><span class="av" aria-hidden="true">AN</span><b>Arvind Negi</b><small>Mountaineer, guest speaker</small><p>Leading on a rope team</p><time>Day 1 · 7:30 PM, fireside chat</time></div>
+  </div>
+</div></section>
+
+<section class="band" id="travel" style="padding-top:0"><div class="in">
+  <p class="eye">Getting there</p>
+  <h2>Travel, sorted</h2>
+  <p class="lead">Kasauli is about 60 km from Chandigarh, roughly 2 hours by road. Pick the route that matches your city.</p>
+  <div class="grid2">
+    <div class="card"><h3>🚌 Your route</h3>
+      <div class="route">
+        <div><i>🚌</i><div><b>From Chandigarh, Mohali, Panchkula</b><p>Coach leaves Tribune Chowk at 7:30 AM on Thu 21 Jan. Arrives about 9:45 AM.</p></div></div>
+        <div><i>✈️</i><div><b>Flying in (Delhi, Bengaluru, Pune)</b><p>Land at Chandigarh Airport (IXC) by 8:00 AM. The airport shuttle leaves at 8:30 AM.</p></div></div>
+        <div><i>🚗</i><div><b>Driving yourself</b><p>Take NH-5 via Parwanoo and Dharampur. Free parking at the resort. Arrive by 10:30 AM.</p></div></div>
+        <div><i>↩️</i><div><b>Going home</b><p>Coaches and the airport shuttle leave at 2:30 PM on Sat 23 Jan. Book flights after 6:30 PM.</p></div></div>
+      </div>
+    </div>
+    <div class="card"><h3>🧳 Pack for the hills</h3>
+      <p class="lead" style="font-size:15px">Kasauli in January is crisp by day and very cold at night, with a chance of snow. Typical temperatures, about:</p>
+      <div class="weather"><div><small>Day</small><b>11°</b><small>sunny</small></div><div><small>Evening</small><b>5°</b><small>chilly</small></div><div><small>Night</small><b>1°</b><small>freezing</small></div></div>
+      <p style="margin:16px 0 4px;font-weight:600">Your checklist <span id="pk" style="color:var(--mut);font-weight:400"></span></p>
+      <div class="prog"><i id="pbar"></i></div>
+      <ul class="pack" id="pack"></ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="stay" style="padding-top:0"><div class="in">
+  <p class="eye">Your stay</p>
+  <h2>Two nights at Pinecrest</h2>
+  <div class="stay">
+    <img src="img/stay.webp" alt="Window of a hill-resort room looking out over pine trees at sunrise">
+    <div class="txt">
+      <p class="lead">Valley-view rooms, a conference hall with a glass wall onto the hills, and an open lawn for evenings. Rooms are twin-sharing with someone from your activity team.</p>
+      <div class="kv">
+        <div><small>Check-in</small><b>Thu 21 Jan, 10:30 AM</b></div>
+        <div><small>Check-out</small><b>Sat 23 Jan, 1:00 PM</b></div>
+        <div><small>Room</small><b>Twin-sharing, valley view</b></div>
+        <div><small>Meals</small><b>All meals included</b></div>
+        <div><small>Wi-Fi</small><b>In rooms and the hall</b></div>
+        <div><small>Dress code</small><b>Smart casual, warm layers</b></div>
+      </div>
+      <a class="btn ghost sm" style="justify-self:start;color:var(--ink)" href="https://www.google.com/maps/search/?api=1&amp;query=Kasauli%2C%20Himachal%20Pradesh" target="_blank" rel="noopener">📍 Open in Google Maps</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+  <p class="eye">Moments to look forward to</p>
+  <h2>Not just meetings</h2>
+  <div class="hl">
+    <figure><img src="img/bonfire.webp" alt="Colleagues around a bonfire under a starry sky"><figcaption><b>Bonfire & awards night</b>Fri 22 Jan, 8:00 PM on the lawns</figcaption></figure>
+    <figure><img src="img/trek.webp" alt="A group trekking up a grassy mountain trail"><figcaption><b>Team trek & treasure hunt</b>Fri 22 Jan, 9:30 AM</figcaption></figure>
+    <figure><img src="img/kasauli.webp" alt="Sunset through the trees over the Kasauli hills"><figcaption><b>Sunset walk on Gilbert Trail</b>Thu 21 Jan, 4:30 PM</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band" id="team" style="padding-top:0"><div class="in team">
+  <div>
+    <p class="eye">Your team</p>
+    <h2>Find your activity team</h2>
+    <p class="lead">You'll trek, solve and present with the same team for all three days. Type your name to see yours.</p>
+    <form class="finder" id="tf"><input type="text" id="tname" placeholder="Your full name" aria-label="Your full name"><button type="submit">Find my team</button></form>
+  </div>
+  <div class="tcard" id="tcard"></div>
+</div></section>
+
+<section class="band" id="rsvp" style="background:light-dark(#e9efea,#0f241d)"><div class="in rs-wrap">
+  <div>
+    <p class="eye">RSVP by 10 Jan 2027</p>
+    <h2>Confirm your seat</h2>
+    <p class="lead" style="margin-bottom:22px">Tell us how you're travelling and what you eat. You'll get your entry pass with a QR code right away.</p>
+    <form id="rf" novalidate>
+      <div class="f2">
+        <label class="l">Full name<input type="text" id="rn" autocomplete="name" required></label>
+        <label class="l">Work email<input type="email" id="re" autocomplete="email" placeholder="you@nexora.example"></label>
+      </div>
+      <div class="l">Will you join us?<div class="seg"><label><input type="radio" name="go" value="yes" checked><span>Yes, I'm in</span></label><label><input type="radio" name="go" value="no"><span>Can't make it</span></label></div></div>
+      <div class="f2">
+        <label class="l">Travelling by<select id="rt"><option>Coach from Chandigarh</option><option>Flight + airport shuttle</option><option>Own car</option></select></label>
+        <label class="l">Meal preference<select id="rm"><option>Vegetarian</option><option>Non-vegetarian</option><option>Jain</option><option>Vegan</option></select></label>
+      </div>
+      <div class="l">T-shirt size<div class="seg" id="sz"></div></div>
+      <label class="l">Anything we should know?<textarea id="rx" rows="2" placeholder="Allergies, accessibility needs, early departure"></textarea></label>
+      <button type="submit">Confirm and get my pass</button>
+      <p id="rmsg" style="color:var(--sun-ink);font-weight:600" role="status"></p>
+    </form>
+  </div>
+  <div id="passbox"><div class="empty"><b>Your entry pass appears here</b>Fill in the form to get your QR pass, team and room details. Show it at the coach and at check-in.</div></div>
+</div></section>
+
+<section class="band" id="faq"><div class="in" style="max-width:820px">
+  <p class="eye">Questions</p>
+  <h2>Good to know</h2>
+  <details><summary>Can I bring my family?</summary><p>Ascend is for invited team members only, so we can keep the agenda focused and the rooms shared within teams.</p></details>
+  <details><summary>What if my flight lands late?</summary><p>Mention it in your RSVP. The travel desk will arrange a separate cab from the airport.</p></details>
+  <details><summary>Do I need my laptop?</summary><p>Yes, for the Day 1 and Day 3 breakouts. Charging points are at every table in the hall.</p></details>
+  <details><summary>Who do I call during the trip?</summary><p>The event desk is in the resort lobby from 9 AM to 10 PM. Your team captain is also listed on your entry pass.</p></details>
+</div></section>
+
+<section class="band host" id="host"><div class="in">
+  <p class="eye">For the HR &amp; admin team</p>
+  <h2>Know who's coming, without chasing anyone</h2>
+  <p class="lead">Every RSVP lands in one dashboard: headcount, meals, travel and T-shirt sizes. Send the list to the resort and the caterer in one click.</p>
+  <div class="dtiles" id="dtiles"></div>
+  <div class="dgrid">
+    <div class="card"><h3>Meals</h3><div class="bars" id="dmeal"></div></div>
+    <div class="card"><h3>Travel</h3><div class="bars" id="dtrav"></div></div>
+    <div class="card"><h3>T-shirts</h3><div class="bars" id="dtee"></div></div>
+  </div>
+  <div class="dacts"><button type="button" id="remind">💬 Remind everyone who hasn't replied</button><button class="btn ghost" type="button" id="csv">⬇ Download guest list (Excel)</button></div>
+  <p class="note" id="dnote" role="status">Sample numbers. Your own RSVP above is added live.</p>
+</div></section>
+
+<section class="px band"><div class="in">
+  <div>
+    <p class="eye" style="color:#e6c15a">Made by Pixora Designs</p>
+    <h2>Want this for your company's offsite or townhall?</h2>
+    <p style="color:#cfe9da;max-width:56ch">This is a sample. Nexora is a made-up company. We make the same kind of invite with your logo, agenda and venue, ready in 2 to 3 days.</p>
+    <ul><li>Your brand colours and logo. Tap 🎨 <b>Try your brand</b> to see it now</li><li>Each employee gets their own name on the invite</li><li>Agenda, speakers, travel, stay and teams in one link</li><li>RSVP with QR entry passes and an HR dashboard</li><li>Live updates, polls and event-day "Now &amp; Next" mode</li></ul>
+  </div>
+  <div class="ctas">
+    <a class="btn" href="https://wa.me/918360590488?text=Hi%20Pixora%20Designs%2C%20I%20saw%20the%20corporate%20offsite%20invite%20sample.%20I%27d%20like%20one%20for%20our%20event." target="_blank" rel="noopener">💬 WhatsApp +91 83605 90488</a>
+    <a class="btn ghost" href="https://pixoradesigns.com" target="_blank" rel="noopener">pixoradesigns.com</a>
+  </div>
+</div></section>
+
+<button class="fab" type="button" id="fab" aria-expanded="false" aria-controls="bp">🎨 Try your brand</button>
+<div class="bp" id="bp" role="dialog" aria-label="Try your brand">
+  <b style="font-family:Sora;font-size:18px">See this invite in your brand</b>
+  <label class="l">Company name<input type="text" id="bco" maxlength="28" placeholder="Nexora"></label>
+  <label class="l">Event name<input type="text" id="bev" maxlength="28" placeholder="Ascend 2027"></label>
+  <div class="l">Brand colours<div class="sw" id="sw"></div></div>
+  <label class="l">Your logo (stays on your device)<input type="file" id="blogo" accept="image/*"></label>
+  <div class="row"><button type="button" id="bcopy">Copy demo link</button><button class="btn ghost" type="button" id="breset">Reset</button></div>
+  <p class="note" id="bnote" role="status" style="margin:0;overflow-wrap:anywhere"></p>
+</div>
+
+<footer>Sample event for demonstration. Nexora, Pinecrest Hill Resort and all names are fictional. Poll and dashboard numbers are sample data. Photos: Unsplash.<br>Invite designed by Pixora Designs · +91 83605 90488</footer>
+
+<script src="js/qrcode.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let store={};try{store=JSON.parse(localStorage.getItem('ascend27')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('ascend27',JSON.stringify(store))}catch(e){}};
+
+// guest name
+const q=new URLSearchParams(location.search).get('to');
+const guest=(q||store.name||'Aditi').trim().slice(0,40)||'Aditi';
+document.querySelectorAll('.gname').forEach(e=>e.textContent=guest.split(' ')[0]);
+
+// gate
+const gate=$('#gate');
+if(sessionStorage.getItem('ascOpen')){gate.classList.add('gone')}
+$('#open').addEventListener('click',()=>{gate.classList.add('gone');try{sessionStorage.setItem('ascOpen',1)}catch(e){}});
+
+// countdown (21 Jan 2027, 7:30 AM IST)
+const T=Date.parse('2027-01-21T07:30:00+05:30');
+function cd(){let d=Math.max(0,T-Date.now());const u=[['days',864e5],['hours',36e5],['mins',6e4],['secs',1e3]].map(([l,m])=>{const v=Math.floor(d/m);d-=v*m;return `<div><b>${String(v).padStart(2,'0')}</b><small>${l}</small></div>`});$('#cd').innerHTML=u.join('')}
+cd();setInterval(cd,1000);
+
+// agenda
+const DAYS=[
+{t:'Day 1',d:'Thu 21 Jan',n:'Arrive & align',img:'img/session.webp',cap:'Opening keynote in the hall',alt:'Audience in a conference hall watching a presentation',it:[
+['7:30 AM','Coach departs Tribune Chowk, Chandigarh','Airport shuttle leaves IXC at 8:30 AM'],
+['10:30 AM','Welcome tea & check-in','Collect your kit and team T-shirt'],
+['11:30 AM','Opening keynote: Where we go in 2027','CEO address, main hall',1],
+['1:00 PM','Lunch on the lawns',''],
+['2:30 PM','Breakout 1: Our customers','Team rooms, 90 minutes'],
+['4:30 PM','Sunset walk on Gilbert Trail','Easy 45-minute walk, wear good shoes'],
+['7:30 PM','Welcome dinner & fireside chat','Valley terrace, with mountaineer Arvind Negi']]},
+{t:'Day 2',d:'Fri 22 Jan',n:'Build & bond',img:'img/trek.webp',cap:'Team trek & treasure hunt',alt:'A group trekking up a mountain trail',it:[
+['6:30 AM','Sunrise yoga (optional)','Lawn, mats provided'],
+['8:00 AM','Breakfast',''],
+['9:30 AM','Team trek & treasure hunt','Clues hidden along the ridge, about 3 hours',1],
+['1:00 PM','Picnic lunch at the viewpoint',''],
+['3:00 PM','Breakout 2: Product & growth','Team rooms'],
+['5:00 PM','Team challenge finals','Main lawn'],
+['8:00 PM','Bonfire, music & awards night','Dinner under the stars',1]]},
+{t:'Day 3',d:'Sat 23 Jan',n:'Commit & return',img:'img/session.webp',cap:'Team presentations',alt:'Audience in a conference hall',it:[
+['8:00 AM','Breakfast & check-out','Bags at the lobby by 9:15 AM'],
+['9:30 AM','Team presentations: our 90-day plans','Each team presents for 10 minutes',1],
+['11:30 AM','Closing address & group photo',''],
+['1:00 PM','Farewell lunch',''],
+['2:30 PM','Coaches & airport shuttle depart','Reach Chandigarh by about 5:00 PM']]}];
+let day=0,preview=false;
+const mins=t=>{const[,h,m,ap]=t.match(/(\d+):(\d+) (AM|PM)/);return (h%12+(ap==='PM'?12:0))*60+ +m};
+function liveNow(){
+let d,m;
+if(preview){d=1;m=11*60+15}else{const ist=new Date(Date.now()+330*6e4);const k=ist.toISOString().slice(0,10);d=['2027-01-21','2027-01-22','2027-01-23'].indexOf(k);if(d<0)return null;m=ist.getUTCHours()*60+ist.getUTCMinutes()}
+const it=DAYS[d].it;let i=-1;it.forEach((x,j)=>{if(mins(x[0])<=m)i=j});if(i<0)return null;return{d,i,m}}
+function liveBar(){const L=liveNow();const b=$('#live');if(!L){b.classList.remove('on');return}
+const it=DAYS[L.d].it,n=it[L.i+1],hh=Math.floor(L.m/60),mm=String(L.m%60).padStart(2,'0');
+$('#livetx').innerHTML=`<span class="lt">${DAYS[L.d].d}, ${(hh%12)||12}:${mm} ${hh<12?'AM':'PM'} · </span>Now: <b>${it[L.i][1]}</b>${n?` · Next at ${n[0]}: ${n[1]}`:''}`;
+$('#liveoff').hidden=!preview;b.classList.add('on')}
+function agenda(){
+$('#tabs').innerHTML=DAYS.map((x,i)=>`<button type="button" role="tab" id="tab${i}" aria-selected="${i===day}">${x.t} · ${x.n}<small>${x.d}</small></button>`).join('');
+const D=DAYS[day];
+const L=liveNow(),cur=L&&L.d===day?L.i:-9;
+$('#tl').innerHTML=D.it.map(([t,h,p,k],i)=>`<li class="${k?'key':''} ${i<cur?'done':''} ${i===cur?'now':''}"><time>${t}${i===cur?'<span class="tag2">Now</span>':''}${i===cur+1?'<span class="tag2 nx">Next</span>':''}</time><h3>${h}</h3>${p?`<p>${p}</p>`:''}</li>`).join('');
+const im=$('#agimg');im.src=D.img;im.alt=D.alt;$('#agcap').textContent=D.cap;}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){day=+b.id.slice(3);agenda()}});
+{const L=liveNow();if(L)day=L.d}
+agenda();liveBar();setInterval(()=>{if(!preview){liveBar();agenda()}},60000);
+function setPreview(on){preview=on;$('#edm').setAttribute('aria-pressed',on);$('#edm').textContent=on?'■ Exit event-day mode':'▶ Preview event-day mode';if(on)day=1;agenda();liveBar();if(on)$('#agenda').scrollIntoView({behavior:'smooth'})}
+$('#edm').addEventListener('click',()=>setPreview(!preview));
+$('#liveoff').addEventListener('click',()=>setPreview(false));
+
+// packing list
+const PACK=['Heavy jacket, thermals and gloves','Comfortable walking or trekking shoes','Company ID card','Laptop and charger','Power bank','Sunglasses and sunscreen','Any regular medicines','A refillable water bottle'];
+store.pack=store.pack||[];
+function pack(){$('#pack').innerHTML=PACK.map((p,i)=>`<li><label><input type="checkbox" id="pk${i}" ${store.pack.includes(i)?'checked':''}><span>${p}</span></label></li>`).join('');prog()}
+function prog(){const n=store.pack.length;$('#pk').textContent=`· ${n} of ${PACK.length} packed`;$('#pbar').style.width=(n/PACK.length*100)+'%'}
+$('#pack').addEventListener('change',e=>{const i=+e.target.id.slice(2);store.pack=e.target.checked?[...new Set([...store.pack,i])]:store.pack.filter(x=>x!==i);save();prog()});
+pack();
+
+// teams
+const TEAMS=[
+{n:'Team Summit',c:'#1c4d40',cap:'Rhea Malhotra',m:['Arjun','Sana','Kabir','Meera']},
+{n:'Team Cedar',c:'#7a3e22',cap:'Vikram Sethi',m:['Ishaan','Tara','Neha','Rohit']},
+{n:'Team Ridge',c:'#27436b',cap:'Ananya Rao',m:['Dev','Priya','Karan','Zoya']},
+{n:'Team Falcon',c:'#5b2f5e',cap:'Harsh Gill',m:['Aman','Simran','Nikhil','Pooja']}];
+const teamOf=n=>{let h=0;for(const ch of n.toLowerCase().replace(/\s+/g,''))h=(h*31+ch.charCodeAt(0))>>>0;return TEAMS[h%4]};
+function showTeam(n){const t=teamOf(n);const c=$('#tcard');c.style.background=t.c;
+c.innerHTML=`<div><small style="color:#ffffffb3">${esc(n)}, you're in</small><div class="big">${t.n}</div><p style="color:#ffffffcc">Captain: ${t.cap}</p></div><div><small style="color:#ffffffb3;display:block;margin-bottom:8px">Some of your teammates</small><div class="mates">${t.m.map(x=>`<span>${x}</span>`).join('')}</div></div>`;return t}
+$('#tf').addEventListener('submit',e=>{e.preventDefault();const v=$('#tname').value.trim();if(v)showTeam(v)});
+$('#tname').value=store.name||(q?guest:'');showTeam(store.name||guest);
+
+// sizes
+$('#sz').innerHTML=['XS','S','M','L','XL','XXL'].map(s=>`<label><input type="radio" name="sz" value="${s}" ${s==='M'?'checked':''}><span>${s}</span></label>`).join('');
+
+// rsvp + pass
+function pass(r){
+const t=teamOf(r.name);
+if(r.go==='no'){$('#passbox').innerHTML=`<div class="empty"><b>Thanks for letting us know, ${esc(r.name.split(' ')[0])}</b>We'll miss you in Kasauli. The keynote will be recorded and shared after the offsite.</div>`;return}
+const id='ASC27-'+(Math.abs([...r.name].reduce((a,c)=>a*33+c.charCodeAt(0),7))%90000+10000);
+const room=100+(Math.abs([...t.n].reduce((a,c)=>a+c.charCodeAt(0),0)+r.name.length*7)%40);
+$('#passbox').innerHTML=`<div class="pass" aria-label="Entry pass"><div class="top"><b style="font-family:Sora;display:flex;gap:10px;align-items:center"><svg width="28" height="28"><use href="#mk"/></svg>${esc(EV())}</b><span style="font-size:13px;color:#a9c4b8">Entry pass</span></div>
+<div class="mid"><div><small>Name</small><div class="nm">${esc(r.name)}</div><div class="kv"><div><small>Team</small><b>${t.n}</b></div><div><small>Room</small><b>${room}, twin-sharing</b></div><div><small>Travel</small><b>${esc(r.travel)}</b></div><div><small>Meal</small><b>${esc(r.meal)} · T-shirt ${esc(r.size)}</b></div></div></div>
+<div class="qr" id="qr" role="img" aria-label="QR code ${id}"></div></div><div class="ft">Pass ${id} · Show at the coach and at check-in · Sample pass</div></div>`;
+try{const qr=qrcode(0,'M');qr.addData(`${id}|${r.name}|${t.n}`);qr.make();$('#qr').innerHTML=qr.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){$('#qr').textContent=id}}
+$('#rf').addEventListener('submit',e=>{e.preventDefault();const name=$('#rn').value.trim();if(!name){$('#rmsg').textContent='Please add your name.';$('#rn').focus();return}
+const r={name,email:$('#re').value.trim(),go:document.querySelector('[name=go]:checked').value,travel:$('#rt').value,meal:$('#rm').value,size:document.querySelector('[name=sz]:checked').value,notes:$('#rx').value.trim()};
+store.rsvp=r;store.name=name;save();dash();$('#rmsg').textContent=r.go==='yes'?'You\'re confirmed. Your pass is ready.':'Response saved.';pass(r);showTeam(name);
+if(innerWidth<860)$('#passbox').scrollIntoView({behavior:'smooth',block:'start'})});
+
+// ---- brand try-on ----
+const PAL=[
+{n:'Pine & coral',p:'#12372e',p2:'#1c4d40',s:'#ff6b4a',on:'#fff',ink:'light-dark(#c2401f,#ff8a6e)'},
+{n:'Navy & amber',p:'#14284b',p2:'#1f3d6e',s:'#f5a524',on:'#1a1300',ink:'light-dark(#8f5400,#f7b955)'},
+{n:'Maroon & gold',p:'#4a1426',p2:'#6b1f38',s:'#d9a441',on:'#1f1300',ink:'light-dark(#86560f,#e2b866)'},
+{n:'Royal & sky',p:'#1b2f7a',p2:'#2a46a8',s:'#2fb5f0',on:'#04202e',ink:'light-dark(#0a6590,#6ccdf6)'},
+{n:'Plum & pink',p:'#36184f',p2:'#4f2573',s:'#e83e8c',on:'#fff',ink:'light-dark(#b8175f,#ff86b8)'},
+{n:'Charcoal & lime',p:'#1b1f23',p2:'#2f363d',s:'#a3e635',on:'#142000',ink:'light-dark(#4d7c0f,#bef264)'}];
+const P=new URLSearchParams(location.search);
+let B={co:(P.get('co')||'').slice(0,28),ev:(P.get('ev')||'').slice(0,28),c:Math.min(5,Math.max(0,parseInt(P.get('c'))||0))};
+try{if(!P.get('co')&&!P.get('ev')&&!P.get('c')){const s=JSON.parse(sessionStorage.getItem('ascBrand')||'null');if(s)B=s}}catch(e){}
+const CO=()=>B.co||'Nexora',EV=window.EV=()=>B.ev||'Ascend 2027';
+function brand(){const r=document.documentElement.style,x=PAL[B.c];r.setProperty('--pine',x.p);r.setProperty('--pine2',x.p2);r.setProperty('--sun',x.s);r.setProperty('--on-sun',x.on);r.setProperty('--sun-ink',x.ink);
+document.querySelectorAll('.co').forEach(e=>e.textContent=CO());document.querySelectorAll('.ev').forEach(e=>e.textContent=EV());
+document.title=`${EV()} · ${CO()} offsite invite`;
+$('#sw').innerHTML=PAL.map((p,i)=>`<button type="button" aria-label="${p.n}" title="${p.n}" aria-pressed="${i===B.c}" style="background:linear-gradient(135deg,${p.p} 50%,${p.s} 50%)" data-i="${i}"></button>`).join('');
+try{sessionStorage.setItem('ascBrand',JSON.stringify(B))}catch(e){}cal();if(store.rsvp)pass(store.rsvp)}
+$('#bco').value=B.co;$('#bev').value=B.ev;
+$('#fab').addEventListener('click',()=>{const o=$('#bp').classList.toggle('on');$('#fab').setAttribute('aria-expanded',o);if(o)$('#bco').focus()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#bp').classList.contains('on')){$('#bp').classList.remove('on');$('#fab').setAttribute('aria-expanded',false);$('#fab').focus()}});
+$('#bco').addEventListener('input',e=>{B.co=e.target.value.trim();brand()});
+$('#bev').addEventListener('input',e=>{B.ev=e.target.value.trim();brand()});
+$('#sw').addEventListener('click',e=>{const b=e.target.closest('button');if(b){B.c=+b.dataset.i;brand()}});
+$('#blogo').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{document.querySelectorAll('.blogo').forEach(i=>i.src=rd.result);document.documentElement.classList.add('haslogo')};rd.readAsDataURL(f)});
+$('#breset').addEventListener('click',()=>{B={co:'',ev:'',c:0};$('#bco').value='';$('#bev').value='';$('#blogo').value='';document.documentElement.classList.remove('haslogo');$('#bnote').textContent='';brand()});
+$('#bcopy').addEventListener('click',async()=>{const u=new URL(location.href);u.search='';const s=new URLSearchParams();s.set('to',guest);if(B.co)s.set('co',B.co);if(B.ev)s.set('ev',B.ev);if(B.c)s.set('c',B.c);u.search=s;const t=u.toString();
+try{await navigator.clipboard.writeText(t);$('#bnote').textContent='Link copied. Your logo is not in the link; we add it when we build yours.'}catch(e){$('#bnote').textContent=t}});
+
+// ---- calendar + share ----
+function cal(){const t=`${EV()} · ${CO()} Leadership Offsite`,loc='Pinecrest Hill Resort, Kasauli',det='Coach leaves Tribune Chowk, Chandigarh at 7:30 AM. Invite: '+location.href.split('#')[0];
+$('#gcal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(t)+'&dates=20270121T020000Z/20270123T090000Z&location='+encodeURIComponent(loc)+'&details='+encodeURIComponent(det);
+cal.ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Pixora Designs//Offsite invite//EN','BEGIN:VEVENT','UID:ascend27-offsite@pixoradesigns.com','DTSTAMP:20261218T000000Z','DTSTART:20270121T020000Z','DTEND:20270123T090000Z','SUMMARY:'+t.replace(/[,;]/g,'\\$&'),'LOCATION:'+loc.replace(/,/g,'\\,'),'DESCRIPTION:'+det.replace(/[,;]/g,'\\$&'),'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:Offsite tomorrow','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')}
+function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+$('#ics').addEventListener('click',()=>dl('offsite-invite.ics',cal.ics,'text/calendar'));
+$('#share').addEventListener('click',async()=>{const url=location.href.split('#')[0],text=`You're invited to ${EV()}, ${CO()}'s leadership offsite in Kasauli, 21–23 Jan 2027.`;
+if(navigator.share){try{await navigator.share({title:EV(),text,url});return}catch(e){if(e.name==='AbortError')return}}
+window.open('https://wa.me/?text='+encodeURIComponent(text+' '+url),'_blank','noopener')});
+
+// ---- poll ----
+const PQ=['Open offices in 2 new cities','AI inside every product','Faster customer support','Our own partner platform'];
+const PV=[31,44,18,12];
+function poll(){const me=store.vote;if(me==null){$('#pollo').innerHTML=PQ.map((o,i)=>`<button type="button" data-i="${i}">${o}</button>`).join('');$('#pn').textContent=`${PV.reduce((a,b)=>a+b)} leaders have voted · sample numbers`;return}
+const v=PV.map((x,i)=>x+(i===me?1:0)),tot=v.reduce((a,b)=>a+b);
+$('#pollo').innerHTML=PQ.map((o,i)=>`<div class="pr ${i===me?'me':''}" title="${o}: ${v[i]} votes"><i style="width:${v[i]/tot*100}%"></i><span>${o}${i===me?' ✓':''}</span><span>${Math.round(v[i]/tot*100)}%</span></div>`).join('');
+$('#pn').innerHTML=`${tot} votes · you voted · <button type="button" class="btn ghost sm" id="unvote" style="min-height:32px;color:var(--ink)">Change vote</button>`}
+$('#pollo').addEventListener('click',e=>{const b=e.target.closest('button');if(b){store.vote=+b.dataset.i;save();poll()}});
+$('#pn').addEventListener('click',e=>{if(e.target.id==='unvote'){delete store.vote;save();poll()}});
+poll();
+
+// ---- HR dashboard ----
+function dash(){const r=store.rsvp,y=r&&r.go==='yes'?1:0,n=r&&r.go==='no'?1:0;
+const meal={Vegetarian:52,'Non-vegetarian':36,Jain:4,Vegan:2},trav={'Coach':61,'Flight':27,'Own car':6},tee={XS:2,S:14,M:33,L:28,XL:13,XXL:4};
+if(y){meal[r.meal]++;trav[r.travel.startsWith('Coach')?'Coach':r.travel.startsWith('Flight')?'Flight':'Own car']++;tee[r.size]++}
+const wait=19-y-n;dash.wait=wait;
+$('#dtiles').innerHTML=[['Invited',120],['Coming',94+y],["Can't make it",7+n],['Not replied yet',wait]].map(([l,v])=>`<div><b>${v}</b><small>${l}</small></div>`).join('');
+const bars=(o,el,lab)=>{const mx=Math.max(...Object.values(o));$(el).innerHTML=Object.entries(o).map(([k,v])=>`<div class="br" title="${lab}: ${k}, ${v} people"><span>${k==='Non-vegetarian'?'Non-veg':k}</span><span class="tr"><i style="width:${v/mx*100}%"></i></span><b>${v}</b></div>`).join('')};
+bars(meal,'#dmeal','Meal');bars(trav,'#dtrav','Travel');bars(tee,'#dtee','T-shirt');
+$('#remind').textContent=`💬 Remind the ${wait} who haven't replied`}
+$('#remind').addEventListener('click',()=>{$('#dnote').textContent=`In your real invite, this sends a WhatsApp reminder with their own invite link to the ${dash.wait} people who haven't replied.`});
+$('#csv').addEventListener('click',()=>{const rows=[['Name','Status','Team','Travel','Meal','T-shirt']];const r=store.rsvp;
+if(r)rows.push([r.name,r.go==='yes'?'Coming':"Can't make it",teamOf(r.name).n,r.travel,r.meal,r.size]);
+[['Rhea Malhotra','Coming','Coach from Chandigarh','Vegetarian','S'],['Vikram Sethi','Coming','Flight + airport shuttle','Non-vegetarian','L'],['Ananya Rao','Coming','Flight + airport shuttle','Vegetarian','M'],['Harsh Gill','Coming','Own car','Non-vegetarian','XL'],['Neha Bansal',"Can't make it",'','',''],['Karan Mehta','Not replied','','','']].forEach(([a,b,c,d,e])=>rows.push([a,b,teamOf(a).n,c,d,e]));
+dl('offsite-guest-list-sample.csv','\ufeff'+rows.map(x=>x.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\r\n'),'text/csv');$('#dnote').textContent='Sample guest list downloaded. It opens in Excel or Google Sheets.'});
+dash();
+brand();
+if(store.rsvp){const r=store.rsvp;$('#rn').value=r.name;$('#re').value=r.email||'';$('#rt').value=r.travel;$('#rm').value=r.meal;pass(r)}else{$('#rn').value=q?guest:''}
+}
+</script>
+</body>
+</html>
